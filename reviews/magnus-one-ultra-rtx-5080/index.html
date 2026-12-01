@@ -21,7 +21,7 @@
   })(window, document, "clarity", "script", "wk7j63hn3o");
 </script>
 <!-- @partial:analytics END -->
-<meta name="description" content="デスクトップ版 GeForce RTX 5080 16GB と Core Ultra 7 265（20コア）を 11.46L 筐体に収めたミニPC「ZBOX MAGNUS ONE ULTRA EU275080C」を実測。3DMark・Cinebench・Blender・Procyon・ComfyUI のベンチマークから、同じ MAGNUS 系の RTX 5070 Ti／5070／5060 Ti との差、16GB VRAM の画像生成AI（Stable Diffusion）用途、そして 850W 内蔵電源の大型筐体がもたらす冷却の余裕を中立に検証します。">
+<meta name="description" content="デスクトップ版 GeForce RTX 5080 16GB と Core Ultra 7 265（20コア）を 11.46L 筐体に収めたミニPC「ZBOX MAGNUS ONE ULTRA EU275080C」を実測。3DMark・Cinebench・Blender・Procyon・ComfyUI のベンチマークから、同じ MAGNUS 系の RTX 5070 Ti／5070／5060 Ti との差、16GB VRAM の画像生成AI（Stable Diffusion）用途、そして 850W 内蔵電源の大型筐体がもたらす冷却の余裕を中立に検証します。AI研究開発・PoCの検証機としての位置づけも、実測した範囲と未検証の範囲を分けて整理しています。">
 <link rel="canonical" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
@@ -84,7 +84,7 @@
       "description": "デスクトップ RTX 5080 16GB と Core Ultra 7 265 を搭載するミニPC ZBOX MAGNUS ONE ULTRA EU275080C を、3DMark・Cinebench・Blender・Procyon・ComfyUI・7-Zip で実測したレポート。",
       "image": "https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/ogp.jpg",
       "datePublished": "2026-07-28",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-01",
       "author": {
         "@id": "https://zotac.co.jp/#organization"
       },
@@ -152,6 +152,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "ComfyUI で実測すると、1024×1024 / 30ステップで 6.04 秒/枚（9.94 枚/分）、Hires.Fix（1024→1536）で 18.10 秒/枚。RTX 5060 Ti（12.08 秒/枚）のちょうど半分の生成時間です。VRAM は 16GB（256-bit GDDR7）で、Hires.Fix 連続生成時の実測ピークは 13.2GB。同じ MAGNUS 系の RTX 5070（12GB）が同条件で 11.5GB とほぼ上限だったのに対し、本機は容量に余裕を残しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI研究開発やPoCの検証機として使えますか？ローカルLLMはどうですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "画像生成AIについては実測済みです。ComfyUI（SDXL）で 6.04 秒/枚と MAGNUS 系最速で、連続生成でも GPU 温度ピーク 73°C・ファン 51% と余裕があり、研究開発・PoCで手元で繰り返し回す検証環境として使えます。一方、LLM（大規模言語モデル）の推論性能は本レビューでは計測していません。搭載GPUはデスクトップ版 GeForce RTX 5080（VRAM 16GB）で、載せられるモデルサイズの目安にはなりますが、推論速度の実測値はありません。LLM用途が主目的の場合は、この点を前提に選定してください。"
           }
         },
         {
@@ -1105,6 +1113,10 @@
       12GB 機では容量が上限に近づく高解像度生成でも余力を残していました。ネットワークに依存しないオンプレのローカル画像生成環境を、この設置面積で構築できる点が本機の中心的な価値です。
       ただし<b>本レビューで計測したローカルAI用途は画像生成（SDXL）のみ</b>で、バッチサイズを増やす場合やより大きなモデルを扱う場合の上限、および LLM 推論などは検証範囲に含みません。</p>
 
+    <h3>AI研究開発・PoCの検証機として</h3>
+    <p>AIの研究開発やPoC（概念実証）で検証機に求められるのは、クラウドに依存せず手元で繰り返し回せるGPU性能と、長時間の負荷でも性能が落ちないことです。本機はデスクトップ版 RTX 5080（CUDA対応・VRAM 16GB）を搭載し、本レビューで実測したローカルAIワークロードは画像生成（SDXL）で、連続生成でも GPU 73&#176;C・ファン 51% と冷却に余裕があり、クロックも維持されていました。画像生成AIの検証環境としては、この実測の範囲で小型の検証用ワークステーションとして成立します。
+      一方で<b>LLM（大規模言語モデル）の推論性能は本レビューでは未検証</b>です。扱えるモデルサイズや推論速度は VRAM 16GB が目安にはなりますが、実測値ではないため、LLM用途を主目的にする場合は別途の検証を前提にしてください。研究開発・PoCの初期検証で「まず手元で回して確かめる」段階の機材として位置づけるのが、実測に基づく整理です。</p>
+
     <h3>GPUレンダリング・可視化の据置端末</h3>
     <p>Blender OptiX 9,329 / Cinebench GPU 109,086 と比較群トップで、3D系の cv は 0.08〜0.27%。約14分の連続生成では GPU 73&#176;C・ファン 51% までしか上がらず、温度もクロックも横ばいで推移しました。
       レンダーノードのように回し続ける用途を検討する際の目安になります（数時間規模の連続稼働は本レビューでは未検証です）。</p>
@@ -1131,6 +1143,7 @@
           <h4>向く</h4>
           <ul>
             <li>オンプレのローカル画像生成AI（SDXL）— 速度と16GB VRAMの両立</li>
+            <li>AI研究開発・PoCの検証用ワークステーション — 手元で繰り返し回せる検証環境（LLM推論は未検証）</li>
             <li>連続GPU負荷（レンダーノード・可視化端末）</li>
             <li>4K・マルチディスプレイの制作／サイネージ</li>
             <li>メモリ・ストレージを導入側で選定・増設したい設置</li>
@@ -1205,6 +1218,10 @@
     <details>
       <summary>ローカルの画像生成AI（Stable Diffusion）に使える？16GB VRAM の位置づけは？</summary>
       <div class="a">ComfyUI で実測すると、1024×1024 / 30ステップで 6.04 秒/枚（9.94 枚/分）、Hires.Fix（1024→1536）で 18.10 秒/枚。RTX 5060 Ti（12.08 秒/枚）のちょうど半分の生成時間です。VRAM は 16GB（256-bit GDDR7）で、Hires.Fix 連続生成時の実測ピークは 13.2GB。同じ MAGNUS 系の RTX 5070（12GB）が同条件で 11.5GB とほぼ上限だったのに対し、本機は容量に余裕を残しています。</div>
+    </details>
+    <details>
+      <summary>AI研究開発やPoCの検証機として使える？ローカルLLMは？</summary>
+      <div class="a">画像生成AIについては実測済みです。ComfyUI（SDXL）で 6.04 秒/枚と MAGNUS 系最速で、連続生成でも GPU 温度ピーク 73&#176;C・ファン 51% と余裕があり、研究開発・PoCで手元で繰り返し回す検証環境として使えます。一方、<b>LLM（大規模言語モデル）の推論性能は本レビューでは計測していません</b>。搭載GPUはデスクトップ版 GeForce RTX 5080（VRAM 16GB）で、載せられるモデルサイズの目安にはなりますが、推論速度の実測値はありません。LLM用途が主目的の場合は、この点を前提に選定してください。</div>
     </details>
     <details>
       <summary>小型筐体で RTX 5080 を積んで発熱は大丈夫？</summary>

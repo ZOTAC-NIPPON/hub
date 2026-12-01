@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZOTAC ZBOX MAGNUS EAMAX395C ベンチマークレビュー（Radeon 8060S / Ryzen AI MAX+ 395） | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="AMD Ryzen AI MAX+ 395（16コア）と Radeon 8060S を統合した 2.65L ミニPC「ZBOX MAGNUS EAMAX395C」を実測。3DMark・Cinebench・Blender・Procyon のベンチマークに加え、兄弟機 EAMAX385C との実測比較と、メモリ配分（VRAM割当）別の挙動を中立に検証します。ローカルAI・研究開発の検証環境としての位置づけも、実測した範囲と未検証の範囲を分けて整理しています。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ZOTAC ZBOX MAGNUS EAMAX395C ベンチマークレビュー（Radeon 8060S / Ryzen AI MAX+ 395）">
+<meta property="og:description" content="実測ベンチで見る、16コアAPU×128GBメモリ×2.65LミニPCの実力と適所。兄弟機 EAMAX385C との比較・メモリ配分別の実測つき。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/ogp.jpg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/#article",
+      "headline": "ZOTAC ZBOX MAGNUS EAMAX395C ベンチマークレビュー（Radeon 8060S / Ryzen AI MAX+ 395）",
+      "alternativeHeadline": "16コアAPUと128GBメモリ・最大96GB共有VRAMを実測で読み解く、2.65LのAPUミニPC — 兄弟機 EAMAX385C 併載",
+      "description": "Ryzen AI MAX+ 395 と Radeon 8060S を統合する 2.65L ミニPC ZBOX MAGNUS EAMAX395C を、3DMark・Cinebench・Blender・Procyon で実測したレポート。兄弟機 EAMAX385C との比較とメモリ配分別の実測つき。",
+      "image": "https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/ogp.jpg",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ZOTAC ZBOX MAGNUS EAMAX395C",
+        "url": "https://hub.zotac.co.jp/catalogs/zbox/eamax395c/"
+      },
+      "mentions": {
+        "@type": "Thing",
+        "name": "ZOTAC ZBOX MAGNUS EAMAX385C",
+        "url": "https://hub.zotac.co.jp/catalogs/zbox/eamax385c/"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ZBOX MAGNUS EAMAX395C ベンチマークレビュー"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ZBOX MAGNUS EAMAX395C のCPU性能はどのくらいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cinebench 2026 CPU で 7,568 pts（3回計測の中央値・cv 0.13%）。同条件で計測したデスクトップ Core Ultra 7 265 搭載機（5,760 pts）を約31%上回り、比較した ZBOX MAGNUS 系実機の中でトップです。3DMark Time Spy Extreme の CPU スコアも 11,545 と高く、16コア/32スレッドのマルチコア性能がこのクラスのミニPCとして際立ちます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "統合GPU（Radeon 8060S）の3D描画性能は実用になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3DMark Speed Way 2,066 / Steel Nomad 2,170 / Time Spy Extreme 5,648（3回計測の中央値）。専用GPU搭載機（RTX 5070 機の35〜54%）とは描画性能の土俵が異なりますが、Time Spy Extreme では前世代のモバイル RTX 4070 Laptop 搭載機（5,527）と同水準で、統合GPUとしては高い部類です。複数回計測のばらつきは cv 0.1%前後と安定しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "128GBメモリと「最大96GB共有VRAM」は何に効きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本機はメインメモリ128GBの一部をBIOS設定でVRAMとして割り当てられます（カタログ上限96GB。本レビューはシステム32GB:VRAM 96GBの実測構成で、GPU-Z読み98,304MBを確認）。兄弟機 EAMAX385C の配分別実測では、3DMark は割当量にほぼ非感応で、極端に小さい512MB構成のみ低下しました。大容量VRAMを直接活かすローカルLLMの実測は別記事で公開予定です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI研究開発やローカルLLMの検証機として使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "土台になる部分は実測済みです。128GBメモリからVRAMへ最大96GBを割り当てた構成（GPU-Z読み98,304MB）で全ベンチマークが完走し、配分別の挙動も兄弟機385Cで実測しています。16コアCPUは Cinebench CPU 7,568 pts で比較群トップでした。一方、ローカルLLMの推論速度は本レビューでは計測しておらず、別記事で公開予定です。載せられるモデルサイズはメモリ容量（最大96GB割当）からの目安として捉え、推論性能の実測値は本記事にはありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "兄弟機 EAMAX385C との違いは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "395C は Ryzen AI MAX+ 395（16コア/32スレッド）＋ Radeon 8060S ＋ 128GB、385C は Ryzen AI MAX 385（8コア/16スレッド）＋ Radeon 8050S ＋ 32GB です。同条件の実測では、GPU系（3DMark・Blender）は 395C が +4〜16%、Cinebench CPU は +87% と差が大きく、写真編集（Procyon Photo）はほぼ同点でした。筐体・I/O・設置性は共通です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どんな業務・用途に向いていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "16コアCPUと128GBメモリを 2.65L で運用できるため、CPU並列処理（ビルド・データ処理・仮想化）、大容量メモリを常駐させる業務、省スペースの多画面業務端末に向きます。一方、CUDA前提のツール（ComfyUI 等の画像生成AI）や重量級GPUレンダリングは NVIDIA dGPU 搭載機（MAGNUS EN/ONE）が適します。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:46px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  .hero-fig{margin:24px 0 6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .hero-fig img{width:100%}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#fff;padding:6px 11px;border-radius:5px;letter-spacing:.02em}
+  .chip b{color:var(--yellow)}
+
+  .tldr{background:var(--bg-subtle);border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:6px;padding:22px 24px;margin:8px 0}
+  .tldr h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);font-family:var(--mono);margin-bottom:12px}
+  .tldr ul{list-style:none}
+  .tldr li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+  .tldr li:first-child{border-top:none}
+  .tldr li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:var(--yellow);border-radius:2px;transform:rotate(45deg)}
+  .num{font-family:var(--mono);font-weight:700}
+
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--yellow);font-weight:700;letter-spacing:.14em;background:var(--dark);padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  strong.key{background:var(--yellow-soft);padding:1px 4px;border-radius:3px;font-weight:700}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--dark);color:#fff;font-size:12.5px;letter-spacing:.04em;border-bottom:none}
+  .spec th{width:34%;background:var(--bg-soft);font-weight:700;color:#3c3f41}
+  td.mono,th.mono{font-family:var(--mono)}
+  tbody tr:hover{background:var(--bg-subtle)}
+  .cmp td{font-size:13.5px}
+  .cmp td.mono{font-family:var(--mono);font-size:13px}
+  .cmp tr.me-row td{background:var(--yellow-soft)}
+  .cmp tr.me-row td:first-child{border-left:3px solid var(--yellow);font-weight:700}
+  .data td{font-family:var(--mono);font-size:13.5px}
+  .data td:first-child{font-family:var(--font);font-weight:500}
+  .data .me{background:var(--yellow-soft);font-weight:700}
+  .data tr.me-row td:first-child{border-left:3px solid var(--yellow)}
+  .na{color:var(--ink-light)}
+
+  .tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+  .results{width:100%;min-width:760px;border-collapse:collapse;font-size:13px;margin:0}
+  .results th,.results td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  .results thead th{background:var(--dark);color:#fff;vertical-align:bottom;font-size:12px;line-height:1.3;font-weight:700}
+  .results thead th .s{display:block;font-family:var(--mono);font-size:10px;font-weight:400;color:#c9cacb}
+  .results thead th.me{background:#34383a;border-bottom:3px solid var(--yellow)}
+  .results thead th.me .s{color:var(--yellow)}
+  .results th.test{text-align:left;background:var(--dark)}
+  .results tbody th{text-align:left;background:var(--bg-soft);font-weight:600;font-family:var(--font);white-space:normal}
+  .results tbody th .u{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--ink-mid)}
+  .results tbody td{font-family:var(--mono)}
+  .results tbody td.me{background:var(--yellow-soft);font-weight:700}
+  .results .bad{color:var(--ink-light);font-family:var(--font);font-size:12px}
+
+  .chart{margin:20px 0 8px}
+  .chart .ttl{font-weight:700;font-size:15px;margin-bottom:3px}
+  .chart .unit{font-family:var(--mono);font-size:11.5px;color:var(--ink-mid);margin-bottom:12px}
+  .row{display:grid;grid-template-columns:156px 1fr;align-items:center;gap:10px;margin:7px 0}
+  .row .lab{font-size:12.5px;text-align:right;color:#3c3f41;line-height:1.25}
+  .row .lab small{display:block;color:var(--ink-light);font-size:10px;font-family:var(--mono);margin-top:1px}
+  .track{background:var(--bg-soft);border-radius:4px;overflow:hidden;height:32px;position:relative}
+  .fill{height:100%;background:linear-gradient(90deg,#3a3e40,#55595b);border-radius:4px;display:flex;align-items:center;justify-content:flex-end;min-width:46px}
+  .fill .v{font-family:var(--mono);font-weight:700;font-size:12.5px;color:#fff;padding:0 9px;white-space:nowrap}
+  .row.me .fill{background:linear-gradient(90deg,#E6BE00,var(--yellow))}
+  .row.me .fill .v{color:var(--dark)}
+  .row.me .lab{font-weight:700;color:var(--ink)}
+  .fill.fail{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#e3e3e3 6px,#e3e3e3 12px);min-width:0;width:100%!important}
+  .fill.fail .v{color:var(--ink-light)}
+
+  .note{background:var(--bg-subtle);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+
+  .primer-lead{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);margin:26px 0 10px;display:flex;align-items:center;gap:9px}
+  .primer-lead::before{content:"";width:22px;height:3px;background:var(--yellow);display:inline-block}
+  .primer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 6px}
+  .primer .card{border:1px solid var(--line);border-top:3px solid var(--yellow);border-radius:8px;background:var(--bg-subtle);padding:15px 18px}
+  .primer .card h4{font-size:15.5px;font-weight:900;margin:0 0 9px;display:flex;align-items:baseline;gap:9px;line-height:1.3}
+  .primer .card h4 .k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--dark);background:var(--yellow);padding:2px 8px;border-radius:4px;flex:none}
+  .primer .card p{font-size:13px;line-height:1.78;margin:0;color:#3c3f41}
+  .primer .card p+p{margin-top:9px}
+  .primer .card b{color:var(--ink)}
+  .primer .card .tl{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dark);background:var(--bg-soft);border:1px solid var(--line-strong);padding:1px 6px;border-radius:3px;margin-right:7px}
+  @media(max-width:560px){.primer{grid-template-columns:1fr}}
+
+  .lineup{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+  .lu{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.7}
+  .lu b{font-weight:700;color:var(--ink)}
+  .lu .ttl{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .lu span.d{color:#3c3f41}
+  .lu.me{border-left-color:var(--yellow);background:var(--yellow-soft)}
+
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{filter:brightness(.95)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  .grid2 figure{margin:0}
+  .grid2 .cell{background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .grid2 .cell.shot{background:#fff;padding:12px;display:flex;align-items:flex-start;justify-content:center}
+  .grid2 .cell.shot img{border:1px solid var(--line);border-radius:3px;width:auto;max-width:100%}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}.row{grid-template-columns:120px 1fr}}
+
+  details{border:1px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden;background:var(--bg-subtle)}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--yellow);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+
+  .verdict{background:var(--dark);color:#ececed;border-radius:8px;padding:28px 26px;margin:18px 0}
+  .verdict h3{color:#fff;margin-top:0}
+  .verdict .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  .verdict h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .verdict .fit h4{color:var(--yellow)}
+  .verdict .unfit h4{color:#c9cacb}
+  .verdict ul{list-style:none;font-size:14px}
+  .verdict li{padding:5px 0 5px 20px;position:relative;color:#d6d7d8}
+  .verdict li::before{content:"›";position:absolute;left:2px;color:var(--yellow);font-weight:700}
+  @media(max-width:560px){.verdict .cols{grid-template-columns:1fr}}
+
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+
+  main img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(22,23,25,.93);padding:28px;cursor:zoom-out;opacity:0;transition:opacity .18s ease}
+  .lightbox.open{display:flex;opacity:1}
+  .lightbox img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#fff;cursor:zoom-out}
+  .lightbox figcaption{max-width:760px;color:#d6d7d8;font-size:13px;line-height:1.6;text-align:center;font-family:var(--font)}
+  .lb-close{position:fixed;top:16px;right:20px;width:42px;height:42px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:24px;line-height:1;border-radius:6px;cursor:pointer}
+  .lb-close:hover{border-color:var(--yellow);color:var(--yellow)}
+</style>
+
+</head>
+<body data-inquiry-sku="ZBOX-EAMAX395C" data-inquiry-pname="MAGNUS EAMAX395C" data-inquiry-series="ZBOX MAGNUS EAMAX" data-inquiry-line="zbox">
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?sku=ZBOX-EAMAX395C&pname=MAGNUS%20EAMAX395C&series=ZBOX%20MAGNUS%20EAMAX&line=zbox&from=/reviews/magnus-eamax-ryzen-ai-max-395/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Benchmark Review — ZBOX MAGNUS EAMAX</span>
+    <h1>ZBOX MAGNUS <span class="hl">EAMAX395C</span><span class="h1-sub">16コアAPU×最大96GB共有VRAM、2.65Lの実力 — 兄弟機 EAMAX385C 併載</span></h1>
+    <p class="lead">AMD Ryzen AI MAX+ 395（16コア/32スレッド）と Radeon 8060S 統合グラフィックス、128GB LPDDR5X メモリを
+      2.65L の薄型筐体にまとめたミニPC「ZBOX MAGNUS EAMAX395C」。
+      3DMark・GPUレンダリング・CPU・写真編集の社内計測ベンチマークから、専用GPU搭載機とどこが違うのか、
+      兄弟機 EAMAX385C（8コア/32GB）との差、そして本機の特徴であるメモリ配分（VRAM割当）別の挙動まで、
+      用途選定の参考となるよう中立に読み解きます。</p>
+
+    <div class="chips">
+      <span class="chip"><b>16コア/32T</b> APU</span>
+      <span class="chip"><b>128GB</b> LPDDR5X-8000</span>
+      <span class="chip">共有VRAM <b>最大96GB</b></span>
+      <span class="chip"><b>2.65L</b>・高さ62mm</span>
+      <span class="chip"><b>126 TOPS</b> NPU</span>
+    </div>
+
+    <figure class="hero-fig">
+      <img src="images/ZBOX-EAMAX395C-barebone-image01.jpg" alt="ZOTAC ZBOX MAGNUS EAMAX395C ミニPC — パッケージと本体（2.65L・ハニカムメッシュ天板）">
+    </figure>
+    <figcaption>ZOTAC ZBOX MAGNUS EAMAX395C — Ryzen AI MAX+ 395 APU を搭載する 2.65L のミニPC（ベアボーン。テスト機はメモリ128GBオンボード＋NVMe SSD構成）。</figcaption>
+  </section>
+
+  <section>
+    <div class="tldr">
+      <h2>実測サマリー（3行）</h2>
+      <ul>
+        <li>CPUは比較群トップ — Cinebench 2026 CPU <span class="num">7,568</span> pts で、デスクトップ Core Ultra 7 265 搭載機（<span class="num">5,760</span>）を <b>約31%上回る</b>。Time Spy Extreme の CPUスコアも <span class="num">11,545</span>。ばらつきは cv 0.13% と小さい。</li>
+        <li>統合GPUは専用GPU機と土俵が異なる（RTX 5070 機の35〜54%）が、<b>Time Spy Extreme <span class="num">5,648</span> は前世代 RTX 4070 Laptop 機（<span class="num">5,527</span>）と同水準</b>。写真編集（Procyon Photo <span class="num">8,374</span>）とオフィス（Essentials <span class="num">4,355</span>）は dGPU 機の約85〜98%に収まる。</li>
+        <li>兄弟機 EAMAX385C（8コア/32GB）併載 — 本機（395C）が385C比で GPU系は <b>+4〜16%</b>、CPUは <b>+87%</b> の差。385C での配分別実測では 3DMark は割当量にほぼ非感応で、極端に小さい512MB構成のみ低下。本機（395C）のテスト構成は <b>システム32GB : VRAM 96GB</b>（カタログ上限）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-no">01 / 概要</span>
+    <h2 class="sec">2.65L に「16コアAPU＋128GBメモリ」を収めた業務機</h2>
+    <p>ZBOX MAGNUS EAMAX395C は、ZOTAC のミニPC「ZBOX MAGNUS（E シリーズ）」のうち、
+      AMD Ryzen AI MAX+ 395 APU を搭載するモデルです。CPU（16コア/32スレッド）・GPU（Radeon 8060S）・NPU（最大126 TOPS）を
+      1チップに統合し、専用GPUカードを持たない構成で、容積 2.65L・高さ 62mm の薄型筐体にまとめられています。
+      天板のハニカムメッシュで吸気し、壁掛けブラケットも同梱するため、デスク上・什器内・壁面への設置に対応します。</p>
+    <p>メモリは 128GB LPDDR5X-8000 をオンボード搭載（増設・交換不可）。この一部を BIOS 設定で GPU 用の VRAM として
+      割り当てられるのが本機の特徴で、カタログ上は最大 96GB を共有VRAMにできます。ストレージは M.2 NVMe（PCIe 4.0 ×4）を
+      3基搭載可能。映像出力は HDMI×2＋DisplayPort×2（USB4経由）の最大4画面、有線は 2.5GbE×2、無線は Wi-Fi 7 です。
+      本記事では、同一筐体で CPU・GPU・メモリ容量が異なる兄弟機 <b>EAMAX385C</b>（Ryzen AI MAX 385 / Radeon 8050S / 32GB）も
+      同条件で計測し、併載します。</p>
+
+    <div class="primer-lead">搭載するGPU・CPUの基礎知識</div>
+    <div class="primer">
+      <div class="card">
+        <h4><span class="k">GPU</span>Radeon 8060S とは</h4>
+        <p>AMD の最新APU「Ryzen AI Max」シリーズ（開発コード名 Strix Halo）に統合される <b>RDNA 3.5 世代</b>の内蔵GPUで、同シリーズの最上位。専用のビデオメモリ（VRAM）を持たず、<b>メインメモリと共有（ユニファイドメモリ）</b>して動作します。</p>
+        <p><span class="tl">ポイント</span>共有する容量は固定ではなく、<b>BIOS 設定で割当量を変更可能</b>（本機は最大96GB）。専用VRAMのGPUカードと異なり、<b>割当容量をメインメモリの範囲で大きく取れる</b>のが統合型の特徴で、大きなデータをGPUから直接扱う用途に適した設計です。</p>
+      </div>
+      <div class="card">
+        <h4><span class="k">CPU</span>Ryzen AI MAX+ 395 とは</h4>
+        <p>AMD の最新世代「Zen 5」アーキテクチャの <b>16コア / 32スレッド</b>（3.0–5.1GHz）を持つ、Ryzen AI Max シリーズの最上位APU。CPU・GPU・AI処理用のNPU（最大126 TOPS）を1パッケージに統合しています。</p>
+        <p><span class="tl">ポイント</span>基板直付けのモバイル向けパッケージで、メモリ（LPDDR5X）もオンボード直結。<b>ベアボーンでもCPU・メモリを選べない</b>のはこのためです。その代わり、デスクトップ級のコア数と128GBの大容量メモリを 2.65L の筐体に収められます。</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <figure class="cell"><img src="images/ZBOX-EAMAX395C-barebone-image03.jpg" alt="ZOTAC ZBOX MAGNUS EAMAX395C ミニPC ハニカムメッシュ天板と前面パネル"></figure>
+      <figure class="cell"><img src="images/ZBOX-EAMAX395C-barebone-image06.jpg" alt="ZOTAC ZBOX MAGNUS EAMAX395C ミニPC 背面3/4 — 側面スリットと背面I/O"></figure>
+    </div>
+    <figcaption>左: ハニカム天板と前面パネル。右: 背面側から — 側面・背面のスリットで給排気を確保する設計（筐体は EN シリーズと共通の 2.65L）。</figcaption>
+
+    <h3>実機のハードウェア確認（GPU-Z / CPU-Z）</h3>
+    <p>テスト機の構成を GPU-Z で確認します。GPU は AMD Radeon 8060S（統合グラフィックス）、
+      <strong class="key">VRAM 割当は GPU-Z 読みで 98,304MB（96GB）</strong>と、カタログ上限の割当をそのまま実測構成にしています。
+      CPU-Z レポートでは AMD Ryzen AI MAX+ 395（16コア/32スレッド）・LPDDR5X 8000MHz 128GB を確認しました。</p>
+    <div class="grid2">
+      <figure class="cell shot"><img src="images/gpuz-radeon8060s.gif" alt="GPU-Z メイン画面: AMD Radeon 8060S / 共有VRAM 98304MB（96GB割当）"></figure>
+      <figure class="cell"><img src="images/ZBOX-EAMAX395C-barebone-image02.jpg" alt="EAMAX395C 前面パネル: 電源ボタン・USB4・USB 3.2・オーディオ・状態LED"></figure>
+    </div>
+    <figcaption>左: GPU-Z（Radeon 8060S / VRAM 96GB割当）。右: 前面パネル（USB4 / USB 3.2 / オーディオ / 状態LED / 電源ボタン）。</figcaption>
+  </section>
+
+  <section id="s02">
+    <span class="sec-no">02 / テスト環境</span>
+    <h2 class="sec">テスト環境・比較機材・計測方法</h2>
+
+    <h3>テスト構成（実機計測 / EAMAX395C）</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>製品 / SKU</th><td>ZOTAC ZBOX MAGNUS <b>EAMAX395C</b>（E シリーズ / ベアボーン＋Windows）</td></tr>
+        <tr><th>APU</th><td class="mono">AMD Ryzen AI MAX+ 395（16C / 32T・3.0–5.1GHz）＋ Radeon 8060S 統合</td></tr>
+        <tr><th>GPUドライバー</th><td class="mono">AMD Radeon Graphics 32.0.31019.2002</td></tr>
+        <tr><th>メモリ</th><td class="mono">128GB LPDDR5X-8000（オンボード）</td></tr>
+        <tr><th>メモリ配分（テスト構成）</th><td class="mono">システム 32GB : VRAM 96GB（BIOS設定・カタログ上限 / GPU-Z 98,304MB 確認）</td></tr>
+        <tr><th>ストレージ</th><td class="mono">Transcend MTE245S 1TB NVMe</td></tr>
+        <tr><th>OS</th><td class="mono">Windows 11 Home 25H2（Build 26200）</td></tr>
+        <tr><th>電源プラン</th><td class="mono">高パフォーマンス</td></tr>
+        <tr><th>計測日</th><td class="mono">2026-07-01 〜 07-02</td></tr>
+      </tbody>
+    </table>
+
+    <h3>テスト構成（実機計測 / 兄弟機 EAMAX385C）</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>製品 / SKU</th><td>ZOTAC ZBOX MAGNUS <b>EAMAX385C</b>（同一筐体の兄弟機）</td></tr>
+        <tr><th>APU</th><td class="mono">AMD Ryzen AI MAX 385（8C / 16T・3.6–5.0GHz）＋ Radeon 8050S 統合</td></tr>
+        <tr><th>メモリ / 配分</th><td class="mono">32GB LPDDR5X-8000 ／ システム 24GB : VRAM 8GB（横断比較の代表構成）</td></tr>
+        <tr><th>電源プラン / 計測日</th><td class="mono">高パフォーマンス ／ 2026-06-21〜22（配分別スイープ含む）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>製品仕様（カタログ / 395C・385C 比較）</h3>
+    <table class="cmp">
+      <thead><tr><th>項目</th><th>EAMAX395C（本機・主役）</th><th>EAMAX385C（兄弟機）</th></tr></thead>
+      <tbody>
+        <tr><td>APU（CPU）</td><td class="mono">Ryzen AI MAX+ 395<br>16コア/32T・3.0–5.1GHz</td><td class="mono">Ryzen AI MAX 385<br>8コア/16T・3.6–5.0GHz</td></tr>
+        <tr><td>統合GPU</td><td class="mono">Radeon 8060S<br>共有VRAM 最大96GB</td><td class="mono">Radeon 8050S<br>共有VRAM 最大24GB</td></tr>
+        <tr><td>NPU（AI性能）</td><td class="mono">最大 126 TOPS</td><td class="mono">最大 106 TOPS</td></tr>
+        <tr><td>メモリ</td><td class="mono">128GB LPDDR5X-8000<br>オンボード・増設不可</td><td class="mono">32GB LPDDR5X-8000<br>オンボード・増設不可</td></tr>
+        <tr><td>ストレージ</td><td class="mono" colspan="2">3 × M.2 NVMe PCIe 4.0 ×4（2242 / 2280）</td></tr>
+        <tr><td>映像出力</td><td class="mono" colspan="2">2 × HDMI（4K 120Hz / 8K 60Hz HDR・VRR）＋ 2 × DisplayPort 1.4（USB4経由）／ 最大4画面</td></tr>
+        <tr><td>ネットワーク</td><td class="mono" colspan="2">2 × 2.5GbE ／ Wi-Fi 7（802.11be）/ Bluetooth 5.4</td></tr>
+        <tr><td>インターフェース</td><td class="mono" colspan="2">前面: USB4（40Gbps・Type-C）×1・USB 3.2 Gen2 Type-A ×1<br>背面: USB 3.2 Gen1 Type-A ×4</td></tr>
+        <tr><td>電源 / 設置</td><td class="mono" colspan="2">外部ACアダプター（同梱）／ 壁掛け対応（ブラケット・ネジ同梱）</td></tr>
+        <tr><td>外形・容積</td><td class="mono" colspan="2">210 × 203 × 62.2 mm（2.65L）</td></tr>
+        <tr><td>対応OS</td><td class="mono" colspan="2">Windows 11</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:16px 0 4px"><a class="cta" href="https://hub.zotac.co.jp/catalogs/zbox/eamax395c/">製品カタログで全仕様を見る（ZBOX MAGNUS EAMAX395C）→</a></p>
+
+    <h3>比較機材（すべて ZBOX MAGNUS 系）</h3>
+    <p>公平性のため、比較は同じ <b>ZBOX MAGNUS</b> 系の実機に限定しています。専用GPU（dGPU）搭載機5台に、
+      本機（EAMAX395C）と兄弟機（EAMAX385C）を加えた7台を併載し、ラベルで区別します。
+      統合GPUの本機と dGPU 機では描画性能の土俵が異なるため、その前提でお読みください。</p>
+    <table class="cmp">
+      <thead><tr><th>本記事の表記</th><th>モデル</th><th>SKU</th><th>CPU</th></tr></thead>
+      <tbody>
+        <tr class="me-row"><td>Radeon 8060S（本機）</td><td>MAGNUS EAMAX</td><td class="mono">EAMAX395C</td><td>Ryzen AI MAX+ 395</td></tr>
+        <tr><td>Radeon 8050S（兄弟機）</td><td>MAGNUS EAMAX</td><td class="mono">EAMAX385C</td><td>Ryzen AI MAX 385</td></tr>
+        <tr><td>RTX 5070（Intel）</td><td>MAGNUS ONE</td><td class="mono">EU275070C</td><td>Core Ultra 7 265</td></tr>
+        <tr><td>RTX 5070（AMD）</td><td>MAGNUS ONE</td><td class="mono">ER98N5070C</td><td>Ryzen 9 9850HX</td></tr>
+        <tr><td>RTX 5060 Ti</td><td>MAGNUS EN</td><td class="mono">EN275060TC</td><td>Core Ultra 7 255HX</td></tr>
+        <tr><td>RTX 4070 Desktop</td><td>MAGNUS ONE（前世代）</td><td class="mono">ERP74070C</td><td>Core i7-13700</td></tr>
+        <tr><td>RTX 4070 Laptop</td><td>MAGNUS EN（前世代）</td><td class="mono">EN374070C</td><td>Core i7-13700HX</td></tr>
+      </tbody>
+    </table>
+
+    <h3>MAGNUS ラインナップでの位置づけ</h3>
+    <div class="lineup">
+      <div class="lu"><span class="ttl">MAGNUS ONE / EN（dGPU 搭載機）</span><span class="d">GeForce RTX の専用GPUを搭載するシリーズ。3D描画・GPUレンダリング・CUDA前提のAIツールなど、GPU性能を主目的にする構成。</span></div>
+      <div class="lu me"><span class="ttl">MAGNUS EAMAX（本機 / APU統合メモリ系）</span><span class="d">CPU・GPU・NPU を1チップに統合した APU 構成で、dGPU 系とは役割が異なります。<b>16コアCPUと128GB大容量メモリ、そしてメモリをVRAMとして柔軟に割り当てられる</b>点が持ち味。GPU描画の絶対性能より、CPU並列処理・大容量メモリ・省スペースを優先する構成です。</span></div>
+    </div>
+
+    <div class="note">
+      <span class="tag">計測方法</span>
+      数値は社内のベンチマーク自動化環境による実測の<b>中央値</b>（原則複数回、一部1回）。電源プランは <b>高パフォーマンス</b> で計測しています。
+      グラフは単位と方向（高いほど良い／短いほど良い）のみ併記。比較機材の一部は2026-06-21のベンチ環境更新前の測定を含みます（順次再測定し差し替え予定）。
+      385C の 3DMark はセッション中断のため実行ログから復元した値（3回計測）です。ComfyUI（画像生成AI）は CUDA（NVIDIA）環境のみ対象のため、本機・385C は対象外です。
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-no">03 / 3DMark</span>
+    <h2 class="sec">3DMark（グラフィックス性能）— dGPU機とは別の土俵、ただし前世代ノートGPU級</h2>
+    <p>DX12 Ultimate／レイトレを含む 3DMark の3テストでは、統合GPUの Radeon 8060S は
+      RTX 5070 機の35〜54%と、専用GPU搭載機とは描画性能の土俵が異なります。一方で
+      <strong class="key">Time Spy Extreme 5,648 は、前世代のモバイル RTX 4070 Laptop 搭載機（5,527）とほぼ同水準（わずかに上回る）</strong>です。
+      統合GPUで「ひと世代前のミドルノートGPU相当」の DX12 描画性能が出ている、と読むのが実態に近い位置づけです。
+      兄弟機 385C（Radeon 8050S）との差は Time Spy Extreme で +12%、Speed Way +4%、Steel Nomad +7% でした。</p>
+
+    <div class="note" style="margin-top:0">
+      <span class="tag">補足</span>
+      3DMarkはDirectX 12 / レイトレーシングを含む標準的なグラフィックス性能テストで、ゲームの描画性能の目安としても広く使われる定番指標です。本レビューでは実際の市販ゲームタイトルでのフレームレート計測は行っていません（業務・クリエイティブ用途中心の検証）。ゲーム用途の性能については別途ゲームタイトルでの確認をおすすめします。
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Time Spy Extreme</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">10,562</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:98.1%"><span class="v">10,365</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:74.2%"><span class="v">7,833</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:72.7%"><span class="v">7,674</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:53.5%"><span class="v">5,648</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:52.3%"><span class="v">5,527</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:47.6%"><span class="v">5,026</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Speed Way</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">5,827</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:99.0%"><span class="v">5,769</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:77.2%"><span class="v">4,498</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:70.7%"><span class="v">4,119</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:50.6%"><span class="v">2,951</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:35.5%"><span class="v">2,066</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:34.1%"><span class="v">1,985</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Steel Nomad</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">5,283</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:99.4%"><span class="v">5,251</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:75.7%"><span class="v">3,999</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:68.5%"><span class="v">3,620</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:50.4%"><span class="v">2,662</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:41.1%"><span class="v">2,170</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:38.2%"><span class="v">2,020</span></div></div></div>
+    </div>
+    <p class="muted" style="font-size:13px">※ 各チャートは値の大きい順に併載。385C の 3DMark 値はセッション中断のため実行ログから復元した合算値（3回計測）。</p>
+  </section>
+
+  <section>
+    <span class="sec-no">04 / GPUレンダリング</span>
+    <h2 class="sec">GPUレンダリング（Blender）— CUDA前提の領域は dGPU 機の適所</h2>
+    <p>GPU レンダリングは Blender Benchmark で計測しました。本機は <strong class="key">Blender（HIP）1,730</strong> で、
+      NVIDIA dGPU 機（OptiX・3,608〜6,010）とは開きがあります。レイトレ用ハードウェアと最適化されたバックエンド（OptiX）を持つ
+      dGPU が明確に有利な領域で、GPUレンダリングのスループットを最優先する場合は MAGNUS ONE / EN の dGPU 機が適所です。
+      兄弟機 385C（1,492）との差は +16% でした。</p>
+
+    <div class="chart">
+      <div class="ttl">Blender Benchmark（GPU）</div>
+      <div class="unit">samples/min 合算スコア ／ 高いほど良い ／ NVIDIA機=OptiX・本機/385C=HIP</div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">6,010</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:98.2%"><span class="v">5,899</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:88.5%"><span class="v">5,320</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:72.0%"><span class="v">4,327</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:60.0%"><span class="v">3,608</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:28.8%"><span class="v">1,730</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:24.8%"><span class="v">1,492</span></div></div></div>
+    </div>
+
+    <div class="note">
+      <span class="tag">補足 — 本機・385C で対象外／未計測のテスト</span>
+      <b>Blender のバックエンド</b>は NVIDIA 機が OptiX、本機・385C は HIP（AMD）で、レンダリング経路が異なる点に留意してください。
+      <b>Cinebench 2026（GPU）</b>は本機・385C とも実行が完了せず（3回とも中断）、未計測です。
+      <b>ComfyUI（Stable Diffusion による画像生成AI）</b>は CUDA（NVIDIA）環境のみが対象のため、本機・385C は対象外です。
+      画像生成AIをローカル運用する場合は dGPU 機（<a href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">RTX 5060 Ti 16GB 機のレビュー</a>参照）が適します。
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-no">05 / CPU性能</span>
+    <h2 class="sec">CPU性能 — 16コアの Ryzen AI MAX+ 395 は比較群トップ</h2>
+    <p>本機の強みが最も明確に出た項目です。Ryzen AI MAX+ 395（16C/32T）は <strong class="key">Cinebench 2026 CPU で 7,568 pts と、比較した ZBOX MAGNUS 系実機のトップ</strong>。
+      これまで比較群の首位だったデスクトップ Core Ultra 7 265 搭載機（5,760）を <strong class="key">約31%上回り</strong>、
+      Ryzen 9 9850HX 機（5,286）比では約43%、兄弟機 385C の Ryzen AI MAX 385（4,056）比では約87%の差です。
+      3DMark Time Spy Extreme の CPU サブスコア 11,545 も傍証で、複数回計測のばらつきも cv 0.13% と小さく、
+      ミニPCサイズで CPU 並列処理を回す用途では現行 MAGNUS 系で最有力の構成です。</p>
+
+    <div class="chart">
+      <div class="ttl">Cinebench 2026（CPU）</div>
+      <div class="unit">pts ／ 高いほど良い</div>
+      <div class="row me"><div class="lab">Ryzen AI MAX+ 395<small title="MAGNUS EAMAX395C ／ Ryzen AI MAX+ 395 ／ Radeon 8060S（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">7,568</span></div></div></div>
+      <div class="row"><div class="lab">Core Ultra 7 265<small title="MAGNUS ONE EU275070C ／ Core Ultra 7 265 ／ RTX 5070">EU275070C</small></div><div class="track"><div class="fill" style="width:76.1%"><span class="v">5,760</span></div></div></div>
+      <div class="row"><div class="lab">Core Ultra 7 255HX<small title="MAGNUS EN275060TC ／ Core Ultra 7 255HX ／ RTX 5060 Ti">EN275060TC</small></div><div class="track"><div class="fill" style="width:74.2%"><span class="v">5,618</span></div></div></div>
+      <div class="row"><div class="lab">Ryzen 9 9850HX<small title="MAGNUS ONE ER98N5070C ／ Ryzen 9 9850HX ／ RTX 5070">ER98N5070C</small></div><div class="track"><div class="fill" style="width:69.9%"><span class="v">5,286</span></div></div></div>
+      <div class="row"><div class="lab">Ryzen AI MAX 385<small title="MAGNUS EAMAX385C ／ Ryzen AI MAX 385 ／ Radeon 8050S（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:53.6%"><span class="v">4,056</span></div></div></div>
+      <div class="row"><div class="lab">Core i7-13700<small title="MAGNUS ONE ERP74070C ／ Core i7-13700 ／ RTX 4070 Desktop">ERP74070C</small></div><div class="track"><div class="fill" style="width:53.2%"><span class="v">4,024</span></div></div></div>
+      <div class="row"><div class="lab">Core i7-13700HX<small title="MAGNUS EN374070C ／ Core i7-13700HX ／ RTX 4070 Laptop">EN374070C</small></div><div class="track"><div class="fill" style="width:48.2%"><span class="v">3,645</span></div></div></div>
+    </div>
+    <p class="muted" style="font-size:13px">※ 16コア/32スレッド（本機）と 8コア/16スレッド（385C）のコア数差がそのままマルチコア性能差に表れています。</p>
+  </section>
+
+  <section>
+    <span class="sec-no">06 / クリエイティブ</span>
+    <h2 class="sec">写真編集・オフィス（Procyon）— 複合ワークは dGPU 機の約85〜98%水準</h2>
+    <p>UL Procyon の写真編集（Photoshop＋Lightroom Classic）は 8,374、オフィス（Essentials）は 4,355。
+      GPU 描画では大差がついた dGPU 機と比べても、<strong class="key">Photo は dGPU 機の約85〜96%、Essentials は89〜98%</strong> に収まりました。
+      写真編集・オフィスのような CPU・メモリ・GPU が混ざる複合ワークロードでは、16コアCPUと128GBメモリが効き、
+      統合GPUでも実用水準に達しています。
+      興味深いのは兄弟機 385C との関係で、Photo は 8,374 で、385C（8,484）を1.3%下回るほぼ同点。
+      この種目が GPU 単体性能では決まらないことの傍証です。</p>
+
+    <div class="chart">
+      <div class="ttl">UL Procyon — Photo Editing</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">9,882</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:93.0%"><span class="v">9,195</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:88.8%"><span class="v">8,771</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:87.8%"><span class="v">8,678</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:85.9%"><span class="v">8,484</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:84.7%"><span class="v">8,374</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:64.8%"><span class="v">6,404</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">UL Procyon — Office (Essentials)</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5070（Intel）<small title="MAGNUS ONE EU275070C ／ RTX 5070 ／ Core Ultra 7 265">EU275070C</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">4,884</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5070（AMD）<small title="MAGNUS ONE ER98N5070C ／ RTX 5070 ／ Ryzen 9 9850HX">ER98N5070C</small></div><div class="track"><div class="fill" style="width:97.6%"><span class="v">4,766</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Desktop<small title="MAGNUS ONE ERP74070C ／ RTX 4070 Desktop ／ Core i7-13700">ERP74070C</small></div><div class="track"><div class="fill" style="width:95.9%"><span class="v">4,685</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN275060TC ／ RTX 5060 Ti ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:90.7%"><span class="v">4,430</span></div></div></div>
+      <div class="row me"><div class="lab">Radeon 8060S<small title="MAGNUS EAMAX395C ／ Radeon 8060S ／ Ryzen AI MAX+ 395（本機）">EAMAX395C（本機）</small></div><div class="track"><div class="fill" style="width:89.2%"><span class="v">4,355</span></div></div></div>
+      <div class="row"><div class="lab">Radeon 8050S<small title="MAGNUS EAMAX385C ／ Radeon 8050S ／ Ryzen AI MAX 385（兄弟機）">EAMAX385C（兄弟機）</small></div><div class="track"><div class="fill" style="width:83.3%"><span class="v">4,070</span></div></div></div>
+      <div class="row"><div class="lab">RTX 4070 Laptop<small title="MAGNUS EN374070C ／ RTX 4070 Laptop ／ Core i7-13700HX">EN374070C</small></div><div class="track"><div class="fill" style="width:76.3%"><span class="v">3,728</span></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-no">07 / 安定性</span>
+    <h2 class="sec">複数回計測でのばらつき（再現性・安定性）</h2>
+    <p>本レビューが重視する安定性指標。複数回計測を実施したテストの変動係数（cv：標準偏差÷平均×100%）を一覧します。
+      本機は主要なGPU/CPU指標では 3DMark・Blender・Cinebench CPU が <strong class="key">cv 0.06〜0.13%</strong> と、比較群を含めても際立って小さいばらつきでした。
+      Procyon Essentials のみ3回計測中1回が高め（4,446）に振れ cv 1.20% ですが、いずれも実用上の再現性は十分です。</p>
+    <table class="data">
+      <thead><tr><th>テスト</th><th>中央値</th><th>min–max</th><th>cv%</th><th>計測回</th></tr></thead>
+      <tbody>
+        <tr class="me-row"><td>Time Spy Extreme</td><td class="me">5,648</td><td>5,641–5,650</td><td class="me">0.08</td><td>3</td></tr>
+        <tr class="me-row"><td>Speed Way</td><td class="me">2,066</td><td>2,064–2,067</td><td class="me">0.07</td><td>3</td></tr>
+        <tr class="me-row"><td>Steel Nomad</td><td class="me">2,170</td><td>2,169–2,172</td><td class="me">0.07</td><td>3</td></tr>
+        <tr class="me-row"><td>Blender (HIP)</td><td class="me">1,730.27</td><td>1,728.99–1,731.07</td><td class="me">0.06</td><td>3</td></tr>
+        <tr class="me-row"><td>Cinebench CPU</td><td class="me">7,568</td><td>7,561–7,581</td><td class="me">0.13</td><td>3</td></tr>
+        <tr class="me-row"><td>Procyon Essentials</td><td class="me">4,355</td><td>4,354–4,446</td><td class="me">1.20</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:13.5px">※ Procyon Photo は1回計測のため cv は非算出（比較群も同じ1回運用）。CPU・GPU・メモリが1チップ・1系統にまとまるAPU構成は、複数回計測での結果の揃い方に表れています。</p>
+  </section>
+
+  <section>
+    <span class="sec-no">08 / メモリ配分と拡張性</span>
+    <h2 class="sec">メモリ配分（VRAM割当）の実測と、128GBの活かし方</h2>
+    <p>本機のメモリ128GBは、BIOS 設定でシステム用とGPU（VRAM）用の配分を変更できます。
+      本レビューの実測構成は <strong class="key">システム 32GB : VRAM 96GB — カタログ上限の割当をそのまま実測</strong>したもので、
+      GPU-Z 読みの VRAM 98,304MB（96GB）を確認済みです。システム側 32GB は比較機材（32GB構成）と揃えています。
+      「VRAMに96GB割り当てるとシステムが苦しくなるのでは」という疑問に対しては、この構成のまま §03〜§07 の全テストが
+      完走し、かつ比較群水準のスコアが出ている、というのが実測の答えです。</p>
+
+    <h3>配分を変えると性能はどう変わるか — 兄弟機 385C の容量別実測</h3>
+    <p>配分の影響は、同一筐体の兄弟機 EAMAX385C（32GB）で3構成を実測して確認しました。
+      基準は横断比較と同じ <b>8GB 割当（システム24GB : VRAM 8GB）</b>です。
+      結果は明快で、<strong class="key">3DMark は割当量にほぼ非感応 — 8GB と 16GB の差は±1%以内</strong>でした。
+      一方、<strong class="key">極端に小さい 512MB 構成では Speed Way が −8.6% と明確に低下</strong>し、
+      Procyon Photo も −3.8% 下がります。「割当は大きくしても既存ベンチには効かないが、小さすぎると崖がある」という挙動です。</p>
+
+    <table class="data">
+      <thead><tr><th>テスト（385C 実測）</th><th>512MB（実測）</th><th>8GB（24:8）＝基準</th><th>16GB（16:16）</th></tr></thead>
+      <tbody>
+        <tr><td>3DMark Time Spy Extreme</td><td>5,012 <span class="muted">(−0.3%)</span></td><td class="me">5,026</td><td>4,988 <span class="muted">(−0.8%)</span></td></tr>
+        <tr><td>3DMark Speed Way</td><td>1,814 <span class="muted">(−8.6%)</span></td><td class="me">1,985</td><td>1,985 <span class="muted">(±0%)</span></td></tr>
+        <tr><td>3DMark Steel Nomad</td><td>2,052 <span class="muted">(+1.6%)</span></td><td class="me">2,020</td><td>2,008 <span class="muted">(−0.6%)</span></td></tr>
+        <tr><td>Procyon Photo Editing</td><td>8,164 <span class="muted">(−3.8%)</span></td><td class="me">8,484</td><td class="na">FAIL（3回とも完走せず）</td></tr>
+        <tr><td>Procyon Office (Essentials)</td><td>3,922 <span class="muted">(−3.6%)</span></td><td class="me">4,070</td><td>4,432 <span class="muted">(+8.9%)※</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:13px">※ 各3回計測の中央値（Photo / Essentials は各構成1回）。()内は8GB構成比。512MB構成はBIOS設定上の最小割当で、実測のVRAM認識値は約512MB。
+      16GB構成の Procyon Photo は3回とも完走せず（FAIL）、Essentials の +8.9% は1回計測のため参考値です。本表は本機・385C 固有の構成依存データのため、機材追加による更新は行いません（凍結）。</p>
+
+    <p>この結果を本機（395C / 128GB）に当てはめると、実務上の読み方はこうなります —
+      通常のオフィス・クリエイティブ用途なら配分はほぼ気にしなくてよく、
+      <b>大容量VRAMの価値は「速くなること」ではなく「大きなデータをGPUから直接扱えること」</b>にあります。
+      その本命であるローカルLLM（大規模言語モデル）の実測は、モデルサイズ×配分の組み合わせを含め、別記事で公開予定です。</p>
+
+    <h3>拡張性・設置自由度 — 3×M.2・USB4・Wi-Fi 7</h3>
+    <p>ストレージは M.2 NVMe（PCIe 4.0 ×4）を3基まで搭載でき、ミニPCとしては潤沢です。前面の USB4（40Gbps）は
+      高速ストレージやドッキング拡張に使え、映像出力も担います（HDMI×2 と合わせ最大4画面）。
+      有線 2.5GbE×2 と Wi-Fi 7 でネットワーク側の選択肢も広く、壁掛けブラケット同梱で設置の自由度は EN シリーズ同様です。</p>
+    <div class="grid2">
+      <figure class="cell"><img src="images/ZBOX-EAMAX395C-barebone-image04.jpg" alt="EAMAX395C 背面I/O: DisplayPort x2, HDMI x2, USB 3.2 x4, 2.5GbE x2, Wi-Fiアンテナ端子, DC-IN"></figure>
+      <figure class="cell"><img src="images/ZBOX-EAMAX395C-barebone-image07.jpg" alt="EAMAX395C 同梱物: 壁掛けマウント, Wi-Fiアンテナ, USBフラッシュ, クイックスタートガイド, 電源アダプター"></figure>
+    </div>
+    <figcaption>左: 背面 I/O（DP×2 / HDMI×2 / USB 3.2×4 / 2.5GbE×2 / Wi-Fiアンテナ / DC-IN）。右: 同梱物 — 壁掛けブラケット／Wi-Fiアンテナ×2／ドライバーUSB／クイックスタートガイド／電源アダプター・ケーブル（※構成は地域・モデルにより異なる）。</figcaption>
+  </section>
+
+  <section>
+    <span class="sec-no">09 / 用途</span>
+    <h2 class="sec">想定される用途</h2>
+    <p>ここまでの実測を踏まえ、本機に適した代表的な用途を、計測結果と結びつけて整理します。</p>
+
+    <h3>CPU並列処理が主体の業務端末・開発機</h3>
+    <p>Cinebench CPU 7,568 pts（比較群トップ）と cv 0.13% の再現性は、ビルド・コンパイル、データ集計・変換、
+      複数コンテナ／仮想マシンの常駐といった CPU 主体のワークロードに直結します。
+      デスクトップ dGPU 機を置けない省スペース環境で、CPU 性能を最優先する構成として選べます。</p>
+
+    <h3>大容量メモリを常駐させる業務</h3>
+    <p>128GB LPDDR5X は、インメモリのデータ処理・大規模スプレッドシートやCADデータの常駐・多数のアプリケーション併用に余裕を持たせます。
+      メモリはオンボードのため後から増やせない点は逆に言えば構成が固定できるということでもあり、キッティング・資産管理の観点では扱いやすい仕様です。
+      GPU から大容量メモリを直接使うローカルLLM用途の実測は別記事で扱います。</p>
+
+    <h3>ローカルAI・研究開発の検証環境として</h3>
+    <p>Ryzen AI MAX+ 395 系がAI用途で注目される理由は、統合メモリの大容量をGPUから直接扱える点にあります。本機については、その土台に関わる部分は実測済みです — VRAM 96GB 割当（システム32GB : VRAM 96GB）の構成で全テストが完走し性能が維持されること、配分を変えたときの挙動（兄弟機385Cの容量別実測）、16コアCPUの処理性能（Cinebench CPU 7,568 pts・比較群トップ）と計測の再現性（cv 0.06〜0.13%）は、AIの研究開発やPoCで「大きなモデルやデータを手元の1台に載せて試す」検証環境の適性を裏づける材料になります。
+      ただし<b>ローカルLLMの推論速度そのものは本レビューでは未検証</b>で、扱えるモデルサイズはメモリ容量からの目安にすぎません。推論の実測は別記事で扱う前提で、本記事では土台の実測と切り分けて位置づけてください。</p>
+
+    <h3>省スペースの多画面業務・写真編集の実務機</h3>
+    <p>HDMI×2＋DisplayPort×2（USB4経由）で最大4画面、Dual 2.5GbE と壁掛け対応。Procyon Photo 8,374 / Essentials 4,355 は
+      dGPU 機の約85〜98%水準で、写真編集を含む日常業務は統合GPUで実用になります。窓口・受付・執務席の多画面端末にも収まります。</p>
+  </section>
+
+  <section>
+    <span class="sec-no">10 / まとめ</span>
+    <h2 class="sec">まとめ — どんな現場に向くか</h2>
+    <p>ZBOX MAGNUS EAMAX395C は、<strong class="key">「16コアCPU＋128GBメモリ」を 2.65L で安定運用したい現場</strong>に向く一台です。
+      CPU は比較群トップ、写真編集・オフィスの複合ワークは dGPU 機との差が小さく、計測の再現性（cv 0.06〜0.13%）も高い。
+      一方、3D描画・GPUレンダリング・CUDA前提のAIツールでは dGPU 搭載機（MAGNUS ONE / EN）が明確に有利で、そこは適所が分かれます。
+      兄弟機 EAMAX385C は GPU系で本機の9割前後・写真編集はほぼ同点のため、CPUコア数と128GBメモリ（と最大96GB VRAM）が
+      必要かどうかが、395C を選ぶ判断軸になります。</p>
+
+    <div class="verdict">
+      <h3>適所マップ</h3>
+      <div class="cols">
+        <div class="fit">
+          <h4>向く</h4>
+          <ul>
+            <li>CPU並列処理（ビルド・データ処理・仮想化）の省スペース機</li>
+            <li>128GBメモリを常駐させる業務・検証環境</li>
+            <li>多画面（最大4画面）× 2.5GbE×2 の業務端末</li>
+            <li>ローカルLLMを見据えた大容量VRAM構成（実測は別記事）</li>
+          </ul>
+        </div>
+        <div class="unfit">
+          <h4>他候補が向く</h4>
+          <ul>
+            <li>GPUレンダリング・3D描画最優先 → RTX 5070（MAGNUS ONE）</li>
+            <li>画像生成AI（ComfyUI 等 CUDA前提）→ RTX 5060 Ti 16GB（MAGNUS EN）</li>
+            <li>CPU 8コアで足り、コストを抑えたい → EAMAX385C</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin:24px 0 4px"><a class="cta" href="https://hub.zotac.co.jp/catalogs/zbox/eamax395c/">ZBOX MAGNUS EAMAX395C の製品ページ・全仕様を見る →</a></p>
+  </section>
+
+  <section>
+    <span class="sec-no">11 / データ</span>
+    <h2 class="sec">付録: 全ベンチマーク結果</h2>
+    <p>本記事チャートの元数値を一覧にまとめます（すべて <b>中央値</b>。計測条件は <a class="xref" href="#s02">§02</a>、各機の識別も <a class="xref" href="#s02">§02</a> の比較表を参照）。比較はすべて ZBOX MAGNUS 系。</p>
+    <div class="tablewrap">
+      <table class="results">
+        <thead>
+          <tr>
+            <th class="test">テスト</th>
+            <th class="me">Radeon 8060S<span class="s">EAMAX395C（本機）</span><span class="s">Ryzen AI MAX+ 395</span></th>
+            <th>Radeon 8050S<span class="s">EAMAX385C（兄弟機）</span><span class="s">Ryzen AI MAX 385</span></th>
+            <th>RTX 5070（Intel）<span class="s">EU275070C</span><span class="s">Core Ultra 7 265</span></th>
+            <th>RTX 5070（AMD）<span class="s">ER98N5070C</span><span class="s">Ryzen 9 9850HX</span></th>
+            <th>RTX 5060 Ti<span class="s">EN275060TC</span><span class="s">Core Ultra 7 255HX</span></th>
+            <th>RTX 4070 Desktop<span class="s">ERP74070C</span><span class="s">Core i7-13700</span></th>
+            <th>RTX 4070 Laptop<span class="s">EN374070C</span><span class="s">Core i7-13700HX</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Time Spy Extreme<span class="u">score・高いほど良い</span></th><td class="me">5,648</td><td>5,026</td><td>10,562</td><td>10,365</td><td>7,674</td><td>7,833</td><td>5,527</td></tr>
+          <tr><th scope="row">3DMark Speed Way<span class="u">score・高いほど良い</span></th><td class="me">2,066</td><td>1,985</td><td>5,827</td><td>5,769</td><td>4,119</td><td>4,498</td><td>2,951</td></tr>
+          <tr><th scope="row">3DMark Steel Nomad<span class="u">score・高いほど良い</span></th><td class="me">2,170</td><td>2,020</td><td>5,283</td><td>5,251</td><td>3,620</td><td>3,999</td><td>2,662</td></tr>
+          <tr><th scope="row">Cinebench 2026 GPU<span class="u">pts・高いほど良い</span></th><td class="me bad">未計測</td><td class="bad">未計測</td><td>74,746</td><td>73,744</td><td>61,312</td><td>68,598</td><td>45,669</td></tr>
+          <tr><th scope="row">Blender Benchmark (GPU)<span class="u">score・高いほど良い</span></th><td class="me">1,730</td><td>1,492</td><td>6,010</td><td>5,899</td><td>4,327</td><td>5,320</td><td>3,608</td></tr>
+          <tr><th scope="row">Cinebench 2026 CPU<span class="u">pts・高いほど良い</span></th><td class="me">7,568</td><td>4,056</td><td>5,760</td><td>5,286</td><td>5,618</td><td>4,024</td><td>3,645</td></tr>
+          <tr><th scope="row">ComfyUI SDXL (1024)<span class="u">秒/枚・短いほど良い</span></th><td class="me bad">非対応(NA)</td><td class="bad">非対応(NA)</td><td>9.05</td><td>9.09</td><td>12.08</td><td>10.08</td><td>15.15</td></tr>
+          <tr><th scope="row">ComfyUI SDXL Hires<span class="u">秒/枚・短いほど良い</span></th><td class="me bad">非対応(NA)</td><td class="bad">非対応(NA)</td><td>28.29</td><td>28.76</td><td>38.52</td><td>31.32</td><td>47.89</td></tr>
+          <tr><th scope="row">Procyon Photo Editing<span class="u">score・高いほど良い</span></th><td class="me">8,374</td><td>8,484</td><td>9,195</td><td>9,882</td><td>8,678</td><td>8,771</td><td>6,404</td></tr>
+          <tr><th scope="row">Procyon Office (Essentials)<span class="u">score・高いほど良い</span></th><td class="me">4,355</td><td>4,070</td><td>4,884</td><td>4,766</td><td>4,430</td><td>4,685</td><td>3,728</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:12.5px">凡例: 値は3回計測（Blender / ComfyUI / Procyon は一部1回）の中央値。ComfyUI のみ「秒/枚（短いほど良い）」で、CUDA（NVIDIA）環境のみ対象。
+      Cinebench 2026 GPU は本機・385C で実行が完了せず未計測。Blender は NVIDIA機=OptiX / 本機・385C=HIP。385C は 8GB（24:8）配分構成・3DMark は実行ログからの復元値。</p>
+  </section>
+
+  <section>
+    <span class="sec-no">12 / FAQ</span>
+    <h2 class="sec">よくある質問</h2>
+
+    <details open>
+      <summary>EAMAX395C のCPU性能はどのくらい？</summary>
+      <div class="a">Cinebench 2026 CPU で 7,568 pts（3回計測の中央値・cv 0.13%）。同条件で計測したデスクトップ Core Ultra 7 265 搭載機（5,760 pts）を約31%上回り、比較した ZBOX MAGNUS 系実機の中でトップです。Time Spy Extreme の CPU スコアも 11,545 と高く、16コア/32スレッドのマルチコア性能がこのクラスのミニPCとして際立ちます。</div>
+    </details>
+    <details>
+      <summary>統合GPU（Radeon 8060S）の3D描画性能は実用になる？</summary>
+      <div class="a">3DMark Speed Way 2,066 / Steel Nomad 2,170 / Time Spy Extreme 5,648（3回計測の中央値）。専用GPU搭載機（RTX 5070 機の35〜54%）とは土俵が異なりますが、Time Spy Extreme では前世代のモバイル RTX 4070 Laptop 搭載機（5,527）と同水準です。写真編集・オフィスの複合ワーク（Procyon）は dGPU 機の約85〜98%に収まり、日常業務の範囲では実用水準です。</div>
+    </details>
+    <details>
+      <summary>128GBメモリと「最大96GB共有VRAM」は何に効く？</summary>
+      <div class="a">メインメモリ128GBの一部をBIOS設定でVRAMとして割り当てられます（カタログ上限96GB。本レビューは32GB:96GBの実測構成で、GPU-Z読み98,304MBを確認）。兄弟機385Cの配分別実測では、3DMarkは割当量にほぼ非感応で、極端に小さい512MB構成のみ低下しました。つまり大容量割当の価値は既存ベンチの高速化ではなく、大きなデータをGPUから直接扱えることにあります。その本命であるローカルLLMの実測は別記事で公開予定です。</div>
+    </details>
+    <details>
+      <summary>AI研究開発やローカルLLMの検証機として使える？</summary>
+      <div class="a">土台になる部分は実測済みです。128GBメモリからVRAMへ最大96GBを割り当てた構成（GPU-Z読み98,304MB）で全ベンチマークが完走し、配分別の挙動も兄弟機385Cで実測しています。16コアCPUは Cinebench CPU 7,568 pts で比較群トップでした。一方、<b>ローカルLLMの推論速度は本レビューでは計測しておらず、別記事で公開予定</b>です。載せられるモデルサイズはメモリ容量（最大96GB割当）からの目安として捉え、推論性能の実測値は本記事にはありません。</div>
+    </details>
+    <details>
+      <summary>兄弟機 EAMAX385C との違いは？</summary>
+      <div class="a">395C は Ryzen AI MAX+ 395（16コア/32T）＋ Radeon 8060S（最大96GB共有VRAM）＋128GB、385C は Ryzen AI MAX 385（8コア/16T）＋ Radeon 8050S（最大24GB）＋32GB です。実測では本機（395C）が385C比でGPU系（3DMark・Blender）は +4〜16%、Cinebench CPU は +87% と CPU の差が大きく、写真編集（Procyon Photo）はほぼ同点でした。筐体・I/O・設置性は共通なので、CPUコア数とメモリ/VRAM容量の要否で選ぶのが実測に沿った判断です。</div>
+    </details>
+    <details>
+      <summary>どんな業務・用途に向く？</summary>
+      <div class="a">16コアCPUと128GBメモリを 2.65L で運用できるため、CPU並列処理（ビルド・データ処理・仮想化）、大容量メモリ常駐の業務、省スペースの多画面業務端末に向きます。一方、CUDA前提のツール（ComfyUI 等の画像生成AI）や重量級GPUレンダリングは NVIDIA dGPU 搭載機（MAGNUS EN / ONE）が適します。</div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>ZOTAC ZBOX MAGNUS EAMAX395C ベンチマークレビュー</b></p>
+    <div class="meta">
+      計測方法: 社内のベンチマーク自動化環境による実測の中央値（原則複数回・一部1回）／ 電源プラン＝高パフォーマンス ／ 計測 2026-07-01〜02（EAMAX395C・32:96構成）・2026-06-21〜22（EAMAX385C）
+    </div>
+    <div class="disc">
+      ※ 掲載のベンチマーク値は本レビューのテスト構成・ドライバ・計測環境での実測値であり、構成や条件により変動します。
+      比較は ZBOX MAGNUS 系の実機に限定しています。製品仕様・付属品は地域／ロットにより異なる場合があります。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var imgs = document.querySelectorAll('main img');
+  if(!imgs.length) return;
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role','dialog');
+  lb.setAttribute('aria-modal','true');
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">&times;</button><img alt=""><figcaption></figcaption>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('figcaption');
+  function open(src, alt){
+    lbImg.src = src; lbImg.alt = alt || '';
+    if(alt){ lbCap.textContent = alt; lbCap.style.display = ''; } else { lbCap.style.display = 'none'; }
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+  for(var i=0;i<imgs.length;i++){
+    (function(im){ im.addEventListener('click', function(){ open(im.currentSrc || im.src, im.getAttribute('alt')); }); })(imgs[i]);
+  }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
