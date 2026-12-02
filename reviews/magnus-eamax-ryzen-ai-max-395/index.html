@@ -263,6 +263,13 @@
   .data tr.me-row td:first-child{border-left:3px solid var(--yellow)}
   .na{color:var(--ink-light)}
 
+  .datawrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .datawrap table{margin:0}
+  @media(max-width:620px){
+    .datawrap table.data{min-width:460px}
+    .datawrap table.data.wide{min-width:520px}
+  }
+
   .tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
   .results{width:100%;min-width:760px;border-collapse:collapse;font-size:13px;margin:0}
   .results th,.results td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
@@ -768,6 +775,7 @@
     <p>本レビューが重視する安定性指標。複数回計測を実施したテストの変動係数（cv：標準偏差÷平均×100%）を一覧します。
       本機は主要なGPU/CPU指標では 3DMark・Blender・Cinebench CPU が <strong class="key">cv 0.06〜0.13%</strong> と、比較群を含めても際立って小さいばらつきでした。
       Procyon Essentials のみ3回計測中1回が高め（4,446）に振れ cv 1.20% ですが、いずれも実用上の再現性は十分です。</p>
+    <div class="datawrap">
     <table class="data">
       <thead><tr><th>テスト</th><th>中央値</th><th>min–max</th><th>cv%</th><th>計測回</th></tr></thead>
       <tbody>
@@ -779,6 +787,7 @@
         <tr class="me-row"><td>Procyon Essentials</td><td class="me">4,355</td><td>4,354–4,446</td><td class="me">1.20</td><td>3</td></tr>
       </tbody>
     </table>
+    </div>
     <p class="muted" style="font-size:13.5px">※ Procyon Photo は1回計測のため cv は非算出（比較群も同じ1回運用）。CPU・GPU・メモリが1チップ・1系統にまとまるAPU構成は、複数回計測での結果の揃い方に表れています。</p>
   </section>
 
