@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 375" role="img" aria-label="ミニPCから2台のモニターへの接続模式図">
+  <style>
+    .ln{stroke:#2A2D2F;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .acc{stroke:#E6BE00;stroke-width:2.4;fill:none;stroke-linecap:round}
+    .t{font-family:'Noto Sans JP',sans-serif;font-size:16px;fill:#2A2D2F;font-weight:700}
+    .s{font-family:'Noto Sans JP',sans-serif;font-size:13.5px;fill:#6D6E71}
+  </style>
+  <!-- ミニPC -->
+  <rect x="40" y="120" width="190" height="100" class="ln"/>
+  <circle cx="70" cy="200" r="7" class="ln"/>
+  <rect x="150" y="190" width="26" height="12" class="ln"/>
+  <rect x="186" y="190" width="26" height="12" class="ln"/>
+  <text x="135" y="102" text-anchor="middle" class="t">ミニPC</text>
+  <text x="135" y="248" text-anchor="middle" class="s">映像出力 ×2 が必要</text>
+  <!-- 接続線 -->
+  <path d="M230 150 C 380 150, 430 75, 560 75" class="acc"/>
+  <path d="M230 185 C 380 185, 430 240, 560 240" class="acc"/>
+  <text x="395" y="112" text-anchor="middle" class="s">映像出力 1</text>
+  <text x="395" y="228" text-anchor="middle" class="s">映像出力 2</text>
+  <!-- モニター1 -->
+  <rect x="560" y="25" width="300" height="100" class="ln"/>
+  <path d="M710 125 V146 M665 146 H755" class="ln"/>
+  <text x="790" y="80" text-anchor="middle" class="s">モニター 1</text>
+  <!-- モニター2 -->
+  <rect x="560" y="190" width="300" height="100" class="ln"/>
+  <path d="M710 290 V311 M665 311 H755" class="ln"/>
+  <text x="790" y="245" text-anchor="middle" class="s">モニター 2</text>
+  <text x="460" y="362" text-anchor="middle" class="s">端子の例：HDMI／DisplayPort／USB-C（汎用の模式図。実際の出力数・端子は製品仕様で確認）</text>
+</svg>

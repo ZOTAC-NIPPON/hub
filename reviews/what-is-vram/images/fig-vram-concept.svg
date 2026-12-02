@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 556" width="800" height="556" role="img" aria-label="VRAMの使われ方の概念図">
+  <style>
+    .title { font: bold 22px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .subtitle { font: 14px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #6D6E71; }
+    .legend-title { font: bold 14px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .legend-body { font: 13px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .note { font: 12px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #6D6E71; }
+    .seg-label-w { font: bold 19px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #ffffff; }
+    .seg-num-w { font: bold 22px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #ffffff; }
+    .seg-label-d { font: bold 17px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .grow { font: bold 15px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #8A6D00; }
+  </style>
+
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#E8E6DF"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#A8A294" stroke-width="3"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="38" class="title">VRAMの使われ方（概念図）</text>
+  <text x="40" y="64" class="subtitle">例：7BモデルをQ4（4ビット量子化）で動かす場合。VRAMの中身は大きく3つに分かれます。</text>
+
+  <!-- VRAM全体の枠 -->
+  <rect x="40" y="84" width="720" height="168" rx="8" ry="8" fill="none" stroke="#2A2D2F" stroke-width="2"/>
+  <text x="52" y="106" class="legend-title">VRAM（GPU専用メモリ）</text>
+  <text x="446" y="106" class="grow">増える</text>
+
+  <!-- 内訳バー（新版のバーに差し替え） -->
+  <!-- 重み：約55% -->
+  <rect x="52" y="116" width="380" height="116" fill="#3A3D3F"/>
+  <!-- KVキャッシュ：約27% -->
+  <rect x="432" y="116" width="190" height="116" fill="#FFE14D"/>
+  <!-- 作業スペース：約18% -->
+  <rect x="622" y="116" width="126" height="116" fill="url(#hatch)" stroke="#A8A294" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- 重みアイコン（ケトルベル） -->
+  <g>
+    <path d="M76,164 a16,10 0 0 1 32,0" fill="none" stroke="#ffffff" stroke-width="6"/>
+    <circle cx="92" cy="184" r="19" fill="#ffffff"/>
+    <circle cx="92" cy="184" r="8" fill="#3A3D3F"/>
+  </g>
+  <text x="126" y="168" class="seg-label-w">モデルの重み</text>
+  <text x="126" y="200" class="seg-num-w">約3.5GB</text>
+
+  <!-- KVキャッシュ：吹き出しが大きくなる -->
+  <path d="M448,142 L606,130" stroke="#B8860B" stroke-width="3" marker-end="url(#arrow)"/>
+  <g fill="#ffffff">
+    <rect x="450" y="182" width="26" height="18" rx="6"/>
+    <rect x="484" y="174" width="34" height="26" rx="7"/>
+    <rect x="526" y="162" width="44" height="38" rx="8"/>
+  </g>
+  <g fill="#B8860B">
+    <circle cx="458" cy="191" r="3"/>
+    <circle cx="501" cy="187" r="4"/>
+    <circle cx="548" cy="181" r="5"/>
+  </g>
+  <text x="446" y="224" class="seg-label-d">KVキャッシュ</text>
+
+  <!-- 作業スペース -->
+  <text x="685" y="168" text-anchor="middle" class="seg-label-d">作業</text>
+  <text x="685" y="190" text-anchor="middle" class="seg-label-d">スペース</text>
+
+  <text x="40" y="278" class="note">※ 各セグメントの幅は割合のイメージです。実際の配分はモデルや使い方で変わります。</text>
+
+  <!-- 凡例・説明 -->
+  <rect x="40" y="302" width="16" height="16" fill="#3A3D3F"/>
+  <text x="66" y="316" class="legend-title">モデルの重み</text>
+  <text x="66" y="338" class="legend-body">モデルのパラメータを保持する領域。大きさは「パラメータ数 × 1パラメータあたりのバイト数」で決まります。</text>
+  <text x="66" y="358" class="legend-body">例の重み分は、70億パラメータ × 約0.5バイト（Q4）＝ 約3.5GB です。</text>
+
+  <rect x="40" y="380" width="16" height="16" fill="#FFE14D"/>
+  <text x="66" y="394" class="legend-title">KVキャッシュ</text>
+  <text x="66" y="416" class="legend-body">推論中に生成されるキャッシュデータ。生成する文章（トークン数）が長くなるほど、使う容量が増えます。</text>
+
+  <rect x="40" y="438" width="16" height="16" fill="url(#hatch)" stroke="#A8A294" stroke-width="1"/>
+  <text x="66" y="452" class="legend-title">作業スペース</text>
+  <text x="66" y="474" class="legend-body">計算途中のデータなどを置く領域。重み分ぴったりでは足りず、余裕を見て確保します。</text>
+
+  <text x="40" y="506" class="note">合計の目安は本文の目安表を参照してください（7B・Q4で約4〜5GB。KVキャッシュ等を含みます）。</text>
+  <text x="40" y="526" class="note">数値はいずれも計算式ベースの目安です。</text>
+</svg>

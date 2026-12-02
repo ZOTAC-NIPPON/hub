@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 782" width="1240" height="782" role="img" aria-label="画像生成とLLMで、容量と演算の効き方がどう違うか（概念図）">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2A2D2F" stroke-width="1.6"/></pattern></defs>
+<rect width="1240" height="782" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="24" fill="#2A2D2F" font-weight="700" text-anchor="start">画像生成とLLM ― 「容量」と「演算」の効き方の違い（概念図）</text>
+<text x="40" y="76" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#6D6E71" text-anchor="start">GPUの演算と、VRAMの容量は別物。用途によって効き方が違う（黄色バッジ＝特に効く側）</text>
+<rect x="40" y="94" width="560" height="52" rx="8" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<rect x="55" y="107" width="34" height="22" rx="3" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<rect x="58" y="119" width="28" height="7" rx="0" fill="#FFE14D" stroke="none" stroke-width="1"/>
+<text x="104" y="115" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">VRAM ＝ 置ける容量</text>
+<text x="104" y="132" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">GPUが使うメモリ（統合メモリ型では共有されます）</text>
+<rect x="640" y="94" width="560" height="52" rx="8" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<path d="M 657,125 A 15,15 0 0 1 687,125" fill="none" stroke="#2A2D2F" stroke-width="2"/>
+<line x1="672" y1="125" x2="672" y2="114" stroke="#2A2D2F" stroke-width="2"/>
+<circle cx="672" cy="125" r="2.6" fill="#2A2D2F"/>
+<text x="704" y="115" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">GPUの演算性能 ＝ 計算の速さ</text>
+<text x="704" y="132" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">推論・生成の速さに大きく効く</text>
+<rect x="40" y="162" width="560" height="508" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="40" y="162" width="560" height="46" rx="10" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="40" y="194" width="560" height="14" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="64" y="192" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">画像生成</text>
+<rect x="64" y="218" width="30" height="20" rx="3" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<rect x="67" y="228" width="24" height="7" rx="0" fill="#FFE14D" stroke="none" stroke-width="1"/>
+<text x="104" y="236" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">容量（VRAM）</text>
+<rect x="371.0" y="214" width="205.0" height="26" rx="13" fill="#FFFFFF" stroke="#C9CACB" stroke-width="1"/>
+<text x="473.5" y="231.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="middle">こちらも必須 ― 重み＋作業領域</text>
+<text x="64" y="262" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="start">枠＝VRAMの容量</text>
+<rect x="64" y="270" width="296" height="118" rx="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2.5"/>
+<text x="74" y="292" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#2A2D2F" font-weight="700" text-anchor="start">作業領域（中間データ）</text>
+<rect x="74" y="303" width="62" height="34" rx="4" fill="#FFFFFF" stroke="#B8860B" stroke-width="1.5"/>
+<circle cx="93" cy="315" r="3.2" fill="none" stroke="#B8860B" stroke-width="1.6"/>
+<polyline points="83,330 98,319 108,325 116,322 129,330" fill="none" stroke="#B8860B" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="144" y1="320" x2="156" y2="320" stroke="#B8860B" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="160" y="297" width="88" height="44" rx="4" fill="#FFF6C4" stroke="#B8860B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="186" cy="312" r="3.2" fill="none" stroke="#D8C98A" stroke-width="1.6"/>
+<polyline points="172,331 193,318 208,326 220,321 237,331" fill="none" stroke="#D8C98A" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="72" y="344" width="280" height="36" rx="4" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="86" y="367" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start">モデルの重み</text>
+<text x="340" y="366" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#D8D8D5" text-anchor="end">選んだモデルで決まる</text>
+<text x="372" y="304" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">計算途中のデータを置く場所</text>
+<text x="372" y="324" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">解像度が高いほど広がる</text>
+<text x="372" y="344" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">拡張処理（Hires.Fix等）で広がる</text>
+<text x="64" y="412" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">容量が足りないと、エラーで止まるか大きく遅くなる</text>
+<text x="64" y="432" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">拡張機能（ControlNet等）の併用でも、使用量が大きく増える</text>
+<text x="64" y="452" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">使う容量は、重みと作業領域の合計で見る</text>
+<line x1="64" y1="470" x2="576" y2="470" stroke="#C9CACB" stroke-width="1"/>
+<rect x="303" y="459" width="22" height="22" rx="0" fill="#FAFAF8" stroke="none" stroke-width="1"/>
+<text x="314" y="476" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16" fill="#2A2D2F" font-weight="700" text-anchor="middle">＋</text>
+<path d="M 65,494 A 14,14 0 0 1 93,494" fill="none" stroke="#2A2D2F" stroke-width="2"/>
+<line x1="79" y1="494" x2="79" y2="484" stroke="#2A2D2F" stroke-width="2"/>
+<circle cx="79" cy="494" r="2.6" fill="#2A2D2F"/>
+<text x="104" y="496" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">演算（GPU）</text>
+<rect x="429.0" y="476" width="147.0" height="26" rx="13" fill="#FFD400" stroke="#B8860B" stroke-width="1"/>
+<text x="502.5" y="493.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">生成速度に大きく効く</text>
+<path d="M 92,570 A 50,50 0 0 1 192,570" fill="none" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="101.0" y1="570.0" x2="94.0" y2="570.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="106.49295844483801" y1="549.5" x2="100.43078061834694" y2="546.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="121.50000000000001" y1="534.492958444838" x2="118.00000000000001" y2="528.430780618347" stroke="#6D6E71" stroke-width="2"/>
+<line x1="142.0" y1="529.0" x2="142.0" y2="522.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="162.5" y1="534.492958444838" x2="166.0" y2="528.430780618347" stroke="#6D6E71" stroke-width="2"/>
+<line x1="177.507041555162" y1="549.5" x2="183.56921938165306" y2="546.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="183.0" y1="570.0" x2="190.0" y2="570.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="142" y1="570" x2="142" y2="535" stroke="#2A2D2F" stroke-width="3.5"/>
+<circle cx="142" cy="570" r="5" fill="#2A2D2F"/>
+<line x1="84" y1="576" x2="200" y2="576" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="224" y="530" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">生成速度はハードウェア性能に大きく依存する</text>
+<text x="224" y="548" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">連続生成では、持続性能・冷却も効いてくる</text>
+<text x="224" y="568" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="start">演算が弱いと</text>
+<rect x="298" y="559" width="180" height="10" rx="3" fill="#6D6E71" stroke="none" stroke-width="1"/>
+<text x="224" y="586" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="start">演算が強いと</text>
+<rect x="298" y="577" width="82" height="10" rx="3" fill="#FFD400" stroke="none" stroke-width="1"/>
+<text x="488" y="568" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="10.5" fill="#6D6E71" text-anchor="start">時間のイメージ</text>
+<rect x="64" y="592" width="512" height="62" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="80" y="618" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#2A2D2F" font-weight="700" text-anchor="start">重視点：VRAM容量と生成速度の両立</text>
+<text x="80" y="640" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">容量の確保と、速さを出す演算性能の両方が要る</text>
+<rect x="640" y="162" width="560" height="508" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="640" y="162" width="560" height="46" rx="10" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="640" y="194" width="560" height="14" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="664" y="192" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">LLM推論</text>
+<rect x="664" y="218" width="30" height="20" rx="3" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<rect x="667" y="228" width="24" height="7" rx="0" fill="#FFE14D" stroke="none" stroke-width="1"/>
+<text x="704" y="236" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">容量（VRAM）</text>
+<rect x="896.0" y="214" width="280.0" height="26" rx="13" fill="#FFD400" stroke="#B8860B" stroke-width="1"/>
+<text x="1036.0" y="231.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">関門 ― 足りないと動かないか大きく遅くなる</text>
+<text x="664" y="262" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="start">枠＝VRAMの容量。重みは載り、KVが伸びていく</text>
+<rect x="670" y="331" width="236" height="44" rx="3" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="684" y="358.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">① モデルの重み</text>
+<rect x="670" y="311" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="760" y1="314" x2="760" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="790" y1="314" x2="790" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="820" y1="314" x2="820" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="850" y1="314" x2="850" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="880" y1="314" x2="880" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<text x="678" y="325.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="10.5" fill="#2A2D2F" font-weight="700" text-anchor="start">② KVキャッシュ</text>
+<rect x="670" y="291" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="700" y1="294" x2="700" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="730" y1="294" x2="730" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="760" y1="294" x2="760" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="790" y1="294" x2="790" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="820" y1="294" x2="820" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="850" y1="294" x2="850" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="880" y1="294" x2="880" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<text x="680" y="287" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="10" fill="#6D6E71" text-anchor="start">空き＝まだ余裕がある</text>
+<line x1="664" y1="274" x2="664" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="912" y1="274" x2="912" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="664" y1="380" x2="912" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="656" y1="274" x2="920" y2="274" stroke="#2A2D2F" stroke-width="3.5"/>
+<circle cx="672" cy="398" r="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<polyline points="668.0,398.4 670.8,401.4 676.4,394.4" fill="none" stroke="#2A2D2F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686" y="402" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="start">短い生成：KVが収まる</text>
+<rect x="934" y="331" width="236" height="44" rx="3" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="948" y="358.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">① モデルの重み</text>
+<rect x="934" y="311" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="1024" y1="314" x2="1024" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1054" y1="314" x2="1054" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1084" y1="314" x2="1084" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1114" y1="314" x2="1114" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1144" y1="314" x2="1144" y2="328" stroke="#B8860B" stroke-width="1.2"/>
+<text x="942" y="325.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="10.5" fill="#2A2D2F" font-weight="700" text-anchor="start">② KVキャッシュ</text>
+<rect x="934" y="291" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="964" y1="294" x2="964" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="994" y1="294" x2="994" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1024" y1="294" x2="1024" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1054" y1="294" x2="1054" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1084" y1="294" x2="1084" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1114" y1="294" x2="1114" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1144" y1="294" x2="1144" y2="308" stroke="#B8860B" stroke-width="1.2"/>
+<rect x="934" y="271" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="964" y1="274" x2="964" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="994" y1="274" x2="994" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1024" y1="274" x2="1024" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1054" y1="274" x2="1054" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1084" y1="274" x2="1084" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1114" y1="274" x2="1114" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1144" y1="274" x2="1144" y2="288" stroke="#B8860B" stroke-width="1.2"/>
+<rect x="934" y="251" width="236" height="20" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<line x1="964" y1="254" x2="964" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="994" y1="254" x2="994" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1024" y1="254" x2="1024" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1054" y1="254" x2="1054" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1084" y1="254" x2="1084" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1114" y1="254" x2="1114" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<line x1="1144" y1="254" x2="1144" y2="268" stroke="#B8860B" stroke-width="1.2"/>
+<rect x="934" y="251" width="236" height="23" rx="0" fill="#FAFAF8" stroke="none" stroke-width="1"/>
+<rect x="934" y="251" width="236" height="23" fill="url(#hatch)"/>
+<path d="M 934,274 L 934,251 L 1170,251 L 1170,274" fill="none" stroke="#2A2D2F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1052.0" y="266.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="10.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">KVの入りきらない分</text>
+<line x1="928" y1="274" x2="928" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="1176" y1="274" x2="1176" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="928" y1="380" x2="1176" y2="380" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="920" y1="274" x2="1184" y2="274" stroke="#2A2D2F" stroke-width="3.5"/>
+<circle cx="936" cy="398" r="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<line x1="932.96" y1="394.96" x2="939.04" y2="401.04" stroke="#2A2D2F" stroke-width="2.2"/>
+<line x1="932.96" y1="401.04" x2="939.04" y2="394.96" stroke="#2A2D2F" stroke-width="2.2"/>
+<text x="950" y="402" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="start">長い生成：KVが入りきらない</text>
+<text x="664" y="426" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">例：7Bモデルに必要なメモリの目安は、FP16で約14GB、Q4（4bit量子化）で約4〜5GB</text>
+<text x="664" y="446" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">量子化で重みを小さくすれば載る場合もある（品質とトレードオフになる）</text>
+<line x1="664" y1="470" x2="1176" y2="470" stroke="#C9CACB" stroke-width="1"/>
+<line x1="914" y1="458" x2="914" y2="482" stroke="#B8860B" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M 665,494 A 14,14 0 0 1 693,494" fill="none" stroke="#2A2D2F" stroke-width="2"/>
+<line x1="679" y1="494" x2="679" y2="484" stroke="#2A2D2F" stroke-width="2"/>
+<circle cx="679" cy="494" r="2.6" fill="#2A2D2F"/>
+<text x="704" y="496" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">演算（GPU）</text>
+<rect x="966.5" y="476" width="209.5" height="26" rx="13" fill="#FFFFFF" stroke="#C9CACB" stroke-width="1"/>
+<text x="1071.25" y="493.5" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="middle">載った後の推論速度に大きく効く</text>
+<path d="M 688,574 A 54,54 0 0 1 796,574" fill="none" stroke="#2A2D2F" stroke-width="2.5"/>
+<line x1="697.0" y1="574.0" x2="690.0" y2="574.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="703.0288568297003" y1="551.5" x2="696.9666790032092" y2="548.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="719.5" y1="535.0288568297003" x2="716.0" y2="528.9666790032092" stroke="#6D6E71" stroke-width="2"/>
+<line x1="742.0" y1="529.0" x2="742.0" y2="522.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="764.5" y1="535.0288568297003" x2="768.0" y2="528.9666790032092" stroke="#6D6E71" stroke-width="2"/>
+<line x1="780.9711431702997" y1="551.5" x2="787.0333209967908" y2="548.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="787.0" y1="574.0" x2="794.0" y2="574.0" stroke="#6D6E71" stroke-width="2"/>
+<line x1="742" y1="574" x2="742" y2="535" stroke="#2A2D2F" stroke-width="3.5"/>
+<circle cx="742" cy="574" r="5" fill="#2A2D2F"/>
+<line x1="680" y1="580" x2="804" y2="580" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="824" y="538" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">推論速度は、GPUの演算性能（TOPS等）や</text>
+<text x="824" y="558" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">アーキテクチャに大きく依存する</text>
+<text x="824" y="578" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">ただし、容量の関門を越えた後の話</text>
+<rect x="664" y="592" width="512" height="62" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="680" y="618" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#2A2D2F" font-weight="700" text-anchor="start">重視点：まず載る容量、そのうえで推論速度</text>
+<text x="680" y="640" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">容量は関門、演算は載った後の速さ</text>
+<text x="40" y="694" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ 概念図です。ゲージは演算性能の概念表示で、枠・ブロック・バー・針の大きさや位置は、容量・性能の比率を表すものではありません。</text>
+<text x="40" y="716" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ LLM側のハッチは、重みが載ったうえで、生成が長くなって増えたKVキャッシュのうち、VRAMに入りきらない分（必要量が容量を超えた分）を表します。</text>
+<text x="40" y="738" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ FP16の約14GBは重み分のみの計算値です。Q4の約4〜5GBは、図2（計算フロー図）の「余裕込みの目安」と同じ値です。使い方によっては、さらに多く必要になる場合があります。</text>
+<text x="40" y="760" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ 統合メモリ型では、VRAMはシステムメモリと共有されます（本文参照）。</text>
+</svg>

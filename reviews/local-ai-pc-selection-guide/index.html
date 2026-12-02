@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ローカルAI向けPCの選定ガイド ― クラウドを使わずLLM・画像生成を動かすために | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="ローカルAI向けPCの選定ガイド。VRAMの見積もり方（パラメータ数と量子化）、システムメモリの役割、画像生成とLLMの要件の違い、ディスクリートGPU搭載機と統合メモリ型の分類を解説します。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ローカルAI向けPCの選定ガイド ― クラウドを使わずLLM・画像生成を動かすために">
+<meta property="og:description" content="VRAMの見積もり方と量子化、画像生成とLLMの要件の違い、ディスクリートGPU搭載機と統合メモリ型の分類を解説する、ローカルAI向けPCの選定ガイド。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/#article",
+      "headline": "ローカルAI向けPCの選定ガイド ― クラウドを使わずLLM・画像生成を動かすために",
+      "description": "ローカルAI向けPCの選定ガイド。VRAMの見積もり方（パラメータ数と量子化）、システムメモリの役割、画像生成とLLMの要件の違い、ディスクリートGPU搭載機と統合メモリ型の分類を解説します。",
+      "image": "https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/ogp.jpg",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ローカルAI向けPC"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ローカルAI向けPCの選定ガイド"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VRAMが不足するとどうなるのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VRAMが不足すると、AIモデルの読み込みが困難になる、または処理中にメモリ不足によりエラーが発生する場合があります。また、システムメモリへのスワップが発生し、パフォーマンスが著しく低下する可能性もあります。特に、大規模LLMや高解像度画像生成などでは、VRAMの容量が処理の可否に大きく影響するため、用途に応じた十分な容量を確保することが重要です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "量子化のレベルはどのように選べばよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "量子化は、モデルの精度とメモリ使用量、処理速度のバランスを調整するための技術です。4bitの量子化（Q4）ではメモリ使用量が最小となりますが、出力品質に影響が出る可能性があります。一方、8bit（Q8）やFP16では精度の保持が容易ですが、必要なメモリ量は増加します。用途や性能の優先順位に応じて、適切な量子化レベルを選択することが推奨されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メモリは増設可能ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ビデオメモリについては、原則として後からの増設はできません。ディスクリートGPUのビデオメモリはGPUの基板に実装されているため、購入後に容量を増やすことはできません。一方、統合メモリを採用した製品では、ビデオメモリはシステムメモリと共有されており、設定でビデオメモリへの割り当て量を変更できる場合があります。ただし、これは割り当ての変更であり、メモリそのものの増設とは別物です。システムメモリの増設可否は製品の設計や構成によって異なります。ディスクリートGPU搭載モデルでは、システムメモリがDIMMスロット形式のため、増設可能な場合が多いです。一方、統合メモリ型では、メモリがCPUと統合されており、物理的な増設ができないケースが多いです。そのため、特にディスクリートGPUモデルでは、購入時にビデオメモリ容量を含めて仕様を選定することが重要です。具体的な可否については、製品の仕様書を確認することをおすすめします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NVIDIA RTX Sparkについてはどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026年11月27日のNVIDIA発表では、RTX Spark搭載のコンパクトデスクトップがASUS・Dell・MSI等から発表されました。ZOTACもRTX Sparkへの参加を表明していますが、具体的な製品・発売時期は未発表です（2026年12月3日時点）。そのため現時点では、RTX Spark搭載のZOTAC製品を選定対象に含めることはできません。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .hl{background:none}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#fff;padding:6px 11px;border-radius:5px;letter-spacing:.02em}
+  .chip b{color:var(--yellow)}
+
+  .tldr{background:var(--bg-subtle);padding:22px 24px;margin:8px 0}
+  .tldr h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);font-family:var(--mono);margin-bottom:12px}
+  .tldr ul{list-style:none}
+  .tldr li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+  .tldr li:first-child{border-top:none}
+  .tldr li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:var(--yellow);border-radius:2px;transform:rotate(45deg)}
+  .num{font-family:var(--mono);font-weight:700}
+
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  strong.key{background:none;padding:0;font-weight:700}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .buyrow{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:14px 0 2px}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+
+  .column-box{background:var(--bg-subtle);padding:6px 24px 10px;margin:8px 0}
+  .column-box section{border-top:none;padding:30px 0 26px}
+
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+
+  .vs-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+  .vs-col{min-width:0}
+  .vs-compare figure{margin:10px 0 0}
+  .vs-compare img{width:100%;height:auto}
+  .vs-title{font-size:19px;margin:0 0 4px}
+  .vs-sub{color:var(--ink-sub,#6D6E71);font-size:13.5px;margin:0}
+  @media(max-width:640px){.vs-compare{grid-template-columns:1fr}}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .fig-center{max-width:440px;margin-left:auto;margin-right:auto}
+  .axis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:30px 0 6px}
+  .axis .ax h3{font-size:16px;margin:10px 0 6px}
+  .axis .ax p{font-size:13.5px;color:#3c3f41;margin:0;line-height:1.7}
+  .axis .ax svg{display:block}
+  @media(max-width:640px){.axis{grid-template-columns:1fr;gap:18px}}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:26px 0}
+  .tile .v{font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.2}
+  .tile .v small{font-size:14px}
+  .tile .c{font-size:12px;color:var(--ink-mid);margin-top:5px;line-height:1.55}
+  .tile{border-top:2px solid var(--ink);padding-top:10px}
+  .condlist{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:14px;margin:20px 0}
+  .condlist dt{font-weight:700}
+  .condlist dd{margin:0;color:#3c3f41}
+  .pcards{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:22px 0}
+  @media(max-width:640px){.pcards{grid-template-columns:1fr}}
+  .pcard .req{font-size:13px;color:var(--ink-mid);margin:12px 0 4px}
+  .pcard .name{font-weight:700;font-size:16.5px;margin:0 0 6px}
+  .pcard .basis{font-size:14px;color:#3c3f41;margin:0;line-height:1.75}
+
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+  .cta-block{background:var(--bg-subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 30px}
+  .cta-block h2{font-weight:900;font-size:clamp(19px,3vw,23px);line-height:1.4;margin-bottom:8px}
+  .cta-block p{font-size:14.5px;color:#3c3f41;margin:8px 0 2px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+  .cta-sub{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;border:1px solid var(--line-strong);letter-spacing:.02em}
+  .cta-sub:hover{border-color:var(--ink)}
+  @media(max-width:640px){.cta-block{padding:26px 20px}}
+</style>
+
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/local-ai-pc-selection-guide/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="自宅の書斎とオフィス・ラボの風景を背景に、MAGNUS EAMAX395C を置いたイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Selection Guide — Local AI</span>
+        <h1>ローカルAI向けPCの<span class="hl">選定ガイド</span><span class="h1-sub">クラウドを使わずLLM・画像生成を動かすために</span></h1>
+      </div>
+    </div>
+  </section>
+
+  <section id="s01">
+    <span class="sec-no">01 / 結論と定義</span>
+    <h2 class="sec">結論サマリーと定義</h2>
+    <p>ローカルAIとは、クラウド環境に依存せず、手元のPCやエッジデバイス上でAIモデルを実行する方式のことを指します。近年、大規模言語モデル（LLM）や画像生成モデルのローカル実行が注目されている背景には、データの安全性向上や通信コストの削減、処理の即時性といった要因があります。ローカルAIを導入する際には、処理能力の確保と柔軟な構成選択が不可欠であり、特にビデオメモリ（VRAM）の容量やシステムメモリの確保、用途に応じたハードウェア構成の選択が選定の中心となります。</p>
+    <p>VRAMはGPUがAI処理を効率的に行うために必要となるメモリであり、モデルのパラメータ数と量子化のレベルに応じて必要量が決まります。一般的に、パラメータ数が多いモデルほど、また量子化レベルが低い（精度が高い）モデルほど多くのVRAMが必要になります。KVキャッシュなど、処理中の一時的なデータもVRAMを占有するため、モデルの動作を安定させるには、実際の必要量よりも余裕をもって確保することが求められます。一方で、システムメモリ（RAM）はモデルファイルのロードや処理の補助として使用されるため、特にLLMのような大規模モデルをローカルで動かす場合には、十分な容量を確保することが重要です。</p>
+    <p>ローカルAIに適したPCの構成は、用途に応じて大きく分けると「ディスクリートGPU搭載機」と「統合メモリ型」の2つのタイプに分類されます。ディスクリートGPU搭載機は、GPUに専用のVRAMを備えており、高精度なLLM推論や高速な画像生成に適しています。一方、統合メモリ型はCPUとGPUが1つのメモリ空間を共有する方式で、構成がコンパクトで設置場所の制約が少ないという特徴があります。ただし、統合メモリ型はメモリ帯域がCPUとGPUで共有されるため、処理性能の面ではディスクリートGPU搭載機と比べてやや劣る傾向があります。</p>
+    <p>また、ローカルAIにおいては「量子化」という技術も重要な選定要素になります。量子化はモデルのパラメータをより少ないビット数で表現することで、モデルのサイズと必要メモリを削減する方法です。例えば、FP16（16bit）で表現されるパラメータをQ8（8bit）やQ4（4bit）に変換することで、メモリ使用量はそれぞれ約半分や約四分の一になります。ただし、量子化を強めるとモデルの出力品質に影響が出る可能性があるため、精度と速度、メモリ使用量のバランスを考慮して最適なレベルを選択する必要があります。</p>
+    <p>さらに、エッジAIとしてのローカルAI実行は、ネットワークに依存しない処理が可能なため、オフライン環境での運用やリアルタイム性の高い用途に適しています。また、データを外部に送信せずに処理できるため、情報セキュリティの観点でも有利です。こうした特徴は、特にプライバシーの高い用途や、通信インフラが不安定な場面での導入において大きなメリットとなります。</p>
+    <p>これらの選定要素を踏まえると、ローカルAI向けPCの選定は、単に処理性能を追求するだけではなく、用途に応じた柔軟な構成設計と、メモリや量子化の特性を理解した選択が求められます。次以降の節では、具体的な選定要素についてさらに深く掘り下げながら、導入手順や注意点について解説していきます。</p>
+  </section>
+  <section id="s02">
+    <span class="sec-no">02 / ローカルで動かす理由</span>
+    <h2 class="sec">なぜローカルで動かすのか ― 情報管理・コスト構造・応答性</h2>
+    <p>ローカルでAIモデルを動かす方式には、クラウド依存型にない独自の利点があります。特に情報管理の観点、コスト構造の観点、そして応答性という3つの側面において、ローカル実行は多くのユーザーにとって魅力的な選択肢となる理由があります。</p>
+    <figure><img src="images/scene-desk.jpg" alt="書斎のデスクとモニター（ローカルAIの利用シーン）" width="1600" height="667"><figcaption>データを外部に出さず、手元の環境でAIを動かす利用シーン</figcaption></figure>
+    <h3>情報管理：データを外部に出さずに処理できる</h3>
+    <p>ローカル実行では、AIモデルの推論処理がユーザー自身が管理するデバイス内で行われるため、処理対象となるデータを外部サーバーに送信する必要がありません。これは、特にプライバシーが重要となるデータや、法規制の対象となる情報を扱う場合において大きなメリットとなります。たとえば、企業が顧客情報や社内文書を基にLLMを動かす際、データがクラウドに流出するリスクを防ぐことは、セキュリティとコンプライアンスの観点から非常に重要です。ローカル実行は、こうした情報をできるだけ外部に漏らさずに処理する仕組みを提供します。</p>
+    <p>また、データの外部流出を防ぐことで、AI処理の透明性を高めることも可能です。処理の全工程が自社内や信頼できる環境内で完結するため、第三者による監査や内部統制がしやすく、ビジネスプロセスの信頼性を強化する手段ともなります。</p>
+    <h3>コスト構造：従量課金モデルに依存しない固定費での運用が可能</h3>
+    <p>クラウドベースのAIサービスは、多くの場合、従量課金モデルに基づいて料金が設定されています。これは、実際の利用量に応じて料金が変動するため、業務量の変化に伴うコストの増減が生じる可能性があります。一方で、ローカル実行では、初期の機器導入費用と運用にかかる電力や保守費用を除けば、処理自体に発生する追加的な課金は発生しません。これは、特にAIを頻繁に利用する業務において、長期的に見ればコストを安定化させる効果が期待できます。</p>
+    <p>さらに、AI処理を自社内や自前で行えることで、クラウドプロバイダーへの依存を減らすことも可能です。これにより、サービスの価格変動や利用制限などの影響を最小限に抑え、自社の運用方針に合った柔軟なコスト管理が可能になります。</p>
+    <h3>応答性：ネットワーク遅延の影響を受けない即時性</h3>
+    <p>AIモデルをクラウド上に依存させた場合、ユーザーの入力がサーバーに送信され、そこで処理が行われた後に結果が返送されるというプロセスが必要になります。この「ネットワーク遅延」は、特にリアルタイム性が求められる業務において大きな障害となることがあります。たとえば、顧客対応やサポート業務において、AIによる即時的な返答が求められる場面では、この遅延は体験の質を低下させる要因になります。</p>
+    <p>ローカル実行では、処理がユーザーのデバイス内で完結するため、ネットワークを通す必要がありません。これにより、応答速度を短縮することが可能で、特に即時性が求められる用途において大きなメリットがあります。また、ネットワークの接続状況に左右されないため、オフライン環境下での利用も可能になります。これは、通信インフラが不安定な場所や、移動中の業務においても有用です。</p>
+    <h3>結論</h3>
+    <p>ローカル実行は、単にコストを抑えるための代替手段ではなく、情報管理、コスト構造、応答性という観点から、さまざまな業務シーンにおいて適した選択肢となる可能性を持っています。特にプライバシー保護やコストの安定性、即時性が求められる用途では、ローカルAIを動かす方式が最適な選択肢として検討されるべきです。これらの利点を踏まえながら、ローカルAIを導入する際の選定ポイントを次の節で詳しく見ていきます。</p>
+    <p>なお、法人で導入前に実機を試したい場合は、<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/">評価機貸出</a>をご利用いただけます。</p>
+  </section>
+  <section id="s03">
+    <span class="sec-no">03 / 要件の考え方</span>
+    <h2 class="sec">要件の考え方：VRAMが中心、次にシステムメモリ</h2>
+    <p>ローカルAIを動かす際のハードウェア設計において、最も重要なのはVRAMの容量です。これは、AIモデルがメモリ上に展開されることによるものです。特にLLM（大規模言語モデル）のようなパラメータ数の多いモデルは、モデルそのもののデータをメモリに載せない限り、推論が実行できません。また、画像生成においても、モデルの重みや生成された画像データを一時的に保持するため、十分なVRAMが必要です。</p>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>一口コラム：VRAMとは？</b></p>
+      <p>VRAMは、GPU専用のメモリで、AIモデルの重みや計算途中のデータを置く作業領域です。PCのメインメモリ（RAM）とは別物で、ここに入りきらないモデルは動かないか、大きく速度が落ちます。この記事では、動かしたいモデルに対してVRAMが足りるかどうかが、選定の最初の分かれ目になります。</p>
+      <p>詳しくは：<a class="xref" href="https://hub.zotac.co.jp/reviews/what-is-vram/">「VRAMとは」（G-2）</a></p>
+    </div>
+    <h3>必要なVRAMを見積もる ― 4つのステップ</h3>
+    <p>VRAMの必要量は、主に「モデルのパラメータ数」と「量子化のレベル」によって決まります。動かしたいモデルが決まっていれば、次の4ステップで見積もることができます。</p>
+    <p><b>ステップ1：モデルのパラメータ数を確認しましょう</b></p>
+    <p>モデルパラメータ数は、LLMの規模を示す数値です。7B（70億）、14B（140億）など、モデル名や配布ページに記載されています。まず、動かしたいモデルのパラメータ数を確認しましょう。</p>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>一口コラム：パラメータ数の「B」の読み方</b></p>
+      <p>モデル名の「7B」「14B」の数字がパラメータ数で、Bは10億（Billion）を表します。7Bは70億、14Bは140億です。パラメータ数が大きいモデルほど表現力が高い一方、必要なVRAMも増えます。この記事では、VRAM見積もりの出発点になる数字です。</p>
+      <p>詳しくは：<a class="xref" href="https://hub.zotac.co.jp/reviews/what-is-vram/">「VRAMとは」（G-2）</a></p>
+    </div>
+    <p><b>ステップ2：量子化レベルから、1パラメータあたりのバイト数を決めましょう</b></p>
+    <p>パラメータは、1つひとつが数値です。その数値をどれくらい細かく記録するかで、1パラメータあたりのデータ量が変わります。細かく記録すれば正確ですが容量を食い、粗く記録すれば軽くなる代わりに、精度は少しずつ落ちます。この「記録の細かさ」を落としてモデルを軽くするのが量子化です。たとえるなら、写真の画質を落としてファイルサイズを小さくするイメージです。</p>
+    <p>量子化レベルごとの、1パラメータあたりのバイト数は次のとおりです。記録の細かさを半分にすると、バイト数も半分になります。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>量子化レベル</th><th>記録の細かさ</th><th>1パラメータあたりのバイト数</th></tr></thead>
+        <tbody>
+          <tr><td>FP16</td><td>16ビット（細かい）</td><td>2バイト</td></tr>
+          <tr><td>Q8</td><td>8ビット</td><td>約1バイト</td></tr>
+          <tr><td>Q4</td><td>4ビット（粗い）</td><td>約0.5バイト</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>一口コラム：量子化とは？</b></p>
+      <p>量子化は、パラメータの数値を「粗く」記録し直して、モデルを軽くする技術です。写真の画質を落とすとファイルが小さくなるように、数値の記録を粗くすると必要メモリが減ります。FP16→Q8→Q4の順に粗くなり、1パラメータあたりのバイト数は2バイト→約1バイト→約0.5バイトと減りますが、粗くしすぎると出力品質に影響が出る場合があります。この記事のVRAM見積もりでは、このバイト数が掛け算の前提になります。</p>
+      <p>詳しくは：「量子化とは」（G-5）（リンク先は公開実装時に設定）</p>
+    </div>
+    <p><b>ステップ3：掛け算して、重み分の容量を出しましょう</b></p>
+    <h3>【計算式】</h3>
+    <p>VRAM必要量（GB）＝ （モデルパラメータ数 × 1パラメータあたりのバイト数）＋ KVキャッシュ分のメモリ量</p>
+    <p>掛け算で出るのが、モデルの重み分の容量です。モデル別の目安は次の表のとおりです（重み分にオーバーヘッドを見込んだ、計算式に基づく目安）。</p>
+    <h3>【モデル別の目安表（計算式に基づく目安）】</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>モデル規模</th><th>FP16</th><th>Q8</th><th>Q4</th></tr></thead>
+        <tbody>
+          <tr><td>7B（70億）</td><td>約14GB</td><td>約7〜8GB</td><td>約4〜5GB</td></tr>
+          <tr><td>14B（140億）</td><td>約28GB</td><td>約14〜16GB</td><td>約8〜10GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>ステップ4：KVキャッシュと余裕を足しましょう</b></p>
+    <p>実際の必要量は、重み分だけでは決まりません。KVキャッシュは、推論中に内部で生成されるキャッシュデータで、モデルの長文処理能力に影響します。上の表の目安は、重み分にKVキャッシュ等の余裕を足した値です。生成する文章が長くなるほどKVキャッシュは増えるため、長文を扱う場合は表の目安よりさらに余裕をみておくと安心です。</p>
+    <figure><img src="images/fig2-vram-calc-flow.svg" alt="VRAM必要量の見積もりフロー図" width="760" height="1088"><figcaption>必要容量の見積もりフロー。重み分にKVキャッシュ分を足したものが目安になります</figcaption></figure>
+    <figure><img src="images/fig-vram-concept.svg" alt="VRAMの使われ方の概念図" width="800" height="556"><figcaption>（図：VRAMの使われ方。モデルの重み・KVキャッシュ・作業スペースの内訳を示す）</figcaption></figure>
+    <p>このように、量子化レベルを高めればVRAMの必要量を削減できますが、出力品質に影響が出る可能性があるため、用途に応じてバランスを取る必要があります。たとえば、ビジネス文書作成のような高精度が求められる用途では、FP16やQ8が適しており、一方で、低コスト・高速な処理を優先する用途ではQ4が選ばれることがあります。</p>
+    <h3>システムメモリの役割</h3>
+    <p>VRAMだけではなく、システムメモリ（RAM）の容量も重要な要素です。システムメモリは、モデルファイルの読み込みや、推論処理時のワークスペースとして使用されます。特に統合メモリを採用する構成では、CPUとGPUが共通のメモリ空間を共有するため、全体のメモリ容量と帯域の確保が不可欠です。</p>
+    <p>システムメモリの役割としては、以下が挙げられます。</p>
+    <p><b>モデルロード時のワークメモリ</b>モデルファイルをメモリに読み込む際、一時的なワークメモリとして使用されます。特に大規模モデル（14B以上）では、数十GBのメモリが確保されていないとロード自体が困難です。</p>
+    <p><b>推論処理時のキャッシュや中間データの保管</b>推論処理中には、KVキャッシュやテンソルの計算中間データがメモリに保持されます。システムメモリが不足すると、スワッピング（ディスクへの一時保存）が発生し、処理速度が大幅に低下します。</p>
+    <p><b>複数タスク同時実行時の確保</b>AI処理に加えて、ブラウザやオフィスソフトなどを同時に使用する場合、システムメモリの確保が重要です。処理の遅延やフリーズを防ぐために、最低でも32GB以上のメモリを確保するのが望ましいです。</p>
+    <h3>VRAMとシステムメモリのバランス</h3>
+    <p>VRAMとシステムメモリの確保は、互いに補完的な関係にあります。VRAMが十分にあれば、モデルの実行は可能ですが、システムメモリが不足すると、推論の速度が遅くなる、または処理が停止する可能性があります。逆に、システムメモリが十分であっても、VRAMが不足すればモデルはロードできません。</p>
+    <p>したがって、ローカルAIを動かすためには、VRAMとシステムメモリの両方を十分に確保することが基本となります。具体的なバランスは、使用するモデルの規模、量子化のレベル、および用途に応じて調整していく必要があります。</p>
+  </section>
+  <section id="s04">
+    <span class="sec-no">04 / 用途別の要件</span>
+    <h2 class="sec">画像生成とLLMで要件がどう違うか</h2>
+    <p>AIによる画像生成とLLM（大規模言語モデル）推論では、ハードウェア要件が大きく異なります。特に、VRAM容量と生成・推論速度のバランス、およびモデルの特性に応じた仕様選定が重要です。それぞれの用途における選定ポイントを整理します。</p>
+    <h3>画像生成：VRAM容量と生成速度の両立が鍵</h3>
+    <p>AIによる画像生成は、主に拡散モデル（Diffusion Model）や変分オートエンコーダ（VAE）などに基づいており、モデルの内部で大量の行列演算が行われます。このため、GPUのVRAM容量が十分でないと、モデルがロードできなかったり、生成途中でメモリ不足でクラッシュすることがあります。</p>
+    <p>特に、高解像度の画像生成や拡張処理（例：Hires.Fix）を行う場合、中間データを保持する作業領域の確保も求められ、VRAM容量をさらに増やす必要があります。また、画像生成では連続処理が求められるため、GPUの持続性能や冷却性能も重要な要素になります。</p>
+    <p>一方で、生成速度はモデル構造や量子化レベル、ハードウェア性能に大きく依存します。一般的に、高解像度画像や複数枚の連続生成には時間がかかります。用途によっては、生成速度よりも「生成可能かどうか」が優先される場合もありますが、業務用途では「生成速度と品質のバランス」が選定のポイントになります。</p>
+    <p>ただし、各モデルの動作可否や速度は、実際に動かしてみないことには確認できません。特に、複数の拡張機能（例：ControlNet、IP-Adapter）を併用する場合、VRAM使用量が大きく増えるため、事前評価が不可欠です。</p>
+    <h3>LLM推論：モデルを載せきる容量が最優先</h3>
+    <p>LLMでは、モデルのパラメータ数がVRAM容量の要件を決定づけます。7Bパラメータのモデルは、FP16形式で約14GB、Q8量子化では約7〜8GB、Q4量子化では約4〜5GBのメモリが必要とされます。14Bパラメータモデルでは、FP16で約28GB、Q4で約8〜10GB程度と、さらに大容量のメモリが求められます。</p>
+    <p>このように、LLMでは「モデルをロードできるか否か」が第一のハードルです。モデルの量子化レベルを下げればVRAM使用量は減少しますが、出力品質に影響を及ぼす可能性があります。また、KVキャッシュや推論時の中間データを考慮すると、実際にはさらに多くのメモリが必要になる場合があります。</p>
+    <p>LLM推論の速度は、GPUの演算性能（TOPS）やアーキテクチャに大きく依存します。特に、NVIDIAのTensor CoreやAMDのWavefrontなどの特殊演算ユニットが推論を加速する傾向があります。ただし、推論速度はモデル構造や量子化レベル、実行環境の設定（例：バッチ処理の有無）にも影響されるため、実測値がなければ正確な判断は難しいです。</p>
+    <p>また、統合メモリを用いる構成では、CPUとGPUが同じメモリ空間を共有するため、メモリ帯域の競合が生じる可能性があります。特に、大規模LLMを動かすには、システムメモリの確保と帯域の設計が重要になります。</p>
+    <h3>用途に応じた選定が不可欠</h3>
+    <p>画像生成とLLM推論では、VRAM容量の必要性と性能の重視ポイントが異なります。画像生成では「生成速度」と「連続処理能力」が課題となり、LLMでは「モデルロードの可否」と「推論速度」が選定の中心になります。</p>
+    <p>ただし、どちらの用途においても、実際の動作環境で「モデルがロードできるか」「生成・推論が安定して行われるか」は、実測による確認が不可欠です。特に、複数モデルの併用や拡張機能の導入を想定する場合、事前の評価が必須となります。</p>
+    <p>用途に応じて、VRAM容量やメモリ帯域、演算性能をバランスよく確保する構成を検討し、実測値に基づいた選定を行うことが、ローカルAI環境の構築において重要です。</p>
+    <figure><img class="fig-pc" src="images/fig4-a2-sec04-compare.svg" alt="画像生成とLLMの要件の違い（概念図）" width="1240" height="782"><img class="fig-mob" src="images/fig4-a2-sec04-compare-mobile.svg" alt="画像生成とLLMの要件の違い（概念図）" width="640" height="1364"><figcaption>画像生成とLLMでは、容量と演算の効き方が異なります</figcaption></figure>
+  </section>
+  <section id="s05">
+    <span class="sec-no">05 / 構成の分類</span>
+    <h2 class="sec">構成の分類：ディスクリートGPU搭載機と統合メモリ型</h2>
+    <p>ローカルAI向けPCには、主に2つの構成が存在します。1つはディスクリートGPUを搭載した構成、もう1つは統合メモリ（ユニファイドメモリ）を活用した構成です。それぞれに特徴があり、用途や性能要件によって選択肢が異なります。この節では、それぞれの構成の仕組みや向き不向きについて、一般的な考え方を説明します。</p>
+
+    <div class="vs-compare">
+      <div class="vs-col">
+        <h3 class="vs-title">ディスクリートGPU搭載機</h3>
+        <p class="vs-sub">GPUに専用のVRAMを搭載</p>
+        <figure><img src="images/compare-eu275080c-exploded.png" alt="MAGNUS ONE ULTRA EU275080C の分解レンダー" width="1600" height="1030"><figcaption>MAGNUS ONE ULTRA EU275080C の分解レンダー</figcaption></figure>
+      </div>
+      <div class="vs-col">
+        <h3 class="vs-title">統合メモリ型</h3>
+        <p class="vs-sub">CPUとGPUがメモリを共有</p>
+        <figure><img src="images/compare-eamax-front.jpg" alt="MAGNUS EAMAX395C の外観レンダー" width="1374" height="1057"><figcaption>MAGNUS EAMAX395C の外観</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>ディスクリートGPU搭載機の特徴と向き</h3>
+    <p>ディスクリートGPU搭載機は、GPUとCPUが物理的に分離された構造を持ち、GPUには専用のVRAMが搭載されています。この構造により、AI処理に必要なモデルやデータをGPU側に直接ロードして処理を行うことができます。特に、画像生成やLLM（大規模言語モデル）推論など、大量の演算とメモリを必要とする処理において、ディスクリートGPUの性能が発揮されます。</p>
+    <p>VRAMの容量は、AIモデルのパラメータ数と量子化レベルによって必要量が決まるため、用途に応じて十分な容量が確保されている必要があります。（詳細については<a class="xref" href="https://hub.zotac.co.jp/reviews/what-is-vram/">「VRAMとは」</a>をご参照ください）。</p>
+    <figure><img src="images/gpuz-rtx5060ti-annotated.png" alt="GPU-Zの表示（GeForce RTX 5060 Ti）。メモリまわりの項目に注釈：メモリ種別 GDDR7、バス幅 128 bit、メモリ容量 16384 MB、帯域幅 448.0 GB/s" width="1844" height="1734"><figcaption>ディスクリートGPU搭載機のGPU-Z表示（GeForce RTX 5060 Ti）。専用のGDDR7メモリ16GB（16384 MB）を搭載し、帯域幅は448.0 GB/sです。統合メモリ型の256.0 GB/sと比べて帯域は広い一方、容量は搭載した分だけに限られます。帯域は速さを決める要素のひとつですが、処理速度は演算性能にも左右されます</figcaption></figure>
+    <p>このような観点から、ディスクリートGPU搭載機は、高性能かつ高負荷のAI処理に適しており、特にリアルタイム性や処理速度が求められる用途に向いています。ただし、大型の筐体や高い消費電力が見込まれるため、スペースや電源条件が制限される環境には向きません。</p>
+    <h3>統合メモリ型の特徴と向き</h3>
+    <p>一方、統合メモリ型は、CPUとGPUが統合された構造で、共通のメモリ空間を共有します。この方式では、システムメモリ（RAM）からGPUへのメモリ割り当てが可能であり、VRAMを物理的に搭載していない代わりに、CPUとGPUがメモリ帯域を共有する形で動作します。このような構造は、コストや筐体の小型化に有利であり、コンパクトなデスクトップやノートPCに適しています。</p>
+    <p>統合メモリ型では、メモリの総容量と帯域の確保が重要になります。例えば、ZOTAC MAGNUS EAMAX395Cのように、最大128GBのメモリを搭載し、そのうち最大96GBをグラフィックス用途に割り当て可能な製品もあります。こうした構成は、LLMモデルをロードするためのメモリ確保を可能とし、中規模なAI処理を統合メモリ上で実行する用途に適しています。</p>
+    <figure><img src="images/gpuz-radeon8060s-annotated.png" alt="GPU-Zの表示（MAGNUS EAMAX395C、AMD Radeon 8060S Graphics）。メモリまわりの項目に注釈：メモリ種別 LPDDR5、バス幅 256 bit、メモリ容量 98304 MB（システムメモリと共有）、帯域幅 256.0 GB/s" width="2084" height="1734"><figcaption>統合メモリ型のGPU-Z表示（MAGNUS EAMAX395C）。メモリ容量の98304 MB（96GB）は、システムメモリからグラフィックス用途に割り当てられた分で、専用のVRAMではありません。帯域幅は256.0 GB/sで、帯域は速さを決める要素のひとつですが、処理速度は演算性能にも左右されます</figcaption></figure>
+    <p>ただし、統合メモリ型ではメモリ帯域がCPUとGPUで共有されるため、高負荷のAI処理では帯域不足が生じる可能性があります。また、メモリ容量を確保するためには、システムメモリの増設や構成の最適化が求められるため、導入時の計画が重要です。統合メモリ型は、AI処理の性能よりもコンパクトさやコスト効果を優先する用途に適しています。</p>
+    <h3>対応製品一覧</h3>
+    <p>下記の表は、ZOTACが提供するローカルAI向けPCの構成分類と対象製品の一覧です。各製品の詳細や仕様については、公式サイトをご覧ください。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>分類</th><th>対象製品</th><th>説明</th><th>詳細リンク</th></tr></thead>
+        <tbody>
+          <tr><td>ディスクリートGPU搭載機</td><td>MAGNUS ONE ULTRA EU275080C、MAGNUS ONE EU27507TC、MAGNUS EN275060TC</td><td>VRAMを独立確保し、高性能なAI処理が可能</td><td><a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">EU275080C</a>／<a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-one-rtx-5070-ti/">EU27507TC</a>／<a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">EN275060TC</a></td></tr>
+          <tr><td>統合メモリ型</td><td>MAGNUS EAMAX395C</td><td>CPUとGPUが統合メモリを共有し、コンパクトな構成が特徴</td><td><a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/">EAMAX395C</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ディスクリートGPU搭載機と統合メモリ型の選択は、用途や環境、性能要件に応じて行うべきです。特に、VRAMの必要量やメモリの確保方法は、AI処理の実行可能性と性能に直結するため、慎重な検討が必要です。それぞれの構成の特性と向き不向きを理解した上で、最適な選定を行うことをお勧めします。</p>
+  </section>
+  <section id="s06">
+    <span class="sec-no">06 / FAQ</span>
+    <h2 class="sec">FAQと記事末CTA</h2>
+    <p>ローカルAIを動かすためのPC選定において、よく寄せられるご質問を以下に整理しました。選定の参考になれば幸いです。</p>
+    <details open>
+      <summary>Q1：VRAMが不足するとどうなるのですか？</summary>
+      <div class="a">
+    <p>VRAMが不足すると、AIモデルの読み込みが困難になる、または処理中にメモリ不足によりエラーが発生する場合があります。また、システムメモリへのスワップが発生し、パフォーマンスが著しく低下する可能性もあります。特に、大規模LLMや高解像度画像生成などでは、VRAMの容量が処理の可否に大きく影響するため、用途に応じた十分な容量を確保することが重要です。</p>
+</div></details>
+    <details>
+      <summary>Q2：量子化のレベルはどのように選べばよいですか？</summary>
+      <div class="a">
+    <p>量子化は、モデルの精度とメモリ使用量、処理速度のバランスを調整するための技術です。4bitの量子化（Q4）ではメモリ使用量が最小となりますが、出力品質に影響が出る可能性があります。一方、8bit（Q8）やFP16では精度の保持が容易ですが、必要なメモリ量は増加します。用途や性能の優先順位に応じて、適切な量子化レベルを選択することが推奨されます。</p>
+</div></details>
+    <details>
+      <summary>Q3：メモリは増設可能ですか？</summary>
+      <div class="a">
+    <p>ビデオメモリについては、原則として後からの増設はできません。ディスクリートGPUのビデオメモリはGPUの基板に実装されているため、購入後に容量を増やすことはできません。一方、統合メモリを採用した製品では、ビデオメモリはシステムメモリと共有されており、設定でビデオメモリへの割り当て量を変更できる場合があります。ただし、これは割り当ての変更であり、メモリそのものの増設とは別物です。システムメモリの増設可否は製品の設計や構成によって異なります。ディスクリートGPU搭載モデルでは、システムメモリがDIMMスロット形式のため、増設可能な場合が多いです。一方、統合メモリ型では、メモリがCPUと統合されており、物理的な増設ができないケースが多いです。そのため、特にディスクリートGPUモデルでは、購入時にビデオメモリ容量を含めて仕様を選定することが重要です。具体的な可否については、製品の仕様書を確認することをおすすめします。</p>
+</div></details>
+    <details>
+      <summary>Q4：NVIDIA RTX Sparkについてはどうなりますか？</summary>
+      <div class="a">
+    <p>2026年11月27日のNVIDIA発表では、RTX Spark搭載のコンパクトデスクトップがASUS・Dell・MSI等から発表されました。ZOTACもRTX Sparkへの参加を表明していますが、具体的な製品・発売時期は未発表です（2026年12月3日時点）。そのため現時点では、RTX Spark搭載のZOTAC製品を選定対象に含めることはできません。</p>
+    <p>※本記事では実測値を扱っていません。モデル別の動作確認や実測値については、今後の追加記事でご紹介予定です。</p>
+</div></details>
+  </section>
+
+  <section class="cta-block" id="cta-biz">
+    <h2>法人導入のご相談</h2>
+    <p>ローカルAI向けPCの導入や構成についてのご相談は、法人向けのお問い合わせ窓口で受け付けています。導入前に実機で使用感を確認したい場合は、評価機の貸出もご利用いただけます。各製品の詳しい仕様は、製品カタログでご確認ください。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://zotac.co.jp/product-biz-inquiry/">お問い合わせフォーム</a>
+      <a class="cta-sub" href="/catalogs/">製品カタログ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>ローカルAI向けPCの選定ガイド ― クラウドを使わずLLM・画像生成を動かすために</b></p>
+    <div class="disc">
+      ※ 本記事では実測値を扱っていません。製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>

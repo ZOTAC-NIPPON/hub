@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1088" width="760" height="1088" role="img" aria-label="VRAM必要量の見積もりフロー図">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2A2D2F"/></marker></defs>
+<rect width="760" height="1088" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="23" fill="#2A2D2F" font-weight="700" text-anchor="start">VRAM必要量の見積もり方（フロー図）</text>
+<text x="40" y="76" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#6D6E71" text-anchor="start">重み分を計算式で出し、KVキャッシュ等の余裕を足して見積もる</text>
+<rect x="100" y="104" width="560" height="44" rx="8" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="100" y="126" width="560" height="22" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="118" y="133" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFD400" font-weight="700" text-anchor="start">STEP 1</text>
+<text x="196" y="133" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start">モデルのパラメータ数を確認する</text>
+<rect x="100" y="148" width="560" height="52" rx="0" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1"/>
+<text x="380.0" y="180" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#6D6E71" text-anchor="middle">モデル名や配布ページの「7B」「14B」がパラメータ数（B＝10億）</text>
+<line x1="380.0" y1="208" x2="380.0" y2="228" stroke="#2A2D2F" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="100" y="236" width="560" height="44" rx="8" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="100" y="258" width="560" height="22" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="118" y="265" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFD400" font-weight="700" text-anchor="start">STEP 2</text>
+<text x="196" y="265" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start">精度（量子化レベル）からバイト数を決める</text>
+<rect x="100" y="280" width="560" height="96" rx="0" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1"/>
+<text x="380.0" y="302" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="middle">1パラメータあたりのバイト数の目安</text>
+<rect x="114.0" y="312" width="168" height="38" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="128.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#2A2D2F" font-weight="700" text-anchor="start">FP16</text>
+<text x="268.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#8A6D00" font-weight="700" text-anchor="end">2バイト</text>
+<rect x="296.0" y="312" width="168" height="38" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="310.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#2A2D2F" font-weight="700" text-anchor="start">Q8</text>
+<text x="450.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#8A6D00" font-weight="700" text-anchor="end">約1バイト</text>
+<rect x="478.0" y="312" width="168" height="38" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="492.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#2A2D2F" font-weight="700" text-anchor="start">Q4</text>
+<text x="632.0" y="337" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#8A6D00" font-weight="700" text-anchor="end">約0.5バイト</text>
+<text x="380.0" y="368" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11.5" fill="#6D6E71" text-anchor="middle">※ Q4の約0.5バイトは理論値。実際にはオーバーヘッドが加わります</text>
+<line x1="380.0" y1="384" x2="380.0" y2="404" stroke="#2A2D2F" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="100" y="412" width="560" height="44" rx="8" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="100" y="434" width="560" height="22" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="118" y="441" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFD400" font-weight="700" text-anchor="start">STEP 3</text>
+<text x="196" y="441" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start">掛け算で重み分を出し、余裕を足す</text>
+<rect x="100" y="456" width="560" height="216" rx="0" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1"/>
+<rect x="120" y="472" width="520" height="52" rx="6" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="380.0" y="504" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="middle">重み分（概算） ＝ パラメータ数 × 1パラメータあたりのバイト数</text>
+<line x1="380.0" y1="532" x2="380.0" y2="552" stroke="#2A2D2F" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="120" y="560" width="520" height="52" rx="6" fill="#FFF6C4" stroke="#B8860B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="380.0" y="592" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">＋ KVキャッシュや作業領域の余裕を足す（合計は重み分より大きくなる）</text>
+<text x="380.0" y="640" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="middle">※ 余裕分の大きさは、コンテキスト長や使い方で変わります</text>
+<line x1="380.0" y1="680" x2="380.0" y2="700" stroke="#2A2D2F" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="100" y="708" width="560" height="64" rx="8" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="380.0" y="748" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="18" fill="#2A2D2F" font-weight="700" text-anchor="middle">必要容量の目安 ＝ 重み分 ＋ 余裕分</text>
+<rect x="40" y="796" width="680" height="108" rx="8" fill="#FFFFFF" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="40" y="796" width="110" height="108" rx="8" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="95" y="796" width="55" height="108" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="95" y="858" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">実例</text>
+<text x="170" y="834" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">7BモデルをQ4で動かす場合</text>
+<text x="170" y="860" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" text-anchor="start">重み分の概算： 70億 × 約0.5バイト ＝ 約3.5GB（オーバーヘッド除く理論値）</text>
+<text x="170" y="884" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#8A6D00" font-weight="700" text-anchor="start">余裕込みの目安： 約4〜5GB（KVキャッシュ等を含む）</text>
+<text x="40" y="936" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">※ この図の数値は、計算式に基づく概算（目安）です。実際の使用量はモデルや使い方で変わります。</text>
+<text x="40" y="958" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">※ バイト数からGBへの換算は、10億バイト ≒ 1GB として計算しています（本文の目安表と同じ前提）。</text>
+<text x="40" y="980" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71" text-anchor="start">※ 画像生成用途では、解像度や同時処理（バッチ処理）の条件でも使用量が増えます。</text>
+</svg>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方 | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、LLM・画像生成で必要な容量をどう見積もるかを整理します。モデルの重み、KVキャッシュ、量子化の考え方と、よくある誤解、FAQまで。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/what-is-vram/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方">
+<meta property="og:description" content="ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、必要な容量をどう見積もるかを整理します。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/what-is-vram/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/what-is-vram/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": ["株式会社ゾタック日本", "ZOTAC Japan"],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {"@type": "ImageObject", "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg", "width": 600, "height": 60},
+      "sameAs": ["https://www.zotac.com/jp/", "https://x.com/ZOTAC_JAPAN", "https://www.youtube.com/@ZOTACJAPAN"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {"@id": "https://zotac.co.jp/#organization"},
+      "inLanguage": "ja"
+    },
+    {
+      "@type": ["Article", "TechArticle"],
+      "@id": "https://hub.zotac.co.jp/reviews/what-is-vram/#article",
+      "headline": "ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方",
+      "description": "ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、LLM・画像生成で必要な容量をどう見積もるかを整理します。",
+      "image": "https://hub.zotac.co.jp/reviews/what-is-vram/ogp.jpg",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {"@id": "https://zotac.co.jp/#organization"},
+      "publisher": {"@id": "https://zotac.co.jp/#organization"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hub.zotac.co.jp/reviews/what-is-vram/"},
+      "about": {"@type": "Thing", "name": "ビデオメモリ（VRAM）"},
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hub.zotac.co.jp/"},
+        {"@type": "ListItem", "position": 2, "name": "Reviews", "item": "https://hub.zotac.co.jp/reviews/"},
+        {"@type": "ListItem", "position": 3, "name": "ビデオメモリ（VRAM）とは"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VRAMが不足すると何が起きるのでしょうか？",
+          "acceptedAnswer": {"@type": "Answer", "text": "VRAMが不足すると、AIモデルの推論や画像生成などの処理が正常に実行できなくなる場合があります。具体的には、モデルのパラメータや計算途中のデータを保持する領域が不足することで、「メモリ不足」というエラーが発生し、処理が中断される可能性があります。また、システム側が自動でメモリ管理を行ってくれる場合でも、処理速度が著しく低下することがあります。これは、CPU側のメモリやディスクを仮想メモリとして使用する「スワッピング」が発生し、データのやり取りに時間がかかるためです。特に、連続的な画像生成や大規模なモデルの推論を行う際には、VRAMの確保は重要です。"}
+        },
+        {
+          "@type": "Question",
+          "name": "VRAMが8GBと16GBでは、どのくらいの違いがあるのでしょうか？",
+          "acceptedAnswer": {"@type": "Answer", "text": "VRAMの容量が8GBと16GBでは、扱えるモデルの規模や画像の解像度に違いが現れます。一般的に、16GBのVRAMでは、8GBよりもパラメータ数が多く、あるいは画像の解像度が高くなるモデルや処理が実行できます。例えば、大規模言語モデル（LLM）では、量子化を用いないFP16形式の7Bモデルが約14GBのメモリを必要とします。この場合、8GBでは実行が困難ですが、16GBであれば実行可能な余裕が生まれます。また、画像生成においても、16GBのVRAMは高解像度の画像を一括生成したり、複数の画像を連続生成したりする際に有利です。ただし、VRAMの容量が大きければ必ずしも処理速度が速くなるわけではなく、その他の要因（メモリ帯域、GPU性能など）も影響します。"}
+        },
+        {
+          "@type": "Question",
+          "name": "統合GPU（iGPU）では、VRAMはどのように決まるのでしょうか？",
+          "acceptedAnswer": {"@type": "Answer", "text": "統合GPU（iGPU）では、VRAMとしてシステムメモリ（RAM）を一部割り当てることが一般的です。このメモリは「ユニファイドメモリ」とも呼ばれ、CPUとGPUが共有して使用します。このため、VRAMの容量はシステムメモリの構成や設定によって決まります。例えば、128GBのRAMを搭載したシステムでは、そのうちの最大96GBをビデオメモリとして割り当て可能という仕様もあります。ただし、統合GPUでは専用のメモリ帯域が確保されていないため、メモリアクセスの待ち時間（レイテンシ）が発生しやすいという特徴があります。これは、ディスクリートGPUと比べて処理速度に影響が出る要因となることがあります。統合GPUにおけるVRAMの設定は、BIOSやオペレーティングシステムの設定によって変更可能な場合があります。"}
+        },
+        {
+          "@type": "Question",
+          "name": "VRAMは後から増設できるのでしょうか？",
+          "acceptedAnswer": {"@type": "Answer", "text": "ディスクリートGPUのビデオメモリはGPUの基板に実装されているため、後からの増設は原則としてできません。容量を増やしたい場合は、GPUそのものを交換する必要があります。例えば、VRAMが8GBのGPUを16GBのものに交換することで、処理可能なモデルや画像の規模を拡大できます。一方、統合GPUでは、ビデオメモリはシステムメモリと共有されており、設定でビデオメモリへの割り当て量を変更できる場合があります。ただし、これは割り当ての変更であり、メモリそのものの増設とは別物です。したがって、特にディスクリートGPUでは、購入時に用途に合ったビデオメモリ容量を選ぶことが重要です。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .gpuz-pair{display:flex;flex-direction:column;gap:22px;align-items:center}
+  .gpuz-shot{width:100%;max-width:560px}
+  .gpuz-shot img{width:100%;height:auto}
+  .gpuz-label{font-size:13px;font-weight:700;text-align:center;margin-top:6px}
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+  ul.bytes{margin:10px 0 10px 1.2em}
+  ul.bytes li{margin:6px 0}
+  ol.steps{margin:10px 0 10px 1.2em}
+  ol.steps li{margin:6px 0}
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+  .mcards{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0}
+  .mcard{border-top:1px solid var(--line);padding:6px 0 14px}
+  .mcard h3{margin-top:18px}
+  .next-guide{border:1px solid var(--line-strong);padding:24px 26px}
+  .next-guide .ng-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-mid);display:block;margin-bottom:10px}
+  .next-guide h2{font-weight:900;font-size:clamp(18px,2.8vw,21px);line-height:1.45;margin-bottom:6px}
+  .next-guide h2 a{text-decoration:none}
+  .next-guide h2 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px}
+  .next-guide p{font-size:14.5px;color:#3c3f41;margin:6px 0 14px}
+  .next-guide .ng-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--yellow)}
+  .next-guide .ng-link:hover{text-decoration-color:var(--ink)}
+  @media(max-width:640px){.next-guide{padding:20px}}
+</style>
+
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/what-is-vram/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="デスク上のPCとモニターにAI実行画面の雰囲気を表示したイメージ（製品カットなし）" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Glossary — VRAM</span>
+        <h1>ビデオメモリ（VRAM）とは<span class="h1-sub">LLM・画像生成で必要な容量の考え方</span></h1>
+      </div>
+    </div>
+    <p class="lead">「7Bのモデルを読み込んだら、メモリ不足で止まった」「VRAM 8GBでは、どこまで動くのか」――ローカルAIを始めた人が最初にぶつかりやすいのが、このビデオメモリ（VRAM）の容量の問題です。この記事では、VRAMとは何か、何にどれだけ使われるのか、自分の用途に必要な容量をどう見積もるかを順に整理します。</p>
+  </section>
+
+  <section id="s01">
+    <span class="sec-no">01 / 定義</span>
+    <h2 class="sec">VRAMとは（定義）</h2>
+    <p>VRAM（Video Random Access Memory）とは、GPU専用のメモリのことで、ビデオメモリをはじめ、GPUメモリ、グラフィックスメモリ、ビデオRAMなど、いくつかの呼び名で呼ばれているものになります。呼び方は資料や製品によって異なりますが、いずれも同じものを指します。本サイトでは、呼び方を「ビデオメモリ（VRAM）」に統一して表記します。</p>
+    <p>このビデオメモリは、AIモデルの重みや計算途中のデータを一時的に保存する作業領域です。画像生成やLLM（大規模言語モデル）の推論など、GPUを活用する処理では、このVRAMが処理のスムーズさや可能範囲に直接的に影響します。</p>
+    <p>VRAMの用途を要約すると以下の3点が挙げられます。</p>
+
+    <h3>1. モデルの重みやKVキャッシュに使用される</h3>
+    <p>VRAMには、LLMや画像生成モデルの「重み」が保持されます。重みとは、モデルが学習によって獲得したパラメータで、入力データに応じた出力を作り出すための数値情報です。この重みは、モデルがどれだけ「学習済み」かを示す指標ともなり、パラメータ数が多いほどモデルの表現力は高まります。ただし、パラメータ数が増えるとVRAMに占める分量も増えるため、大規模モデルを扱うには十分なVRAM容量が必要です。</p>
+    <p>また、LLMではKVキャッシュ（Key-Value Cache）もVRAMに配置されることがあります。KVキャッシュは、推論中に生成される中間状態を保存するための領域で、トークン数が増えるほど容量も増加します。このため、長文生成や複数回の推論を連続で行う場合は、KVキャッシュに多くのVRAMを割り当てる必要があります。</p>
+
+    <h3>2. 画像生成時の解像度に応じた作業領域を確保する</h3>
+    <p>画像生成においてもVRAMは重要な役割を果たします。特にSDXL（Stable Diffusion XL）など、高解像度を実現するモデルでは、画像の解像度が高くなるほどVRAMの使用量が増加します。これは、高解像度画像はより多くの画素を処理する必要があるため、計算に必要なメモリ容量が大きくなるからです。</p>
+    <p>また、画像生成は単一の画像だけでなく、Hires.Fixなどの技術を用いて複数の画像を連続生成する場合もあります。連続生成では、各画像の生成過程でVRAMが再利用されるため、一時的にピーク容量が発生しやすくなります。このため、連続生成を実行する際には、ピーク時のVRAM使用量が全体容量を下回るよう設計しておく必要があります。</p>
+
+    <h3>3. 量子化で必要容量が変化する</h3>
+    <p>VRAMの必要量は、モデルがどの程度「量子化」されているかにも影響されます。量子化とは、モデルの重みをより少ないビット数で表現する技術で、パラメータあたりのメモリ使用量を削減する効果があります。例えば、FP16（16bit浮動小数点）では1パラメータあたり2バイトが必要ですが、8bit量子化では約1バイト、4bit量子化では約0.5バイト＋オーバーヘッドで済みます。このように、量子化を進めるほどVRAMの必要量は減少します。</p>
+    <p>ただし、量子化はモデルの精度に影響を与える可能性もあるため、必要に応じて精度とメモリ使用量のバランスを取る必要があります。LLMでは、Q4やQ8などの量子化レベルが一般的ですが、量子化レベルが高くなるほど出力の品質に影響が出る可能性があります。このため、VRAMの容量とモデル精度の両立が、LLMの推論環境構築において重要な選定要因になります。</p>
+    <p>このように、VRAMはGPUの処理性能を左右する重要な要素であり、モデルの規模、処理内容、量子化の有無などによってその必要量は大きく変化します。適切なVRAM容量を確保することで、AI処理の効率やスムーズさが向上し、ユーザーの目的に応じた最適な環境を構築する助けとなります。</p>
+    <p>つまり、VRAMは「モデルと計算途中のデータを置く、GPU専用の作業領域」であり、足りなければ処理速度以前に、処理そのものが止まります。</p>
+    <figure><img src="images/gpu-board-vram-cut.png" alt="GPU基板の拡大図。中央のGPUの周囲にビデオメモリのチップが並んでいる" width="1000" height="1000" style="width:min(560px,100%);height:auto;margin:0 auto"><figcaption>グラフィックスカード基板のレンダリングイメージ（ZOTAC GAMING GeForce RTX 5090 ArcticStorm AIO）。中央のGPUを取り囲む黒いチップが、ビデオメモリ（VRAM）です</figcaption></figure>
+    <figure><img src="images/fig-vram-concept.svg" alt="VRAMの使われ方（概念図）" width="800" height="556"><figcaption>VRAMの使われ方。モデルの重み、KVキャッシュ、作業スペースの3つで使われます</figcaption></figure>
+    <figure>
+      <div class="gpuz-pair">
+        <div class="gpuz-shot"><img src="images/gpuz-rtx5090-32gb-annotated.png" alt="GPU-Zの表示（RTX 5090）。VRAMまわりの項目に注釈：メモリ種別 GDDR7、バス幅 512 bit、メモリ容量 32768 MB、帯域幅 1792.0 GB/s" width="1844" height="1697"><p class="gpuz-label">RTX 5090</p></div>
+        <div class="gpuz-shot"><img src="images/gpuz-rtx5060ti-16gb-annotated.png" alt="GPU-Zの表示（RTX 5060 Ti）。VRAMまわりの項目に注釈：メモリ種別 GDDR7、バス幅 128 bit、メモリ容量 16384 MB、帯域幅 448.0 GB/s" width="1844" height="1734"><p class="gpuz-label">RTX 5060 Ti</p></div>
+      </div>
+      <figcaption>黄色の枠がVRAMまわりの項目。RTX 5090は32GB、RTX 5060 Tiは16GBで、ビデオメモリの容量はGPUごとに決まっている。帯域幅も1792.0 GB/sと448.0 GB/sで大きく異なり、帯域は速さを決める要素のひとつですが、処理速度はGPUのコア性能などにも左右されます</figcaption>
+    </figure>
+  </section>
+
+  <section id="s02">
+    <span class="sec-no">02 / 使われ方</span>
+    <h2 class="sec">VRAMは何に使われるか ― モデルの重み、KVキャッシュ、画像生成の作業領域</h2>
+    <p>VRAMは、GPUが計算に必要なデータを一時的に保存する作業領域として機能します。特にAI分野においては、LLM（大規模言語モデル）や画像生成などの処理が行われる際、VRAMの容量が性能に大きな影響を与える重要な要素です。VRAMの消費先は主に3つの用途に分類され、それぞれの用途に応じて必要となる容量が変化します。</p>
+
+    <h3>モデルの重みを保持するため</h3>
+    <p>AIモデルの処理では、モデルに含まれるパラメータの「重み」をVRAMに保持する必要があります。重みはモデルの学習結果を表し、推論や生成の際に計算に用いられます。重みの保持に必要なVRAM容量は、モデルの規模（パラメータ数）とデータの精度（FP16、Q8、Q4など）に依存します。たとえば、7B（70億パラメータ）のモデルであれば、FP16で約14GB、Q8で約7〜8GB、Q4で約4〜5GBの容量が必要とされます。量子化を進めれば必要容量は減るものの、出力品質に影響を及ぼす可能性があるため、用途に応じたバランスの取れた選択が求められます。</p>
+
+    <h3>KVキャッシュと実行時オーバーヘッド</h3>
+    <p>AI処理の実行中には、モデルの内部状態を保持するためにKVキャッシュ（Key-Value Cache）が使用されます。KVキャッシュは、LLMの生成処理において計算の途中結果を記録し、次のステップの計算を効率化するために用いられます。このキャッシュに必要な容量は生成の長さ（トークン数）に比例し、長文生成や連続処理を行えば、それに応じてVRAMが増加します。また、実行時のオーバーヘッドとして、モデルのバッチ処理やレイヤー間のデータ移動にもVRAMが消費されるため、実際の使用量は単純なモデル重みの分量だけでは測定できません。</p>
+
+    <h3>画像生成時の作業領域確保</h3>
+    <p>画像生成ツール（例：Stable Diffusion）では、VRAMは生成される画像の解像度や連続処理に応じて必要容量が増加します。高解像度の画像を生成する際には、画像データを一時的に保存するための作業領域が確保されるため、解像度が高くなるほどVRAMの使用量が増加します。また、Hires.Fixなどの後処理を行う際には、一時的にさらに多くのメモリが必要となるケースもあります。さらに、連続生成（バッチ処理）を実行する場合、複数の画像を同時に処理するためにVRAMが増加する傾向があります。このため、画像生成用途では、解像度や連続処理の条件に応じてより大きなVRAMが求められる傾向があります。</p>
+    <p>VRAMはこれらの用途に応じて動的に使用されるため、必要容量の計算は単純な公式に当てはめるだけでは不十分です。モデルの種類や処理内容、量子化の有無、生成の長さや解像度など、さまざまな要素が重なることで最終的なVRAM使用量が決まります。したがって、用途に応じた適切な選定が重要になります。</p>
+    <p>つまり、必要容量は「モデルの重みの分」だけでは決まらず、KVキャッシュと作業領域の分を上乗せして見積もる必要があります。</p>
+    <figure><img class="fig-pc" src="images/fig1-g2-vram-growth.svg" alt="VRAMの増え方（概念図）" width="1240" height="664"><img class="fig-mob" src="images/fig1-g2-vram-growth-mobile.svg" alt="VRAMの増え方（概念図）" width="640" height="1064"><figcaption>VRAMの増え方。重みは固定で、KVキャッシュが生成の長さに応じて伸びていきます</figcaption></figure>
+  </section>
+
+  <section id="s03">
+    <span class="sec-no">03 / 必要容量の計算</span>
+    <h2 class="sec">必要容量の計算の考え方</h2>
+    <p>VRAMの必要容量は、使用するAIモデルのパラメータ数と、そのモデルがどの程度量子化されているかによって概算できます。この計算は、モデルがLLM（大規模言語モデル）である場合に特に重要です。LLMでは、モデルの重みやKVキャッシュ（Key-Value Cache）、推論時の作業領域がVRAMを占めることになります。</p>
+    <p>見積もりは、次の3ステップで進めます。</p>
+
+    <h3>ステップ1：使いたいモデルのパラメータ数を確認する</h3>
+    <p>モデルの配布ページや仕様に書かれた「7B」「14B」といった表記がパラメータ数です（Bは10億単位。7B＝70億パラメータ）。</p>
+
+    <h3>ステップ2：量子化レベルから、1パラメータあたりのバイト数を決める</h3>
+    <p>パラメータあたりのバイト数は、モデルがどの精度で量子化されているかによって異なります。一般的な目安は以下の通りです。</p>
+    <ul class="bytes">
+      <li><strong>FP16（16bit浮動小数点）</strong>：1パラメータあたり <strong>2バイト</strong></li>
+      <li><strong>Q8（8bit量子化）</strong>：1パラメータあたり <strong>約1バイト</strong></li>
+      <li><strong>Q4（4bit量子化）</strong>：1パラメータあたり <strong>約0.5バイト＋オーバーヘッド</strong></li>
+    </ul>
+    <p>このように、量子化を進めれば進めるほど、モデルが占めるVRAM容量は小さくなります。ただし、量子化を強めることでモデルの出力品質に影響が出る可能性があるため、用途に応じて量子化レベルを調整する必要があります。</p>
+
+    <h3>ステップ3：掛け算で重み分を出し、KVキャッシュ等の余裕を足す</h3>
+    <p>基本的な計算式は以下の通りです。</p>
+    <div class="note"><p><strong>重み分のVRAM容量（目安）＝ パラメータ数 × パラメータあたりのバイト数</strong></p></div>
+    <p>この式で出るのは重み分だけです。実際には、KVキャッシュや実行時の作業領域の分が上乗せされるため、合計は重み分より大きくなります。</p>
+    <figure><img src="images/fig2-vram-calc-flow.svg" alt="VRAM必要量の見積もりフロー図" width="760" height="1088"><figcaption>必要容量の見積もりフロー。重み分を計算式で出し、KVキャッシュ等の余裕を足して目安にします</figcaption></figure>
+
+    <h3>実例：7BモデルをQ4で動かす場合</h3>
+    <p>7B（70億パラメータ）のモデルをQ4（1パラメータあたり約0.5バイト）で動かす場合を、上の手順で通して計算してみます。</p>
+    <ul class="bytes">
+      <li>ステップ1：パラメータ数は70億</li>
+      <li>ステップ2：Q4なので、1パラメータあたり約0.5バイト</li>
+      <li>ステップ3：70億 × 約0.5バイト ＝ 約3.5GB（重み分）。ここにKVキャッシュやオーバーヘッドが加わるため、実際に必要な容量の目安は <strong>約4〜5GB</strong> となります</li>
+    </ul>
+    <p>同じ7Bでも、FP16では重み分だけで約14GB（70億 × 2バイト）になるため、量子化レベルの違いがそのまま必要容量の違いになります。</p>
+    <p>次に、7B（70億パラメータ）モデルと14B（140億パラメータ）モデルのそれぞれについて、FP16・Q8・Q4の各量子化レベルでのVRAM容量の目安を表形式で示します。以下は計算式に基づく目安の値です。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>モデルサイズ</th><th>量子化レベル</th><th>VRAM容量（目安）</th></tr></thead>
+        <tbody>
+          <tr><td>7B</td><td>FP16</td><td>14GB（7B × 2バイト）</td></tr>
+          <tr><td>7B</td><td>Q8</td><td>7〜8GB（7B × 1バイト＋オーバーヘッド）</td></tr>
+          <tr><td>7B</td><td>Q4</td><td>4〜5GB（7B × 0.5バイト＋オーバーヘッド）</td></tr>
+          <tr><td>14B</td><td>FP16</td><td>28GB（14B × 2バイト）</td></tr>
+          <tr><td>14B</td><td>Q8</td><td>14〜16GB（14B × 1バイト＋オーバーヘッド）</td></tr>
+          <tr><td>14B</td><td>Q4</td><td>8〜10GB（14B × 0.5バイト＋オーバーヘッド）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>上記の計算からわかるように、7BモデルであればFP16で14GBほどのVRAMが必要となり、Q4量子化でその半分程度にまで容量が削減されます。一方、14Bモデルの場合は、FP16で28GBが必要となり、Q4でも8〜10GB程度の容量が確保される必要があります。ただし、これらの値はモデルに加えて、KVキャッシュやその他のオーバーヘッド分も含めた目安であり、実際にはもう少し余裕をもって確保する必要があります。</p>
+    <p>また、画像生成や連続処理など、画像系のAI用途では、解像度や連続生成の回数によってVRAMの使用量が増加します。特に高解像度画像の生成では、中間テンソルや作業領域が増えるため、VRAM容量がより多く必要になる傾向があります。このため、画像生成用途では、モデルのパラメータ数に加えて、処理の解像度や連続性も考慮してVRAM容量を確保することが重要です。</p>
+    <p>これらの計算式や目安を踏まえれば、自分の用途に必要なVRAM容量を概算することができるようになります。ただし、モデルや用途によっては、一般的な計算式ではカバーしきれない特殊な要因が存在する場合もあるため、実際にはいくつかの余裕を持たせて選定することが望ましいです。</p>
+    <p>つまり、見積もりは「パラメータ数 × バイト数」で重み分を出し、そこにKVキャッシュ等の余裕を足す、という2段構えで考えます。</p>
+    <p>なお、見積もりをもとにPCを選ぶ際のポイントは、<a class="txtlink" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">ローカルAI向けPCの選定ガイド</a>で解説しています。</p>
+  </section>
+
+  <section id="s04">
+    <span class="sec-no">04 / よくある誤解</span>
+    <h2 class="sec">よくある誤解</h2>
+    <p>VRAMの役割や必要容量について、さまざまな誤解が広まっていることがあります。これらの誤解は、AI用途やグラフィック処理における性能評価を誤る原因となるため、正しく理解しておくことが重要です。</p>
+    <div class="mcards">
+      <div class="mcard">
+        <h3>VRAMが大きい＝必ず速いわけではない</h3>
+        <p>「VRAM容量が大きいと、処理が速くなる」と考える人がいますが、これは必ずしも正しいとは限りません。VRAMはあくまでGPUが一時的にデータを保存する作業領域であり、処理速度には他の要因も大きく影響します。例えば、GPUのコア性能（CUDAコアや流れる処理ユニットの数など）、メモリ帯域幅、アーキテクチャの違いなどが処理速度に直接的な影響を及ぼします。また、VRAMが十分にある場合でも、データの転送方法やアルゴリズムの最適化が不足していると、性能が発揮されない場合があります。</p>
+        <p>したがって、VRAM容量だけで性能を判断することは避け、用途に応じて全体のバランスを考慮する必要があります。例えば、画像生成のような高解像度の処理ではVRAMが必要になりますが、LLM（大規模言語モデル）の推論では量子化技術によってVRAMの使用量を減らすことが可能であり、必ずしも大容量のVRAMが必要ではありません。</p>
+      </div>
+      <div class="mcard">
+        <h3>システムメモリとVRAMは用途が異なる</h3>
+        <p>「システムメモリ（RAM）とVRAMは同じもの」と誤解されることもありますが、これらは用途が異なります。システムメモリはCPUが使用するメインメモリであり、OSやアプリケーションの作業領域として使われます。一方、VRAMはGPU専用のメモリで、主にAIモデルの重みや画像処理の作業領域を保持します。</p>
+        <p>統合GPUの場合、システムメモリの一部をビデオメモリとして割り当てることができますが、これはVRAMとシステムメモリが物理的に同じものであるというわけではなく、単にメモリの一部をGPUが利用するだけです。この場合、GPUがメモリにアクセスする際の帯域幅やレイテンシも考慮する必要があります。したがって、システムメモリが豊富でも、VRAMとしての性能を保証するわけではありません。</p>
+      </div>
+      <div class="mcard">
+        <h3>統合GPUではVRAMがシステムメモリから配分される</h3>
+        <p>統合GPUの場合、VRAMは物理的に独立して存在せず、システムメモリ（RAM）から割り当てられることが一般的です。これは、BIOSやオペレーティングシステムの設定によって変更可能な場合もあります。そのため、統合GPUを搭載したデバイスでは、VRAMの容量が固定されておらず、ユーザーが自由に調整できる場合があります。</p>
+        <p>なお、統合GPUは英語で Integrated GPU ともいい、文脈によっては単にGPU、あるいはオンボードグラフィックス、オンボードGPUなどと呼ばれることもあります。いずれもCPUと一体化したグラフィックス機能を指す呼び名で、本記事では「統合GPU」と表記を統一します。</p>
+        <p>ただし、統合GPUではシステムメモリとGPUが同じメモリ帯域を共有するため、VRAMとしての性能には限界があります。例えば、高負荷な画像処理やAI推論を行う場合、メモリ帯域の競合によって性能が低下する可能性があります。一方で、ディスクリートGPUでは、VRAMが物理的に独立しており、専用のメモリ帯域を確保できるため、統合GPUよりも高い性能を発揮できることが多いです。</p>
+      </div>
+    </div>
+    <figure><img src="images/product-eamax-front.png" alt="MAGNUS EAMAX395C の正面（統合メモリ型）" width="1100" height="846"><figcaption>統合メモリ型の例、MAGNUS EAMAX395C（正面）。システムメモリの一部をグラフィックス用途に割り当てます</figcaption></figure>
+    <h3>まとめ</h3>
+    <p>VRAMはAI処理やグラフィック処理において重要な要素ですが、その役割や性能に影響を与える要因は複雑です。誤解を避けるためには、VRAMの用途や仕組みを正しく理解し、用途に応じて他の性能要素（コア性能、帯域幅など）も考慮することが必要です。特に、VRAMの容量だけで性能を判断するのではなく、全体のバランスを把握することが重要です。</p>
+  </section>
+
+  <section id="s05">
+    <span class="sec-no">05 / FAQ</span>
+    <h2 class="sec">FAQ</h2>
+
+    <details open>
+      <summary>Q1. VRAMが不足すると何が起きるのでしょうか？</summary>
+      <div class="a">VRAMが不足すると、AIモデルの推論や画像生成などの処理が正常に実行できなくなる場合があります。具体的には、モデルのパラメータや計算途中のデータを保持する領域が不足することで、「メモリ不足」というエラーが発生し、処理が中断される可能性があります。また、システム側が自動でメモリ管理を行ってくれる場合でも、処理速度が著しく低下することがあります。これは、CPU側のメモリやディスクを仮想メモリとして使用する「スワッピング」が発生し、データのやり取りに時間がかかるためです。特に、連続的な画像生成や大規模なモデルの推論を行う際には、VRAMの確保は重要です。</div>
+    </details>
+    <details>
+      <summary>Q2. VRAMが8GBと16GBでは、どのくらいの違いがあるのでしょうか？</summary>
+      <div class="a">VRAMの容量が8GBと16GBでは、扱えるモデルの規模や画像の解像度に違いが現れます。一般的に、16GBのVRAMでは、8GBよりもパラメータ数が多く、あるいは画像の解像度が高くなるモデルや処理が実行できます。例えば、大規模言語モデル（LLM）では、量子化を用いないFP16形式の7Bモデルが約14GBのメモリを必要とします。この場合、8GBでは実行が困難ですが、16GBであれば実行可能な余裕が生まれます。また、画像生成においても、16GBのVRAMは高解像度の画像を一括生成したり、複数の画像を連続生成したりする際に有利です。ただし、VRAMの容量が大きければ必ずしも処理速度が速くなるわけではなく、その他の要因（メモリ帯域、GPU性能など）も影響します。</div>
+    </details>
+    <details>
+      <summary>Q3. 統合GPU（iGPU）では、VRAMはどのように決まるのでしょうか？</summary>
+      <div class="a">統合GPU（iGPU）では、VRAMとしてシステムメモリ（RAM）を一部割り当てることが一般的です。このメモリは「ユニファイドメモリ」とも呼ばれ、CPUとGPUが共有して使用します。このため、VRAMの容量はシステムメモリの構成や設定によって決まります。例えば、128GBのRAMを搭載したシステムでは、そのうちの最大96GBをビデオメモリとして割り当て可能という仕様もあります。ただし、統合GPUでは専用のメモリ帯域が確保されていないため、メモリアクセスの待ち時間（レイテンシ）が発生しやすいという特徴があります。これは、ディスクリートGPUと比べて処理速度に影響が出る要因となることがあります。統合GPUにおけるVRAMの設定は、BIOSやオペレーティングシステムの設定によって変更可能な場合があります。</div>
+    </details>
+    <details>
+      <summary>Q4. VRAMは後から増設できるのでしょうか？</summary>
+      <div class="a">ディスクリートGPUのビデオメモリはGPUの基板に実装されているため、後からの増設は原則としてできません。容量を増やしたい場合は、GPUそのものを交換する必要があります。例えば、VRAMが8GBのGPUを16GBのものに交換することで、処理可能なモデルや画像の規模を拡大できます。一方、統合GPUでは、ビデオメモリはシステムメモリと共有されており、設定でビデオメモリへの割り当て量を変更できる場合があります。ただし、これは割り当ての変更であり、メモリそのものの増設とは別物です。したがって、特にディスクリートGPUでは、購入時に用途に合ったビデオメモリ容量を選ぶことが重要です。</div>
+    </details>
+  </section>
+
+  <section id="s06">
+    <span class="sec-no">06 / 関連記事</span>
+    <h2 class="sec">関連製品・関連記事への案内</h2>
+    <p>VRAMの仕組みや必要容量の考え方を理解したうえで、ローカルAI環境を構築する際には、PCの選定が大きなポイントとなります。特に、VRAM 16GB級のGPUを搭載したコンピュータは、大規模言語モデル（LLM）や画像生成モデルの実行に適しています。ZOTACの製品ラインナップの中には、こうした用途に特化したモデルも存在します。</p>
+    <p>ローカルAI環境で必要なPCのスペックや選定のポイントについて詳しく知りたい方は、<a class="xref" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">「ローカルAI向けPCの選定ガイド」</a>を参照ください。このガイドでは、GPUの性能と用途の関係、メモリやストレージの選択方法など、AI用途のシステムを構築するための基本を解説しています。</p>
+    <p>また、具体的な製品例として、ZOTACの「MAGNUS EN275060TC」や「MAGNUS ONE ULTRA EU275080C」は、VRAM 16GBのディスクリートGPUを搭載したデスクトップPCです。詳細な仕様については、それぞれの製品レビュー記事（<a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">EN275060TC</a>／<a class="xref" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">EU275080C</a>）を参照してください。製品カタログ（<a class="xref" href="https://hub.zotac.co.jp/catalogs/zbox/en275060tc/">EN275060TC</a>／<a class="xref" href="https://hub.zotac.co.jp/catalogs/zbox/eu275080c/">EU275080C</a>）を活用することで、各機種の詳細な仕様や構成選択の方法についても確認できます。</p>
+    <figure><img src="images/product-eu275080c-front.png" alt="MAGNUS ONE ULTRA EU275080C の正面" width="492" height="941" style="width:min(340px,80%);height:auto;margin:0 auto"><figcaption>ディスクリートGPU搭載機の例、MAGNUS ONE ULTRA EU275080C（正面）</figcaption></figure>
+  </section>
+
+  <section class="next-guide" id="next-guide">
+    <span class="ng-label">NEXT GUIDE — 次に読む</span>
+    <h2><a href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">ローカルAI向けPCの選定ガイド</a></h2>
+    <p>「何GBあれば足りるか」が分かったら、次はその容量を備えたPCをどう選ぶかです。選定ガイドでは、VRAM容量をはじめ、GPU性能・メモリ・ストレージのバランスの取り方を用途別に解説しています。</p>
+    <a class="ng-link" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">選定ガイドを読む →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方</b></p>
+    <div class="disc">
+      ※ 本記事の容量の目安は計算式に基づく概算であり、モデルや使い方により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>

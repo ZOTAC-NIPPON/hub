@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 664" width="1240" height="664" role="img" aria-label="VRAMの使われ方（概念図）">
+<defs><pattern id="hatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="9" stroke="#D8D8D5" stroke-width="2.5"/></pattern></defs>
+<rect width="1240" height="664" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="24" fill="#2A2D2F" font-weight="700" text-anchor="start">VRAMの使われ方 ― 3つの合計が、容量を埋めていく（概念図）</text>
+<text x="40" y="76" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#6D6E71" text-anchor="start">重みは固定。KVキャッシュが伸びると、その分だけ空きが減る</text>
+<rect x="40" y="100" width="1160" height="474" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="64" y="134" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">VRAM（GPU専用メモリ）＝ 容量が決まった1つの箱</text>
+<text x="214.0" y="196" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16" fill="#2A2D2F" font-weight="700" text-anchor="middle">生成が短いとき</text>
+<rect x="64" y="210" width="300" height="320" rx="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2.5"/>
+<rect x="74" y="424" width="280" height="96" rx="0" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="214.0" y="470.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">モデルの重み</text>
+<text x="214.0" y="492.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#C9CACB" text-anchor="middle">固定（モデルで決まる）</text>
+<rect x="74" y="368" width="280" height="56" rx="0" fill="#E8E6DF" stroke="#A8A294" stroke-width="1"/>
+<text x="214.0" y="393.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#2A2D2F" font-weight="700" text-anchor="middle">作業領域</text>
+<text x="214.0" y="414.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="middle">解像度・同時処理で変わる</text>
+<rect x="74" y="328" width="280" height="40" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="214.0" y="353.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#2A2D2F" font-weight="700" text-anchor="middle">KVキャッシュ</text>
+<rect x="74" y="220" width="280" height="108" rx="0" fill="url(#hatch)" stroke="#C9CACB" stroke-width="1"/>
+<text x="214.0" y="279.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="middle">空き</text>
+<text x="214.0" y="560" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="middle">KVキャッシュはまだ小さい</text>
+<text x="578.0" y="196" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="16" fill="#2A2D2F" font-weight="700" text-anchor="middle">生成が長いとき</text>
+<rect x="428" y="210" width="300" height="320" rx="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2.5"/>
+<rect x="438" y="424" width="280" height="96" rx="0" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="578.0" y="470.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">モデルの重み</text>
+<text x="578.0" y="492.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#C9CACB" text-anchor="middle">固定（モデルで決まる）</text>
+<rect x="438" y="368" width="280" height="56" rx="0" fill="#E8E6DF" stroke="#A8A294" stroke-width="1"/>
+<text x="578.0" y="393.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#2A2D2F" font-weight="700" text-anchor="middle">作業領域</text>
+<text x="578.0" y="414.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#6D6E71" text-anchor="middle">解像度・同時処理で変わる</text>
+<rect x="438" y="252" width="280" height="116" rx="0" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="578.0" y="308.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="middle">KVキャッシュ</text>
+<text x="578.0" y="330.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11" fill="#8A6D00" text-anchor="middle">生成の長さで増える</text>
+<rect x="438" y="220" width="280" height="32" rx="0" fill="url(#hatch)" stroke="#C9CACB" stroke-width="1"/>
+<text x="578.0" y="241.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="middle">空き</text>
+<text x="578.0" y="560" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#8A6D00" font-weight="700" text-anchor="middle">KVキャッシュが伸びて、空きがわずかに</text>
+<line x1="376" y1="370" x2="416" y2="370" stroke="#B8860B" stroke-width="3" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/></marker></defs>
+<text x="396" y="356" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="11.5" fill="#8A6D00" font-weight="700" text-anchor="middle">生成が進むと</text>
+<text x="796" y="196" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">中身の3要素</text>
+<rect x="796" y="216" width="22" height="22" rx="3" fill="#3A3D3F" stroke="none" stroke-width="1.5"/>
+<text x="828" y="233" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">モデルの重み</text>
+<rect x="928.0" y="212" width="57.0" height="26" rx="13" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="956.5" y="230" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">固定</text>
+<text x="828" y="262" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">パラメータ数と精度（量子化）で決まる</text>
+<text x="828" y="285" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">実行中に増えることはない</text>
+<rect x="796" y="316" width="22" height="22" rx="3" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="828" y="333" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">KVキャッシュ（LLMの生成時）</text>
+<rect x="1044.25" y="312" width="69.5" height="26" rx="13" fill="#FFD400" stroke="none" stroke-width="1"/>
+<text x="1079.0" y="330" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">増える</text>
+<text x="828" y="362" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">生成する長さ（トークン数）に応じて増える</text>
+<text x="828" y="385" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">長い文章を生成するほど大きくなる</text>
+<rect x="796" y="416" width="22" height="22" rx="3" fill="#E8E6DF" stroke="#A8A294" stroke-width="1.5"/>
+<text x="828" y="433" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#2A2D2F" font-weight="700" text-anchor="start">作業領域（画像生成時）</text>
+<rect x="1003.0" y="412" width="107.0" height="26" rx="13" fill="#F4F4F3" stroke="#C9CACB" stroke-width="1"/>
+<text x="1056.5" y="430" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">条件で変わる</text>
+<text x="828" y="462" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">解像度が高いほど、同時処理でも増える傾向</text>
+<text x="828" y="485" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" text-anchor="start">バッチ処理やレイヤー間のデータ移動でも消費される</text>
+<text x="796" y="522" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#2A2D2F" font-weight="700" text-anchor="start">読み方：枠の上端が容量。合計が上端に近づくほど、</text>
+<text x="796" y="545" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#2A2D2F" font-weight="700" text-anchor="start">新しい処理を置く空きがなくなります。</text>
+<text x="40" y="610" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ 概念図です。ブロックの高さは容量の比率を表すものではありません。</text>
+<text x="40" y="634" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71" text-anchor="start">※ 具体的な容量の目安は、本文の計算式と目安表を参照してください。</text>
+</svg>

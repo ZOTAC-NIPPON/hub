@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-label="モニター裏設置（VESAマウント）の模式図">
+  <style>
+    .ln{stroke:#2A2D2F;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .acc{stroke:#E6BE00;stroke-width:2.4;fill:none;stroke-linecap:round}
+    .t{font-family:'Noto Sans JP',sans-serif;font-size:16px;fill:#2A2D2F;font-weight:700}
+    .s{font-family:'Noto Sans JP',sans-serif;font-size:13.5px;fill:#6D6E71}
+    .dot{fill:#2A2D2F}
+  </style>
+  <!-- モニター背面 -->
+  <rect x="90" y="50" width="470" height="250" class="ln"/>
+  <path d="M325 300 V330 M255 330 H395" class="ln"/>
+  <text x="325" y="32" text-anchor="middle" class="t">モニター背面</text>
+  <!-- VESA穴 -->
+  <circle cx="285" cy="140" r="6" class="dot"/>
+  <circle cx="365" cy="140" r="6" class="dot"/>
+  <circle cx="285" cy="215" r="6" class="dot"/>
+  <circle cx="365" cy="215" r="6" class="dot"/>
+  <rect x="268" y="122" width="114" height="110" class="acc"/>
+  <text x="325" y="262" text-anchor="middle" class="s">VESA規格の取り付け穴</text>
+  <!-- 矢印 -->
+  <path d="M600 175 H668 M654 162 L670 175 L654 188" class="acc"/>
+  <!-- ミニPC -->
+  <rect x="680" y="105" width="180" height="140" class="ln"/>
+  <g stroke="#2A2D2F" stroke-width="1.2">
+    <circle cx="712" cy="140" r="3" fill="#2A2D2F"/><circle cx="742" cy="140" r="3" fill="#2A2D2F"/><circle cx="772" cy="140" r="3" fill="#2A2D2F"/><circle cx="802" cy="140" r="3" fill="#2A2D2F"/><circle cx="832" cy="140" r="3" fill="#2A2D2F"/>
+    <circle cx="712" cy="170" r="3" fill="#2A2D2F"/><circle cx="742" cy="170" r="3" fill="#2A2D2F"/><circle cx="772" cy="170" r="3" fill="#2A2D2F"/><circle cx="802" cy="170" r="3" fill="#2A2D2F"/><circle cx="832" cy="170" r="3" fill="#2A2D2F"/>
+    <circle cx="712" cy="200" r="3" fill="#2A2D2F"/><circle cx="742" cy="200" r="3" fill="#2A2D2F"/><circle cx="772" cy="200" r="3" fill="#2A2D2F"/><circle cx="802" cy="200" r="3" fill="#2A2D2F"/><circle cx="832" cy="200" r="3" fill="#2A2D2F"/>
+  </g>
+  <text x="770" y="87" text-anchor="middle" class="t">ミニPC</text>
+  <text x="770" y="272" text-anchor="middle" class="s">マウントキットで背面に固定</text>
+  <text x="460" y="352" text-anchor="middle" class="s">汎用の模式図。対応可否・取り付け方法は製品ごとに公式仕様で確認</text>
+</svg>

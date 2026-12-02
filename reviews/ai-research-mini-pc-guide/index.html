@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>AI研究開発向け小型PCの選び方 ― 検証機・PoC機に必要な要件を整理する | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="AI研究開発向け小型PCの選び方を、GPUとVRAMの必要容量の見積もり方、統合メモリ型とディスクリートGPU型の違い、検証機・PoC機に求められる要件から解説。画像生成AIの実測コラム付き。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="AI研究開発向け小型PCの選び方 ― 検証機・PoC機に必要な要件を整理する">
+<meta property="og:description" content="GPUとVRAMの見積もり、統合メモリ型とディスクリートGPU型の違いから、検証機・PoC機に求められる要件を整理します。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": ["株式会社ゾタック日本", "ZOTAC Japan"],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {"@type": "ImageObject", "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg", "width": 600, "height": 60},
+      "sameAs": ["https://www.zotac.com/jp/", "https://x.com/ZOTAC_JAPAN", "https://www.youtube.com/@ZOTACJAPAN"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {"@id": "https://zotac.co.jp/#organization"},
+      "inLanguage": "ja"
+    },
+    {
+      "@type": ["Article", "TechArticle"],
+      "@id": "https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/#article",
+      "headline": "AI研究開発向け小型PCの選び方 ― 検証機・PoC機に必要な要件を整理する",
+      "description": "AI研究開発向け小型PCの選び方を、GPUとVRAMの必要容量の見積もり方、統合メモリ型とディスクリートGPU型の違い、検証機・PoC機に求められる要件から解説。画像生成AIの実測コラム付き。",
+      "image": "https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/ogp.jpg",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {"@id": "https://zotac.co.jp/#organization"},
+      "publisher": {"@id": "https://zotac.co.jp/#organization"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hub.zotac.co.jp/reviews/ai-research-mini-pc-guide/"},
+      "about": {"@type": "Thing", "name": "AI研究開発向け小型PC"},
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hub.zotac.co.jp/"},
+        {"@type": "ListItem", "position": 2, "name": "Reviews", "item": "https://hub.zotac.co.jp/reviews/"},
+        {"@type": "ListItem", "position": 3, "name": "AI研究開発向け小型PCの選び方"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "検証機と本番機の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "検証機はAIモデルの初期検証やPoCに用いられ、柔軟性や反復性が重視されます。一方、本番機は本格的な導入に向けた安定性や拡張性を考慮した構成となります。検証機は短時間の高負荷に耐えられる性能を確保し、本番機は持続的な運用を念頭に設計します。"}},
+        {"@type": "Question", "name": "LLM推論で必要なVRAM容量はどのくらい？", "acceptedAnswer": {"@type": "Answer", "text": "7BモデルのLLMでFP16精度を用いる場合、モデル本体に約14GBのVRAMが必要です。量子化を進めると必要メモリは減少しますが、KVキャッシュ分として数GB程度の余裕を見ておく必要があります。モデルの精度と用途に応じて量子化レベルを調整してください。"}},
+        {"@type": "Question", "name": "ベアボーン導入時の注意点は？", "acceptedAnswer": {"@type": "Answer", "text": "ベアボーン導入では、メモリやストレージの選定が導入側に委ねられるため、システム全体の要件を明確にすることが重要です。特に、AI処理では大容量のメモリと高速なストレージが求められるため、導入前に性能要件を確認してください。"}},
+        {"@type": "Question", "name": "評価機の導入相談は可能か？", "acceptedAnswer": {"@type": "Answer", "text": "評価機の導入については、メーカーの公式情報で確認が必要です。一部の機種では評価用の構成や限定的なサポートが提供される場合がありますが、導入条件やサポート範囲は機種により異なります。導入前にメーカーに直接相談することをおすすめします。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+  .column-box{background:var(--bg-subtle);padding:6px 24px 10px;margin:8px 0}
+  .column-box section{border-top:none;padding:30px 0 26px}
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+  .vs-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+  .vs-compare figure{margin:10px 0 0}
+  .vs-compare img{width:100%;height:auto}
+  .vs-title{font-size:19px;margin:0 0 4px}
+  .vs-sub{color:var(--ink-mid);font-size:13.5px;margin:0}
+  @media(max-width:640px){.vs-compare{grid-template-columns:1fr}}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-center{max-width:440px;margin-left:auto;margin-right:auto}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:26px 0}
+  .tile .v{font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.2}
+  .tile .v small{font-size:14px}
+  .tile .c{font-size:12px;color:var(--ink-mid);margin-top:5px;line-height:1.55}
+  .tile{border-top:2px solid var(--ink);padding-top:10px}
+  .condlist{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:14px;margin:20px 0}
+  .condlist dt{font-weight:700}
+  .condlist dd{margin:0;color:#3c3f41}
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+  .cta-block{background:var(--bg-subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 30px}
+  .cta-block h2{font-weight:900;font-size:clamp(19px,3vw,23px);line-height:1.4;margin-bottom:8px}
+  .cta-block p{font-size:14.5px;color:#3c3f41;margin:8px 0 2px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+  .cta-sub{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;border:1px solid var(--line-strong);letter-spacing:.02em}
+  .cta-sub:hover{border-color:var(--ink)}
+  @media(max-width:640px){.cta-block{padding:26px 20px}}
+  .checklist{margin:14px 0 14px 24px}
+  .checklist li{margin:14px 0}
+  .fig-concept{max-width:720px;margin-left:auto;margin-right:auto}
+  .linklines p{margin:8px 0;font-size:14.5px}
+</style>
+
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/ai-research-mini-pc-guide/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="研究室のデスクと開発者のデスク風景を背景に、MAGNUS ONE ULTRA EU275080C を置いたイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Selection Guide — AI R&amp;D Mini PC</span>
+        <h1>AI研究開発向け小型PCの選び方<span class="h1-sub">検証機・PoC機に必要な要件を整理する</span></h1>
+      </div>
+    </div>
+    <p class="lead">「AIの研究開発を始めることになったが、まず何を用意すればいいのか」——業務でAIを扱う部署が増えるなか、検討はまずクラウドAIから始まるケースが多いのではないでしょうか。ただ、扱うデータが社外秘に触れる、利用量に応じたコストが見合わないといった事情から、データを社外に出さず手元で動かすローカルAIが選択肢に上がってくることも少なくありません。その場合、最初に用意することになるのが、モデルを動かして確かめるための検証機・PoC機です。この記事でいう<strong>AI研究開発向け小型PC</strong>とは、そうした検証機・PoC機として、業務でAIモデルの動作検証やPoC（概念実証）、推論環境の評価などを担う、開発・検証用途のコンパクトなデスクトップPCを指します。本格導入や本番運用そのものを担う機材ではなく、その前段として「手元の環境でモデルが動くか」「速度や品質が足りるか」を確かめるための機材です。こうした用途では、処理性能を確保しながらも、スペース効率や柔軟な導入性が求められ、高密度な演算を必要とするAI開発の選択肢として注目されています。小型PCの選定においては、GPU性能、メモリ容量、冷却性能、拡張性といった観点が特に重要です。</p>
+  </section>
+
+  <section id="s01">
+    <span class="sec-no">01 / 結論と定義</span>
+    <h2 class="sec">結論サマリーと定義</h2>
+    <p>GPU性能は、AIモデルのトレーニングや推論に直接影響を与えるため、演算精度（FP16、INT8など）や量子化レベルに応じた選定が求められます。また、ビデオメモリ（VRAM）の容量はモデルパラメータやKVキャッシュの保存に必要で、モデルのスケーラビリティに応じて適切な選択が不可欠です。さらに、AI処理は長時間高負荷が続くことも多いため、冷却性能も重要な要素となります。ファンレス設計を採用した製品は静かで設置性に優れ、エッジ用途や常設の現場にも向きます。一方で、放熱は筐体の表面放熱に頼るため、長時間の高負荷が続く開発・検証では、ファンを備えて冷却に余裕のある構成が扱いやすくなります。</p>
+    <p>拡張性と柔軟性も選定の鍵となります。特に、ベアボーン構成の製品は、導入側がメモリやストレージをカスタマイズできるため、多様な開発ニーズに応じた柔軟な設定が可能です。また、統合メモリアーキテクチャを採用する製品はCPUとGPUがメモリを共有するため、メモリ管理の柔軟性が得られますが、帯域の共有に注意が必要です。こうした設計思想を踏まえながら、検証環境やPoC機に最適な選択を行うことが、AI研究開発の効率化と信頼性を高めるための出発点となります。</p>
+  </section>
+
+  <section id="s02">
+    <span class="sec-no">02 / 選ばれる理由と要件</span>
+    <h2 class="sec">研究開発・PoCで小型PCが選ばれる理由と、検証機に求められる要件</h2>
+    <p>AI研究やPoC（Proof of Concept）の段階では、導入の柔軟性や反復性が特に重要になります。この段階においては、大規模なシステムよりも、コンパクトで設置が容易で、必要に応じて移設や構成変更がしやすいデバイスが好まれます。その点で、小型PCは非常に適した選択肢です。</p>
+    <figure><img src="images/scene-multidisplay.jpg" alt="複数ディスプレイを並べたデスク環境" width="1600" height="667"><figcaption>複数ディスプレイを並べたデスク環境。小型PCは設置場所を取らず、検証環境に組み込みやすい</figcaption></figure>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>PoCとは？</b></p>
+      <p>PoC（Proof of Concept、概念実証）は、本格導入の前に、技術的に実現できるか、期待した効果が出るかを小規模に確かめる検証です。この記事の検証機は、そのPoCを回すための機材という位置づけになります。</p>
+      <p>詳しくは：「PoC（概念実証）とは」（G-8）（リンク先は公開実装時に設定）</p>
+    </div>
+    <p>小型PCは、一般的なワークステーションやサーバーに比べて筐体がコンパクトであり、スペースを取らずに配置可能です。この特性は、実験環境が頻繁に移設される研究開発や、複数の検証機を並列に運用する必要がある場面で特に有利です。また、機器の専有性が高いため、他プロジェクトとのリソース競合を避け、特定のタスクに専念する環境を整えやすいというメリットもあります。</p>
+    <p>検証機として小型PCが選ばれるもう一つの理由は、導入のしやすさです。大型のサーバーのように電源や冷却設備の負荷が大きく、設置場所に制限がある場合に比べ、小型PCはオフィスや研究室などの通常の作業環境でも導入が可能です。特に、初期段階の検証やアルゴリズムの調整には、即座にデバイスを立ち上げて反復テストを繰り返せることが重要であり、小型PCはそのような反復実験のサイクルを回す用途に適しています。</p>
+    <p>では、小型PCを検証機として選ぶ際に、どのような要件が求められるのでしょうか。</p>
+    <p>まず、<strong>処理性能</strong>は不可欠です。AIモデルのトレーニングや推論には高い演算能力が求められ、GPUの性能やCPUの処理速度に応じて作業の進捗が左右されます。特に、GPUのVRAM容量はモデルのパラメータ数や量子化レベルによって必要量が変化するため、柔軟に調整可能な仕様が望ましいです。</p>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>推論と学習の違い</b></p>
+      <p>学習（トレーニング）は、モデルのパラメータを調整してモデルを作り上げる工程で、大量の計算とメモリを必要とします。推論は、できあがったモデルを使って、入力に対して答えを返す工程です。検証機では、主に推論の速さと、学習やファインチューニングがどこまで回せるかの両方を見ます。</p>
+    </div>
+    <p>次に、<strong>メモリの柔軟性</strong>も検証機においては重要な要素です。ここでいう柔軟性は、後からメモリを足せるかどうか（後述の拡張性）ではなく、決まったメモリをどう配分・構成できるかという自由度を指します。代表例が統合メモリ方式で、システムメモリとビデオメモリを1つのメモリとして統合管理し、設定によってGPU側への割り当て量を変えられるケースが増えています。これにより、データのコピー処理を省略し、帯域の効率的な利用が可能になりますが、一方で帯域はCPUとGPUで共有されるため、システム全体のバランスが重要です。</p>
+    <div class="note">
+      <span class="tag">一口コラム</span>
+      <p><b>統合メモリとは？</b></p>
+      <p>統合メモリは、CPUとGPUが1つのメモリ空間を共有する仕組みです。専用のビデオメモリを持つディスクリートGPUとは異なり、GPUが使う分はシステムメモリから割り当てられます。この記事では、大きなモデルを載せたいときの選択肢として、選定軸2で詳しく扱います。</p>
+      <p>詳しくは：「統合メモリ（ユニファイドメモリ）とは」（G-4）（リンク先は公開実装時に設定）</p>
+    </div>
+    <p>また、<strong>冷却性能</strong>も見逃せません。AIの反復実験や連続的な高負荷処理では、機器が高温にならないよう適切に冷却される必要があります。ファンレス設計の小型PCは静かで導入が容易で、可動部がないため、エッジコンピューティングのような常設用途や、静音が求められる現場に向きます。一方、開発機・検証機のように長時間の高負荷を繰り返す用途では、放熱が筐体の表面放熱に限られるファンレスよりも、ファンを備えて冷却に余裕を持たせた構成の方が、性能を安定させやすくなります。常設・エッジ寄りの用途か、開発・検証寄りの用途かで、冷却方式の選び方は変わります。</p>
+    <p>さらに、<strong>拡張性</strong>も検証機としての小型PCの選定においては考慮すべき点です。ここでいう拡張性は、導入後にメモリやストレージを増設・換装できるかどうかを指します（導入時点での配分の自由度である「柔軟性」とは別の観点です）。拡張性が確保されていれば、実験の進展に応じて構成を調整できます。特に、ベアボーン仕様の製品では、導入側がメモリやストレージを自由に選定できるため、用途に最適な構成が可能になります。</p>
+    <p>これらの要件を満たす小型PCは、AI研究やPoCの段階において、信頼性と反復性を支える重要な役割を果たします。小型PCは、従来の大型機器にはない柔軟性を持ちながら、高性能なAI処理を可能にすることで、研究開発の初期段階において特に適した選択肢となっています。</p>
+    <p>なお、導入前に実機で検証したい場合は、<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/">評価機貸出</a>をご利用いただけます。</p>
+  </section>
+
+  <section id="s03">
+    <span class="sec-no">03 / 選定軸1</span>
+    <h2 class="sec">選定軸1：GPUとVRAM ― 必要容量の計算式と目安</h2>
+    <p>AIモデルの検証や推論に求められるGPU性能は、主に演算性能とVRAM容量の2つの観点から評価されます。特にVRAM容量は、モデルのパラメータ数と量子化レベルによって必要量が大きく異なり、適切な選定が検証の信頼性に直結します。</p>
+    <p>VRAMに必要な容量は、次の3ステップで見積もることができます。</p>
+    <p><strong>ステップ1：モデルのパラメータ数を確認する</strong></p>
+    <p>まず、動かしたいモデルのパラメータ数（Parameters）を確認します。7B（70億）、14B（140億）など、モデル名や配布ページに記載されている数字です。</p>
+    <p><strong>ステップ2：量子化レベルから、1パラメータあたりのバイト数を決める</strong></p>
+    <p>パラメータ数とバイト数の対応は、一般的に次のように考えられます：</p>
+    <ul>
+      <li><strong>FP16（16bit）</strong>：1パラメータあたり2バイト</li>
+      <li><strong>8bit量子化（Q8）</strong>：約1バイト</li>
+      <li><strong>4bit量子化（Q4）</strong>：約0.5バイト（オーバーヘッドを含む）</li>
+    </ul>
+    <p><strong>ステップ3：掛け算し、KVキャッシュ分の余裕を足す</strong></p>
+    <p>パラメータ数にバイト数を掛けたものが、モデルの重み分の容量です。例えば、7B（70億）パラメータのモデルをFP16で動作させる場合、1パラメータあたり2バイトなので、70億 × 2バイト = 14,000,000,000バイト = 約14GBが目安となります。8bit量子化では約7〜8GB、4bit量子化では約4〜5GBのVRAMが求められるとされています。</p>
+    <figure class="fig-concept"><img src="images/a2-vram-concept.svg" alt="VRAMの使われ方の概念図（モデルの重み、KVキャッシュ、作業スペース）" width="800" height="556"><figcaption>VRAMの使われ方（概念図）。モデルの重み、KVキャッシュ、作業スペースで構成されます。</figcaption></figure>
+    <p>このように、量子化を進めればVRAM容量の要件は低減できますが、出力品質に影響を及ぼす可能性があるため、用途に応じたバランスの取れた選定が重要です。また、重み分に加えて、KVキャッシュ（Key-Value Cache）を考慮する必要があります。KVキャッシュは、推論時のコンテキスト長に応じて増加するため、固定値ではなくモデルの利用条件に応じた柔軟な評価が求められ、含めるとさらに数GB〜10GB程度の余裕が必要になるケースもあります。</p>
+    <p>GPUの演算性能とVRAM容量は、それぞれ別々に検討すべき要素です。高性能なGPUでも、VRAMが不足しているとモデルがロードできず、逆に大容量VRAMでも演算性能が不足すれば推論に時間がかかってしまいます。したがって、検証・PoC用途では、必要とするモデルのパラメータ数と量子化レベルを明確にし、それに基づいたVRAMの確保と、モデルの処理速度に応じた演算性能の選定が求められます。</p>
+    <p>また、GPUのメモリアーキテクチャや帯域幅も性能に影響するため、VRAM容量だけでなく、その使用効率も考慮する必要があります。例えば、統合メモリ型GPUではCPUとGPUが同じメモリ空間を共有するため、柔軟なメモリ管理が可能ですが、帯域はCPUとGPUで競合するため、専用VRAMを持つディスクリートGPUとは性能特性が異なります。</p>
+    <p>これらの点を踏まえ、AI研究開発向け小型PCの選定では、GPUの演算性能とVRAM容量をそれぞれの要件に応じて検討し、モデルのパラメータ数と量子化レベルから導き出されるVRAMの必要量に十分な余裕を持たせた構成を選ぶことが重要です。</p>
+  </section>
+
+  <section id="s04">
+    <span class="sec-no">04 / 選定軸2</span>
+    <h2 class="sec">選定軸2：CPU・メモリ・筐体サイズと、統合メモリ型という選択肢</h2>
+    <p>AI研究開発において、GPUの性能だけでなく、CPUやシステムメモリの性能も重要な役割を果たします。特に、データの前処理やモデルの読み込み、中間データの転送などでは、CPUの演算能力とメモリの容量・帯域が処理のボトルネックとなる可能性があります。また、筐体サイズは運用環境の物理的制約に影響を与えるため、導入計画の中で検討が必要です。</p>
+    <h3>CPUの役割と性能の見方</h3>
+    <p>AIの処理は、GPUが主に推論やトレーニングの計算を担う一方で、CPUはデータの前処理、I/O操作、メモリ管理、スレッドの制御など、補助的な役割を果たします。特に、LLM（大規模言語モデル）のような複数の処理ステップを伴うモデルでは、CPUの性能が全体的な処理速度に影響を与えるケースもあります。</p>
+    <p>CPUの性能は一般的にコア数、スレッド数、クロック周波数、キャッシュ容量などで評価されます。また、AI処理においては、ベクトル演算を効率化するAVX-512や、マシン学習向けの専用命令セット（例：Intel Core UltraシリーズのAIアクセラレーション機能）が性能に貢献する場合があります。</p>
+    <h3>システムメモリの容量と帯域の検討</h3>
+    <p>AIモデルの処理には、モデルファイルそのものの読み込みや、入力データのバッファリング、中間結果の格納など、大量のメモリを必要とするケースが多いため、システムメモリの容量と帯域は重要な選定要素です。</p>
+    <p>特に、統合メモリ（ユニファイドメモリ）を採用したプラットフォームでは、CPUとGPUが共通のメモリ空間を使用するため、システム全体としてのメモリ管理が柔軟になります。一方で、帯域はCPUとGPUで共有されるため、高負荷の処理が求められるアプリケーションでは、帯域の競合が性能に影響する可能性があります。</p>
+    <p>ディスクリートGPU型の場合は、専用のVRAMが搭載され、システムメモリとは分離されています。この構造では、ビデオメモリの容量と帯域が処理性能に直接影響するため、VRAMの容量がモデルサイズと量子化レベルに応じて十分な余裕を持たせられるかが検討ポイントになります。</p>
+    <figure><img src="images/internal-eu275080c.png" alt="MAGNUS ONE ULTRA EU275080C の内部（側板を外した状態、グラフィックスカードの位置表示付き）" width="1700" height="1235"><figcaption>ディスクリートGPU型の内部（MAGNUS ONE ULTRA EU275080C）。専用のグラフィックスカードを搭載します。</figcaption></figure>
+    <h3>筐体サイズと配置環境の検討</h3>
+    <p>小型PCの選定では、筐体サイズが運用環境に与える影響を評価することも重要です。特に、ラボや研究室、事務所など、スペースの制約がある場所での導入では、筐体サイズが配置の柔軟性や拡張性に影響します。</p>
+    <p>小型PCは、省スペースな設計が特徴ですが、筐体の小型化に伴って拡張スロットや冷却性能が制限される場合があります。導入を検討する際には、筐体サイズと性能、拡張性のバランスを考慮する必要があります。</p>
+    <h3>統合メモリ型のメリットと向き不向き</h3>
+    <p>統合メモリ型は、CPUとGPUが1つのメモリ空間を共有する仕組みを採用した製品です。これは、メモリの管理が柔軟で、複数のコンポーネント間でのデータ共有が容易になるというメリットがあります。また、メモリを1つで管理することで、導入や運用コストを抑える可能性もあります。</p>
+    <figure><img src="images/product-eamax-front.jpg" alt="MAGNUS EAMAX395C の正面（統合メモリ型）" width="1374" height="1057"><figcaption>統合メモリ型の例、MAGNUS EAMAX395C（正面）</figcaption></figure>
+    <p>ただし、統合メモリ型では、CPUとGPUで帯域を共有するため、高負荷の処理が求められるアプリケーションでは、帯域の競合が性能に影響する可能性があります。また、メモリ容量はシステムメモリからGPU側に割り当てられるため、ビデオメモリとして使える容量はシステムメモリの総量の範囲内にとどまり、後からビデオメモリだけを増やすことはできません（割り当て量の変更は柔軟性の範囲であり、拡張性とは別の話です）。</p>
+    <p>統合メモリ型は、小〜中規模のモデル処理や、柔軟なメモリ管理が必要なアプリケーションに適しています。一方で、大規模なモデルや高負荷の処理が求められるアプリケーションでは、ディスクリートGPU型が向いている可能性があります。</p>
+    <h3>結論</h3>
+    <p>CPU・メモリ・筐体サイズは、AI研究開発向け小型PCの選定において、GPUと同等に重要な要素です。特に、統合メモリ型とディスクリートGPU型の選択は、メモリ管理、帯域、柔軟性、コストなど、さまざまな観点から検討する必要があります。導入を検討する際には、用途に応じた最適な選択を、それぞれの特性を理解した上で行うことが重要です。</p>
+  </section>
+
+  <section id="s05">
+    <span class="sec-no">05 / 対象製品</span>
+    <h2 class="sec">この条件に当てはまる対象製品</h2>
+    <p>ここでは、AI研究開発や検証機・PoC機に求められる要件に応じて、ZOTACの小型PC製品の中から適した選択肢を整理します。各要件とそれに応じて推奨される製品、およびその根拠となる公式仕様を対応表形式で示します。導入検討の参考としてご活用ください。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>要件</th><th>推奨製品</th><th>根拠となる公式仕様</th></tr></thead>
+        <tbody>
+          <tr><td>高性能GPUと大容量VRAMを求める場合</td><td>MAGNUS ONE ULTRA EU275080C</td><td>GeForce RTX 5080搭載、32GBメモリ構成、筐体サイズ11.46L</td></tr>
+          <tr><td>中〜高性能GPUでコストパフォーマンスを重視する場合</td><td>MAGNUS ONE EU27507TC</td><td>GeForce RTX 5070 Ti搭載、16GB VRAM、筐体サイズ8.48L</td></tr>
+          <tr><td>ベアボーン構成でカスタマイズ性を求める場合</td><td>MAGNUS EN275060TC</td><td>GeForce RTX 5060 Ti搭載、筐体サイズ2.65L、メモリ・ストレージは導入側が選定</td></tr>
+          <tr><td>統合メモリ型で高パフォーマンスを求める場合</td><td>MAGNUS EAMAX395C</td><td>Ryzen AI Max+ 395搭載、128GB LPDDR5X-8000メモリ、BIOSで最大96GBをビデオメモリとして割り当て可能</td></tr>
+          <tr><td>ファンレス設計で静かさを重視する場合</td><td>ZBOX CI675 nano／CI655 nano</td><td>ファンレス設計、筐体サイズ1.79L、メモリ最大64GB</td></tr>
+          <tr><td>モバイル向け高性能を求める場合</td><td>ZBOX edge MI676／MI656</td><td>Core Ultra搭載、高性能Arc GPU、軽量かつコンパクトな筐体</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>関連資料の取得と導入相談</h3>
+    <p>上記の製品は、AI研究開発や検証・PoC用途に応じて特化した選択肢です。導入を検討される場合は、製品カタログやレビュー資料のダウンロード（資料請求）を通じて詳細を確認することをおすすめします。また、法人導入に際しては、製品カタログのダウンロード（資料請求）や、問い合わせフォームからのご相談をご利用ください。</p>
+    <div class="linklines">
+      <p>→ 製品カタログのダウンロード（資料請求）：<a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/en275060tc/">MAGNUS EN275060TC</a>／<a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/eu275080c/">MAGNUS ONE ULTRA EU275080C</a></p>
+      <p>→ 法人導入のご相談（問い合わせフォーム）：<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/?sku=ZBOX-EN275060TC&amp;pname=MAGNUS%20EN275060TC&amp;series=ZBOX%20MAGNUS%20EN&amp;line=zbox&amp;intent=quote&amp;from=/reviews/ai-research-mini-pc-guide/">MAGNUS EN275060TC</a>／<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/?sku=ZBOX-EU275080C&amp;pname=MAGNUS%20ONE%20ULTRA%20EU275080C&amp;series=ZBOX%20MAGNUS%20ONE&amp;line=zbox&amp;intent=quote&amp;from=/reviews/ai-research-mini-pc-guide/">MAGNUS ONE ULTRA EU275080C</a></p>
+      <p>→ 各製品レビュー：<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">MAGNUS EN275060TC</a>／<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">MAGNUS ONE ULTRA EU275080C</a></p>
+      <p class="muted">SKU: EN275060TC／EU275080C</p>
+    </div>
+  </section>
+
+  <section id="s06">
+    <span class="sec-no">06 / 導入前の確認とFAQ</span>
+    <h2 class="sec">導入前に確認することとFAQ</h2>
+    <p>AI研究開発向け小型PCを導入する際には、用途に応じた仕様選定に加え、導入前の確認事項が重要です。特に検証機やPoC（Proof of Concept）機では、柔軟性と反復性を重視した設計が求められます。以下に導入前のチェックポイントとよくある質問を整理します。</p>
+    <h3>導入前のチェックポイント</h3>
+    <ol class="checklist">
+      <li><strong>用途に合ったGPU性能を確保する</strong><br>AIモデルの推論やトレーニングに必要なVRAM容量は、モデルのパラメータ数と量子化レベルによって大きく異なります。特にLLM（大規模言語モデル）の推論では、KVキャッシュを含めたメモリ確保が重要です。GPUの演算性能とVRAM容量をバランスよく評価し、選定してください。</li>
+      <li><strong>メモリの拡張性を確認する</strong><br>モデルの前処理やデータストリーミングをスムーズに実行するには、システムメモリの拡張性も考慮する必要があります。統合メモリ型のデバイスでは、GPUとCPUがメモリを共有するため、柔軟なメモリ管理が可能ですが、帯域が共有される点に注意してください。</li>
+      <li><strong>冷却性能と筐体の設計</strong><br>AI処理は高負荷が続くため、冷却性能が設計に大きな影響を与えます。ファンレス設計の機種は静かで可動部がないため耐久性は高いですが、放熱は筐体の表面放熱に限られます。常設や静音を重視する用途には向きますが、長時間の高負荷が続く検証では、ファンを備えて冷却に余裕のある機種も含めて検討してください。</li>
+      <li><strong>拡張性と導入の自由度</strong><br>ベアボーン構成の機種は導入側がメモリやストレージを選定できるため、柔軟なカスタマイズが可能です。一方で、選定に責任が移るため、導入側のスキルや要件に合った構成が求められます。</li>
+      <li><strong>公式情報で仕様を確認</strong><br>各機種の仕様や導入条件は公式情報で確認してください。特に、長期利用にあたっては、ハードウェアやソフトウェアのサポート範囲に注意する必要があります。</li>
+    </ol>
+    <h3>FAQ：よくあるご質問</h3>
+    <details open>
+      <summary>Q1. 検証機と本番機の違いは？</summary>
+      <div class="a">検証機はAIモデルの初期検証やPoCに用いられ、柔軟性や反復性が重視されます。一方、本番機は本格的な導入に向けた安定性や拡張性を考慮した構成となります。検証機は短時間の高負荷に耐えられる性能を確保し、本番機は持続的な運用を念頭に設計します。</div>
+    </details>
+    <details>
+      <summary>Q2. LLM推論で必要なVRAM容量はどのくらい？</summary>
+      <div class="a">7BモデルのLLMでFP16精度を用いる場合、モデル本体に約14GBのVRAMが必要です。量子化を進めると必要メモリは減少しますが、KVキャッシュ分として数GB程度の余裕を見ておく必要があります。モデルの精度と用途に応じて量子化レベルを調整してください。</div>
+    </details>
+    <details>
+      <summary>Q3. ベアボーン導入時の注意点は？</summary>
+      <div class="a">ベアボーン導入では、メモリやストレージの選定が導入側に委ねられるため、システム全体の要件を明確にすることが重要です。特に、AI処理では大容量のメモリと高速なストレージが求められるため、導入前に性能要件を確認してください。</div>
+    </details>
+    <details>
+      <summary>Q4. 評価機の導入相談は可能か？</summary>
+      <div class="a">評価機の導入については、メーカーの公式情報で確認が必要です。一部の機種では評価用の構成や限定的なサポートが提供される場合がありますが、導入条件やサポート範囲は機種により異なります。導入前にメーカーに直接相談することをおすすめします。</div>
+    </details>
+    <p>（※製品カタログや導入相談については、公式サイトで確認してください。）</p>
+  </section>
+
+  <div class="column-box">
+    <section id="s07">
+      <span class="sec-no">07 / コラム</span>
+      <h2 class="sec">コラム：試してみた ― 画像生成AIで3機種を測ってみた</h2>
+      <p>このコラムの実測は、hub既存レビュー記事での測定（2026年11月時点）に基づく参考値です。選定の結論は本文の目安と考え方に基づいてください。測定はAI画像生成ソフトウェア「Stable Diffusion XL」の使用環境で行われています。測定条件の詳細は各レビュー記事を参照してください。</p>
+      <figure><img src="images/product-en275060tc-front.jpg" alt="MAGNUS EN275060TC の前面パネル" width="698" height="211"><figcaption>計測対象の1台、MAGNUS EN275060TC の前面</figcaption></figure>
+      <dl class="condlist">
+        <dt>対象</dt><dd>RTX 5080搭載「MAGNUS ONE ULTRA EU275080C」、RTX 5070 Ti搭載「MAGNUS ONE EU27507TC」、RTX 5060 Ti搭載「MAGNUS EN275060TC」の3機種</dd>
+        <dt>条件</dt><dd>AI画像生成ソフトウェア「Stable Diffusion XL」の使用環境（詳細は各レビュー記事を参照）</dd>
+        <dt>時期</dt><dd>2026年11月時点</dd>
+        <dt>出典</dt><dd>hub既存レビュー記事での測定（参考値）</dd>
+      </dl>
+      <p>測定対象はRTX 5080搭載の「MAGNUS ONE ULTRA EU275080C」、RTX 5070 Ti搭載の「MAGNUS ONE EU27507TC」、RTX 5060 Ti搭載の「MAGNUS EN275060TC」の3機種。SDXLによる画像生成に要した時間、VRAM使用量、GPU温度などに焦点を当てた結果を紹介します。</p>
+      <div class="tiles">
+        <div class="tile"><div class="v">6.04<small>秒/枚</small></div><div class="c">SDXL画像生成（MAGNUS ONE ULTRA EU275080C／RTX 5080）</div></div>
+        <div class="tile"><div class="v">7.07<small>秒/枚</small></div><div class="c">SDXL画像生成（MAGNUS ONE EU27507TC／RTX 5070 Ti）</div></div>
+        <div class="tile"><div class="v">12.08<small>秒/枚</small></div><div class="c">SDXL画像生成（MAGNUS EN275060TC／RTX 5060 Ti）</div></div>
+        <div class="tile"><div class="v">13.2<small>GB</small></div><div class="c">VRAM使用量のピーク（EU275080C・連続生成時）</div></div>
+        <div class="tile"><div class="v">69<small>℃</small></div><div class="c">GPU温度（EU275080C・安定時）</div></div>
+        <div class="tile"><div class="v">14,859</div><div class="c">3DMark Time Spy Extreme スコア（EU275080C）</div></div>
+      </div>
+      <p>「MAGNUS ONE ULTRA EU275080C」では、SDXL画像の生成に平均6.04秒／枚を要しました。連続生成時のVRAM使用量のピークは13.2GBに達し、GPU温度は69℃で安定していました。また、3DMark Time Spy Extremeスコアは14,859と記録されています。</p>
+      <p>一方、「MAGNUS ONE EU27507TC」では、同じSDXLによる生成に約7.07秒／枚を要しました。RTX 5080とRTX 5070 Tiの性能差が、同じソフトウェアでの処理時間に現れている形です。また、「MAGNUS EN275060TC」では、RTX 5060 Ti搭載のため、SDXL生成に12.08秒／枚を要しており、性能差が顕著に現れています。</p>
+      <p>これらの結果から、GPUクラスが異なることで生成時間に差が生じる傾向が確認できます。ただし、個々のモデルやソフトウェアの最適化状況により、同じGPUでも性能に差が出る可能性があるため、実際の導入時には用途に応じた実測が不可欠です。</p>
+      <p>また、「MAGNUS EAMAX395C」については、統合GPU「Radeon 8060S」を搭載し、最大126 TOPS（メーカー公表値）を誇る高性能な統合メモリ型プラットフォームですが、LLM推論の実測は未実施のため、性能や品質の評価は現時点では行えていません。</p>
+    </section>
+  </div>
+
+  <section class="cta-block" id="cta-biz">
+    <h2>法人導入のご相談</h2>
+    <p>検証機・PoC機の構成相談や導入についてのご相談は、法人向けのお問い合わせ窓口で受け付けています。導入前に実機で使用感を確認したい場合は、評価機の貸出もご利用いただけます。各製品の詳しい仕様は、製品カタログでご確認ください。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://zotac.co.jp/product-biz-inquiry/">お問い合わせフォーム</a>
+      <a class="cta-sub" href="/catalogs/">製品カタログ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>AI研究開発向け小型PCの選び方 ― 検証機・PoC機に必要な要件を整理する</b></p>
+    <div class="meta">
+      実測コラムの数値出典: hub既存レビュー記事（EU275080C／EU27507TC／EN275060TC）／ 測定時期: 2026年11月時点
+    </div>
+    <div class="disc">
+      ※ 実測コラムに掲載の数値は、出典のレビュー記事のテスト構成・計測環境での実測値であり、構成や条件により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>
