@@ -1,0 +1,850 @@
+/* ============================================
+   XGIMI HORIZON 30 Ultra Max Review — Variant B "tech / spec sheet"
+   Scope: .xgimi-article only
+   性格: 精密な計器・スペックシート。ヘアライン格子、等幅の数値とラベル。
+   余白のリズム（--space-*）は Variant A と同じ値。
+============================================ */
+.xgimi-article {
+  /* Color — base（クールで締まったダーク） */
+  --color-bg: #1F2428;
+  --color-bg-soft: #1B2024;
+  /* Color — text（クール寄りの白〜グレー） */
+  --color-text: #D3DADF;
+  --color-text-strong: #F1F5F8;
+  --color-text-mid: #97A3AB;
+  --color-label: #9DAAB3;
+  --color-display: #F1F5F8;
+  /* Color — accent（ゾタックイエロー: 線・点・淡い地のみ。2026-11-26 ユーザー決定でシアンから統一） */
+  --color-accent: #FFD400;
+  --color-accent-soft: rgba(255, 212, 0, 0.07);
+  --color-accent-line: rgba(255, 212, 0, 0.36);
+  /* Color — hairlines（冷たいニュートラル） */
+  --color-divider: rgba(196, 216, 230, 0.15);
+  --color-divider-strong: rgba(196, 216, 230, 0.36);
+  --hairline: 1px solid var(--color-divider);
+  --hairline-strong: 1px solid var(--color-divider-strong);
+
+  /* ベース CSS（style.css）側の変数の受け止め:
+     明色テーマの値のまま残すと、表のゼブラ行や囲みの地が白く抜けて文字が読めなくなる。
+     差し色は --color-accent に一本化し、ベース側の黄色トークンもここへ寄せる */
+  --color-bg-subtle: #242B30;
+  --color-dark: #14181B;
+  --color-offwhite: #232A2F;
+  --color-sage: #7C8B94;
+  --color-text-light: #7E8A91;
+  --color-yellow: var(--color-accent);
+  --color-yellow-soft: var(--color-accent-soft);
+
+  /* Typography
+     本文・見出しは Web フォントの Noto Sans JP（2026-11-26 ユーザー決定）。端末まかせ（Mac はヒラギノ、
+     Windows は游ゴシック）だと見え方が端末で変わるため、既存のレビュー記事と同じ書体にそろえた。
+     読み込む太さは 400・500・600 の3つ（index.html の Google Fonts の link と対）。後ろは読み込めなかったときの控え */
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", YuGothic, "Noto Sans CJK JP", Meiryo, system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  /* 英字ディスプレイ: タイトなグロテスク */
+  --font-display: "Helvetica Neue", Helvetica, "Arial Nova", Arial, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", Meiryo, sans-serif;
+  /* ラベル・数値: 等幅（和文は本文書体へフォールバック） */
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Roboto Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans JP", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Noto Sans CJK JP", Meiryo, monospace;
+  --text-body: 16px;
+  --text-label: 11px;
+  --track-label: 0.18em;
+  --leading-body: 1.95;
+  --weight-heading: 500;
+  --weight-display: 500;
+
+  /* Layout & rhythm（A と同じ値） */
+  --content-max: 720px;
+  --wide-max: 1120px;
+  --hero-max: 1240px;
+  --content-pad: 24px;
+  --space-para: 1.9em;
+  --space-block-sm: clamp(32px, 4vw, 48px);
+  --space-block: clamp(48px, 7vw, 88px);
+  --space-section: clamp(88px, 12vw, 168px);
+
+  /* Shape — 角丸・影なし。構造は罫線で見せる */
+  --radius: 0;
+  --corner: 14px;     /* コーナーマークの腕の長さ */
+  --tick-step: 12px;  /* 計測ティックの間隔 */
+  --box-pad: clamp(24px, 4.5vw, 48px);
+
+  /* Hero & placeholder panels */
+  --hero-bg:
+    linear-gradient(90deg, rgba(196, 216, 230, 0.035) 1px, rgba(196, 216, 230, 0) 1px) 50% 0 / 96px 100%,
+    radial-gradient(ellipse at 18% 0%, rgba(255, 212, 0, 0.06) 0%, rgba(255, 212, 0, 0) 55%),
+    linear-gradient(180deg, #232A2E 0%, #1F2428 100%);
+  --ph-photo:
+    radial-gradient(ellipse at 20% 15%, rgba(214, 230, 240, 0.20) 0%, rgba(214, 230, 240, 0) 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.24) 76%, rgba(0, 0, 0, 0.24) 100%),
+    linear-gradient(135deg, #4C5860 0%, #3A444B 50%, #2A3238 100%);
+  --ph-hero:
+    radial-gradient(ellipse at 76% 20%, rgba(255, 212, 0, 0.12) 0%, rgba(255, 212, 0, 0) 50%),
+    radial-gradient(ellipse at 30% 30%, rgba(214, 230, 240, 0.16) 0%, rgba(214, 230, 240, 0) 60%),
+    linear-gradient(160deg, #414C54 0%, #313A41 55%, #252C31 100%);
+  --ph-label-bg: rgba(27, 32, 36, 0.66);
+  --ph-label-line: rgba(196, 216, 230, 0.34);
+  --ph-label-text: #DCE5EA;
+}
+
+/* ---------- Scoped reset & base ---------- */
+.xgimi-article,
+.xgimi-article *,
+.xgimi-article *::before,
+.xgimi-article *::after { box-sizing: border-box; }
+
+.xgimi-article h1, .xgimi-article h2, .xgimi-article h3,
+.xgimi-article p, .xgimi-article figure, .xgimi-article figcaption,
+.xgimi-article table, .xgimi-article caption { margin: 0; padding: 0; }
+
+.xgimi-article {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* palt は見出し・UI 要素のみ（既存 style.css の方針を踏襲） */
+.xgimi-article h1, .xgimi-article h2, .xgimi-article h3,
+.xgimi-article .hero-eyebrow,
+.xgimi-article .section-number,
+.xgimi-article .hero-meta-label,
+.xgimi-article .interview-label,
+.xgimi-article table.data-table thead th,
+.xgimi-article table.data-table caption { font-feature-settings: "palt"; }
+
+.xgimi-article table td,
+.xgimi-article .hero-meta-value { font-variant-numeric: tabular-nums; }
+
+.xgimi-article a { color: inherit; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.xgimi-article :focus-visible { outline: 1px solid var(--color-accent); outline-offset: 3px; }
+
+/* ---------- Layout ---------- */
+.xgimi-article .container {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--content-pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+}
+.xgimi-article .container-wide { max-width: calc(var(--wide-max) + var(--content-pad) * 2); }
+
+.xgimi-article .content { padding-block: var(--space-section); }
+.xgimi-article .content + .content { padding-top: 0; }
+.xgimi-article .content-soft,
+.xgimi-article .content + .content-soft {
+  padding-top: var(--space-section);
+  background: var(--color-bg-soft);
+  border-top: var(--hairline);
+}
+
+.xgimi-article .content p { margin-top: var(--space-para); }
+.xgimi-article .content strong { font-weight: 600; color: var(--color-text-strong); }
+
+/* ---------- Labels: 技術注釈（等幅・スモールキャップス相当・広い字間） ---------- */
+.xgimi-article .hero-eyebrow,
+.xgimi-article .section-number,
+.xgimi-article .interview-label,
+.xgimi-article .hero-meta-label,
+.xgimi-article table.data-table thead th,
+.xgimi-article table.data-table caption,
+.xgimi-article .interview .a b {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+.xgimi-article .hero-eyebrow,
+.xgimi-article .section-number,
+.xgimi-article .interview-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* 先頭の指標マーク（小さな正方形） */
+.xgimi-article .hero-eyebrow::before,
+.xgimi-article .section-number::before,
+.xgimi-article .interview-label::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+}
+/* 章番号・eyebrow は右へヘアラインを引き、終端を短い縦ティックで止める */
+.xgimi-article .hero-eyebrow::after,
+.xgimi-article .section-number::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 7px;
+  border-right: var(--hairline-strong);
+  background: linear-gradient(var(--color-divider), var(--color-divider)) 0 50% / 100% 1px no-repeat;
+}
+
+
+/* ---------- Hero ---------- */
+.xgimi-article .hero {
+  background: var(--hero-bg);
+  padding-block: clamp(32px, 6vw, 96px) var(--space-section);
+  border-bottom: var(--hairline);
+}
+.xgimi-article .hero-inner {
+  width: 100%;
+  max-width: calc(var(--hero-max) + var(--content-pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+.xgimi-article .hero-visual,
+.xgimi-article .hero-content { min-width: 0; }
+
+/* 写真パネルの外周: 四隅のコーナーマーク（アクセント）＋ 下辺・左辺の計測ティック */
+.xgimi-article .hero-figure {
+  --c: var(--color-accent);
+  --t: var(--color-divider-strong);
+  padding: 16px;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 1px var(--corner) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 1px var(--corner) no-repeat,
+    repeating-linear-gradient(90deg, var(--t) 0, var(--t) 1px, transparent 1px, transparent var(--tick-step)) 50% 100% / calc(100% - 64px) 5px no-repeat,
+    repeating-linear-gradient(180deg, var(--t) 0, var(--t) 1px, transparent 1px, transparent var(--tick-step)) 0 50% / 5px calc(100% - 64px) no-repeat;
+}
+/* ヒーローのイメージ図（2026-11-27）: 画像を枠の幅いっぱいに置く（style.css の figure は横並びの flex で中央寄せ）。
+   キャプションは付けない（2026-11-27 ユーザー: イメージ図・サムネなので注釈は要らない） */
+.xgimi-article .hero-figure { flex-direction: column; align-items: stretch; }
+
+.xgimi-article .hero-title-en {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.6vw, 80px);
+  font-weight: var(--weight-display);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--color-display);
+}
+.xgimi-article .hero-title-en .accent { color: var(--color-accent); }
+.xgimi-article .hero-title-jp {
+  margin-top: 32px;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: var(--weight-heading);
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--color-text-strong);
+}
+.xgimi-article .hero-subtitle {
+  margin-top: 24px;
+  max-width: 34em;
+  font-size: 15px;
+  line-height: var(--leading-body);
+  color: var(--color-text-mid);
+}
+/* データストリップ: 2 列のヘアライン格子 */
+.xgimi-article .hero-meta {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--hairline-strong);
+  border-bottom: var(--hairline);
+}
+.xgimi-article .hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px 16px 0;
+}
+.xgimi-article .hero-meta-item:nth-child(even) {
+  padding-left: 16px;
+  padding-right: 0;
+  border-left: var(--hairline);
+}
+.xgimi-article .hero-meta-item:nth-child(n+3) { border-top: var(--hairline); }
+.xgimi-article .hero-meta-label { line-height: 1.5; }
+.xgimi-article .hero-meta-value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--color-text-strong);
+}
+
+/* ---------- Chapter opening (image first) ---------- */
+.xgimi-article .product-figure { margin-block: var(--space-block); }
+.xgimi-article .product-figure-lead { margin-block: 0 var(--space-block); }
+/* キャプション: 上ヘアライン＋左端に短いアクセント線 */
+.xgimi-article .product-figure figcaption {
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--color-text-mid);
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 32px 1px no-repeat,
+    linear-gradient(var(--color-divider), var(--color-divider)) 0 0 / 100% 1px no-repeat;
+}
+
+.xgimi-article .section-title {
+  margin-top: 24px;
+  margin-bottom: var(--space-block-sm);
+  font-family: var(--font-heading);
+  font-size: clamp(21px, 3.2vw, 36px);
+  font-weight: var(--weight-heading);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--color-text-strong);
+}
+
+.xgimi-article .subsection-title {
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: var(--weight-heading);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--color-text-strong);
+}
+
+/* ---------- Interview box: 罫線のカード（影・塗りなし） ---------- */
+.xgimi-article .interview {
+  position: relative;
+  margin-top: var(--space-block);
+  padding: 0 var(--box-pad) var(--box-pad);
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+/* 対角のコーナーマーク */
+.xgimi-article .interview::before,
+.xgimi-article .interview::after {
+  content: "";
+  position: absolute;
+  width: var(--corner);
+  height: var(--corner);
+  pointer-events: none;
+}
+.xgimi-article .interview::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid var(--color-accent);
+  border-left: 1px solid var(--color-accent);
+}
+.xgimi-article .interview::after {
+  right: -1px; bottom: -1px;
+  border-right: 1px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+}
+/* ラベルはカード上端のヘッダー行として罫線で区切る */
+.xgimi-article .interview-label {
+  margin-inline: calc(var(--box-pad) * -1);
+  padding: 14px var(--box-pad);
+  border-bottom: var(--hairline);
+}
+.xgimi-article .interview .q {
+  margin-top: clamp(24px, 3.5vw, 36px);
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: var(--weight-heading);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--color-text-strong);
+}
+.xgimi-article .interview .a {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: var(--hairline);
+  font-size: 15px;
+  color: var(--color-text);
+}
+.xgimi-article .interview .a b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-accent);
+}
+
+/* ---------- Data table: スペックシート（全面ヘアライン格子） ---------- */
+.xgimi-article .data-table-wrapper {
+  margin-top: var(--space-block-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.xgimi-article table.data-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.xgimi-article table.data-table caption {
+  caption-side: top;
+  padding-bottom: 14px;
+  text-align: left;
+  letter-spacing: 0.1em;
+  color: var(--color-text-mid);
+}
+.xgimi-article table.data-table th,
+.xgimi-article table.data-table td {
+  padding: 16px 20px;
+  border: var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.xgimi-article table.data-table thead th {
+  padding-block: 12px;
+  border-top: var(--hairline-strong);
+  border-bottom: var(--hairline-strong);
+  letter-spacing: 0.14em;
+  color: var(--color-text-strong);
+  white-space: nowrap;
+}
+.xgimi-article table.data-table tbody td:first-child {
+  width: 28%;
+  font-size: 13px;
+  color: var(--color-text-mid);
+}
+/* 数値行: 値は等幅・tabular-nums で 2 列の桁位置を揃える */
+.xgimi-article table.data-table tbody tr.num td:not(:first-child) {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+  color: var(--color-text-strong);
+}
+.xgimi-article table.data-table strong { font-weight: 600; color: var(--color-text-strong); }
+/* 比較表: 主役の列（Ultra Max。2026-12-01 にラインアップの表と同じく右の3列目へ）= アクセントの淡い地 ＋ 上端線 ＋ 左右のアクセント罫 */
+.xgimi-article table.data-table.compare th:nth-child(3),
+.xgimi-article table.data-table.compare td:nth-child(3) {
+  background: var(--color-accent-soft);
+  border-left-color: var(--color-accent-line);
+  border-right-color: var(--color-accent-line);
+}
+.xgimi-article table.data-table.compare thead th:nth-child(3) {
+  border-top: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+.xgimi-article table.data-table.compare tbody tr:last-child td:nth-child(3) { border-bottom-color: var(--color-accent-line); }
+/* 行の地は明示する（ベース CSS のゼブラ #FAFAFA を上書きし、暗い濃淡だけにする） */
+.xgimi-article table.data-table thead th { background: var(--color-dark); }
+.xgimi-article table.data-table tbody tr { background: transparent; }
+.xgimi-article table.data-table tbody tr:nth-child(even) { background: var(--color-bg-subtle); }
+
+/* ---------- FAQ: 罫線の一覧カード（Q 番号は等幅の装飾カウンタ） ---------- */
+.xgimi-article .faq {
+  --faq-pad: clamp(20px, 3vw, 28px);
+  --faq-gutter: 4.4em;
+  margin-top: var(--space-block-sm);
+  border: var(--hairline);
+  border-top: var(--hairline-strong);
+  counter-reset: faq;
+}
+.xgimi-article .faq .subsection-title {
+  position: relative;
+  counter-increment: faq;
+  padding: 32px var(--faq-pad) 0 calc(var(--faq-pad) + var(--faq-gutter));
+  border-top: var(--hairline);
+  font-size: clamp(17px, 1.8vw, 19px);
+}
+.xgimi-article .faq .subsection-title:first-child { border-top: 0; }
+.xgimi-article .faq .subsection-title::before {
+  content: "Q" counter(faq, decimal-leading-zero);
+  position: absolute;
+  left: var(--faq-pad);
+  top: 38px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+.xgimi-article .faq p {
+  margin-top: 14px;
+  padding: 0 var(--faq-pad) 32px calc(var(--faq-pad) + var(--faq-gutter));
+  font-size: 15px;
+}
+
+/* ---------- Breakpoints ---------- */
+/* メタ情報は .hero-content の外にある（2026-11-27）。1 列のときは見出しのすぐ下に来るので、上の余白は grid の gap に任せる */
+.xgimi-article .hero-inner > .hero-meta { margin-top: 0; }
+@media (min-width: 960px) {
+  /* 横長（2026-11-27）: ヒーローの画像が横長（1536×806）になり、右の文字の列（メタ情報まで）より背が低く、
+     左の列の上下が大きく空いていた。画像の列を広げ、画像と見出しを上下中央でそろえ、メタ情報は下に 4 列で通す */
+  .xgimi-article .hero-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "visual content" "meta meta";
+    row-gap: clamp(40px, 4vw, 56px);
+  }
+  .xgimi-article .hero-visual { grid-area: visual; }
+  .xgimi-article .hero-content { grid-area: content; height: auto; }
+  .xgimi-article .hero-inner > .hero-meta {
+    grid-area: meta;
+    max-width: none;
+    gap: 0;
+    padding-top: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .xgimi-article .hero-inner > .hero-meta .hero-meta-item { padding: 14px 16px 16px; border-top: 0; }
+  .xgimi-article .hero-inner > .hero-meta .hero-meta-item:first-child { padding-left: 0; }
+  .xgimi-article .hero-inner > .hero-meta .hero-meta-item + .hero-meta-item { border-left: var(--hairline); }
+}
+@media (max-width: 600px) {
+  .xgimi-article { --content-pad: 20px; --corner: 12px; }
+  .xgimi-article .hero-figure { padding: 12px; }
+  .xgimi-article .hero-meta-item { padding-right: 12px; }
+  .xgimi-article .hero-meta-item:nth-child(even) { padding-left: 12px; }
+  .xgimi-article table.data-table th,
+  .xgimi-article table.data-table td { padding: 14px 14px; }
+  /* 狭い幅では Q 番号を質問の上に置き、本文はカード幅いっぱいに */
+  .xgimi-article .faq .subsection-title { padding: 24px var(--faq-pad) 0; }
+  .xgimi-article .faq .subsection-title::before { position: static; display: block; margin-bottom: 6px; }
+  .xgimi-article .faq p { padding: 0 var(--faq-pad) 26px; }
+}
+
+/* ============================================
+   埋没対策（ユーザー指摘 2026-11-26）: 本体（HORIZON 30 Ultra Max も
+   EU275080C もダークグレー〜ブラック系）のため、ダーク背景に溶ける。
+   製品が写る写真の裏に明るい「ステージ」を敷き、細いヘアラインで区切る。
+   ※ CSS の背景であり、写真のピクセル自体には一切手を加えていない
+   （photo-log §4「投写部分・製品のピクセルは変更しない」準拠）。
+   図版の裏が明るくなるだけで、投写画面の見え方は変わらない。
+============================================ */
+.xgimi-article {
+  /* ステージの色はページの寒色に合わせたニュートラル。中央が明るく、端へ向けて落ちる */
+  --stage: radial-gradient(ellipse 80% 75% at 50% 42%, #F3F5F6 0%, #E6EAED 55%, #CBD2D8 100%);
+  --stage-flat: linear-gradient(180deg, #EEF1F3 0%, #E4E8EB 100%);
+}
+/* 背景が透明の画像（.stage で包んでいないもの）は、画像の裏に平らなステージを敷く */
+.xgimi-article .product-figure > img,
+.xgimi-article .hero-figure > img {
+  background: var(--stage-flat);
+}
+/* 白背景の製品写真（2026-11-26）: 暗いページに真っ白な四角として浮くので、<span class="stage"> で包み、
+   画像を乗算（multiply）で重ねる。画像の白はステージの色になり、製品と影はそのまま残る。
+   画像ファイルは変えていない。ステージの明るさの分だけ、製品の明るい面は表示上わずかに沈む（中央で約5%）。
+   注記入りの図（文字が端まである）は、端が暗くならない .stage-flat を使う */
+.xgimi-article .stage {
+  display: block;
+  width: 100%;
+  background: var(--stage);
+  outline: 1px solid rgba(196, 216, 230, 0.22);
+  outline-offset: -1px;
+}
+.xgimi-article .stage.stage-flat { background: var(--stage-flat); }
+.xgimi-article .stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  mix-blend-mode: multiply;
+  background: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* ---------- 狭い画面の表: 横スクロールに頼らず、画面幅に収めて読ませる ---------- */
+@media (max-width: 640px) {
+  .xgimi-article table.data-table { min-width: 0; font-size: 13px; }
+  .xgimi-article table.data-table th,
+  .xgimi-article table.data-table td { padding: 12px 12px; }
+  .xgimi-article table.data-table thead th { white-space: normal; }
+  .xgimi-article table.data-table tbody td:first-child { width: 32%; }
+}
+
+/* ============================================
+   仕上げ（2026-11-26）: ベース CSS（style.css＝明るいテーマ）の指定が残っていた部品を、B 案に合わせる。
+   書体の使い方の決まり:
+     - 本文・見出し・キャプション = --font-body（太さは 本文 400 / 見出し 500 / 強調 600 の3段だけ）
+     - 等幅（--font-mono）= 短いラベルと番号だけ。文になるもの（キャプション・表題・値）には使わない
+     - 大文字化（uppercase）= 固定の英字ラベルだけ（CHAPTER・CONTENTS・PUBLISHED など）。
+       単位や規格名が入る所には掛けない（「Hz」が「HZ」、「2.1b」が「2.1B」になるため）
+============================================ */
+
+/* ---------- 白く抜けていた部品 ---------- */
+/* 追従する目次: 白い地（rgba(255,255,255,.96)）に淡い文字で読めなかった */
+.xgimi-article .toc {
+  background: rgba(27, 32, 36, 0.94);
+  border: var(--hairline);
+  border-left: 1px solid var(--color-accent);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.xgimi-article .toc-list a { color: var(--color-text-mid); }
+.xgimi-article .toc-list a:hover,
+.xgimi-article .toc-list a.is-active { color: var(--color-text-strong); }
+.xgimi-article .toc-list a.is-active { font-weight: 500; }
+/* 囲み（豆知識・コラム・注釈）: .reference の地が #F5F5F5 のままだった */
+.xgimi-article .column-box,
+.xgimi-article .column-box.reference {
+  margin-block: var(--space-block-sm);
+  background: var(--color-bg-subtle);
+  border: var(--hairline);
+  border-left: 2px solid var(--color-divider-strong);
+}
+.xgimi-article .column-box.tldr { border-left-color: var(--color-accent); }
+.xgimi-article .column-box p { font-size: 15px; line-height: 1.9; }
+/* 比較表の3列目は主役の列。ベース CSS の黄色の地（3列目）は、上の主役の列の規則（詳細度が高い）で上書きされる */
+
+/* XGIMI のラインアップ表（6列。2026-12-01 に価格帯の表から替えた）: 見出しの列は折らず、機種名は折ってよい。
+   狭い画面では6列が収まらないので、この表だけ横スクロールにする（ほかの表は画面幅に収める） */
+.xgimi-article table.data-table.lineup th,
+.xgimi-article table.data-table.lineup td { padding: 12px 12px; }
+.xgimi-article table.data-table.lineup thead th { white-space: normal; letter-spacing: 0.04em; }
+.xgimi-article table.data-table.lineup tbody td:first-child { width: auto; white-space: nowrap; }
+@media (max-width: 640px) {
+  .xgimi-article table.data-table.lineup { min-width: 640px; }
+}
+
+/* ---------- ラベル ---------- */
+.xgimi-article .column-box-label,
+.xgimi-article .toc-label,
+.xgimi-article .toc-mobile-toggle .toc-mobile-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  color: var(--color-label);
+}
+.xgimi-article .toc-list .toc-num,
+.xgimi-article .toc-mobile-list .toc-num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.xgimi-article .toc-mobile-toggle { font-weight: 500; }
+/* 文になるラベルは大文字化しない（単位・規格名を崩さない） */
+.xgimi-article .column-box-label,
+.xgimi-article table.data-table caption,
+.xgimi-article table.data-table thead th,
+.xgimi-article .interview-label { text-transform: none; }
+.xgimi-article table.data-table caption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+/* 表の下の小さな注記（見出しの * と対応させる）。本文の段落（.content p）の余白より優先させる */
+.xgimi-article .content p.table-note {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-mid);
+}
+.xgimi-article table.data-table thead th {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- キャプション（3種類を同じ組みに） ---------- */
+.xgimi-article .product-figure { background: none; }
+.xgimi-article .product-figure figcaption,
+.xgimi-article .figure-row figcaption,
+.xgimi-article .keystone-video figcaption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-align: left;
+  color: var(--color-text-mid);
+  opacity: 1;
+}
+.xgimi-article .product-figure figcaption { padding: 12px 0 0; }
+.xgimi-article .figure-row figcaption,
+.xgimi-article .keystone-video figcaption { margin-top: 10px; }
+
+/* 横並びの写真の高さをそろえる（2026-11-27）。縦横比の違う写真を並べるときは、列の幅を写真の縦横比で配分する。
+   横長 4:3（1.333）＋縦長 3:4（0.75）なら 16:9 で、2枚の高さが同じになる。写真は切り抜かない。
+   引き（横長）を左、寄り（縦長）を右に置く。狭い画面では縦に積む */
+.xgimi-article .figure-row--wide-tall { grid-template-columns: 16fr 9fr; align-items: start; }
+@media (max-width: 520px) {
+  .xgimi-article .figure-row--wide-tall { grid-template-columns: 1fr; }
+}
+/* 縦長の写真を1枚だけ置くとき: 全幅だと画面より高くなるので、幅を抑えて中央に置く */
+.xgimi-article .product-figure--portrait { max-width: 440px; margin-inline: auto; }
+
+/* ---------- 太さ（800・900 を使わない） ---------- */
+.xgimi-article .container ul.feature-list li strong {
+  display: inline;      /* 「見出し: 説明」を1行で読ませる（ブロックにすると行頭がコロンになる） */
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+.xgimi-article .link-list .link-list-label { font-weight: 600; color: var(--color-text-strong); }
+.xgimi-article .link-list .link-list-meta { letter-spacing: 0.02em; }
+
+/* ---------- 見出しの余白 ---------- */
+/* 章見出し: 左の線が1文字目に重なっていた（左の余白が 0 に戻っていた） */
+.xgimi-article h2.section-title { padding-left: 22px; }
+.xgimi-article h2.section-title::before { top: 0.34em; bottom: 0.34em; width: 3px; }
+/* 小見出し: 前の段落に貼り付いていた（上の余白が 0 に戻っていた） */
+.xgimi-article .subsection-title { margin-top: var(--space-block); margin-bottom: 0; }
+.xgimi-article .section-title + .subsection-title { margin-top: 0; }
+.xgimi-article .content .container > .subsection-title + p { margin-top: 1.1em; }
+.xgimi-article .faq .subsection-title { margin-top: 0; }
+
+/* ---------- ヒーロー ---------- */
+.xgimi-article .nb { white-space: nowrap; }   /* 「レ／ビュー」のように語の途中で折らない */
+.xgimi-article .hero-title-jp {
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+}
+/* メタ情報の値は文（人名・製品名）なので本文書体。数字の桁は tabular-nums で揃える */
+.xgimi-article .hero-meta-value {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 手順の番号: 黄色の塗りつぶしの丸 → 罫線の枠と等幅の数字 ---------- */
+.xgimi-article .steps li { padding-left: 44px; }
+.xgimi-article .steps li::before {
+  top: 0.3em;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-accent-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- FAQ: 問いと答えの左端を揃える（em だと文字サイズの違いでずれる） ---------- */
+.xgimi-article .faq { --faq-gutter: 64px; }
+
+/* ---------- 投写距離の図（notes/build-throw-figure.py が表から作る） ----------
+   上: 壁に映したときの大きさ（SVG）。下: 壁からの距離の幅（HTML の帯。文字は本文と同じ大きさで読める）。
+   帯は1系列なので凡例は置かず、行の左右に大きさと距離を文字で書く。文字は文字の色、帯だけ差し色。 */
+.xgimi-article .throw-figure { margin-block: var(--space-block-sm) var(--space-block); }
+.xgimi-article .throw-wall { display: block; width: 100%; max-width: 620px; height: auto; margin-inline: auto; font-family: var(--font-body); }
+.xgimi-article .throw-wall .tw-wall { fill: var(--color-bg-subtle); }
+.xgimi-article .throw-wall .tw-ceil { stroke: var(--color-divider-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.xgimi-article .throw-wall .tw-floor { stroke: var(--color-divider-strong); stroke-width: 2; }
+.xgimi-article .throw-wall .tw-screen { fill: rgba(255, 212, 0, 0.05); stroke: var(--color-accent); stroke-width: 1.5; }
+.xgimi-article .throw-wall .tw-label { fill: var(--color-text-strong); font-size: 15px; letter-spacing: 0.02em; }
+.xgimi-article .throw-wall .tw-note { fill: var(--color-text-mid); font-size: 13px; letter-spacing: 0.02em; }
+.xgimi-article .throw-wall .tw-person { fill: var(--color-divider-strong); }
+.xgimi-article .throw-bars { margin-top: 28px; font-size: 14px; line-height: 1.5; }
+.xgimi-article .throw-head {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-label);
+}
+.xgimi-article .throw-row {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr) 6.2em;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 7px;
+}
+.xgimi-article .throw-size { color: var(--color-text-mid); white-space: nowrap; }
+.xgimi-article .throw-val { color: var(--color-text-strong); font-variant-numeric: tabular-nums; text-align: right; }
+/* 帯の土台: 左端が壁、縦の細い線が 1m ごと */
+.xgimi-article .throw-track {
+  position: relative;
+  height: 22px;
+  border-left: 2px solid var(--color-divider-strong);
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), var(--color-divider) calc(20% - 1px), var(--color-divider) 20%);
+}
+.xgimi-article .throw-bar {
+  position: absolute;
+  top: 6px;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--color-accent);
+}
+.xgimi-article .throw-axis { padding-block: 0; }
+.xgimi-article .throw-axis .throw-track { height: 20px; border-left-color: transparent; background: none; }
+.xgimi-article .throw-axis .throw-track span {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--color-text-mid);
+  white-space: nowrap;
+}
+.xgimi-article .throw-axis .throw-track span:first-child { transform: none; }
+.xgimi-article .throw-axis .throw-track span:last-child { transform: translateX(-100%); }
+.xgimi-article .throw-figure figcaption {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--color-text-mid);
+}
+@media (max-width: 600px) {
+  .xgimi-article .throw-row { grid-template-columns: 5.2em minmax(0, 1fr) 5.8em; column-gap: 8px; }
+  .xgimi-article .throw-bars { font-size: 13px; }
+}
+
+/* 投写距離の図: 部屋を上から見た例（3つを同じ縮尺で並べる。上の辺が映す壁、黄色の線が画面、小さな四角が本体） */
+.xgimi-article .throw-figure > .throw-head { margin-top: 32px; }
+.xgimi-article .throw-rooms { display: block; width: 100%; max-width: 620px; height: auto; margin-inline: auto; font-family: var(--font-body); }
+.xgimi-article .throw-rooms .tr-room { fill: var(--color-bg-subtle); stroke: var(--color-divider-strong); stroke-width: 1; }
+.xgimi-article .throw-rooms .tr-cone { fill: rgba(255, 212, 0, 0.13); }
+.xgimi-article .throw-rooms .tr-screen { stroke: var(--color-accent); stroke-width: 4; }
+.xgimi-article .throw-rooms .tr-proj { fill: var(--color-text-strong); }
+.xgimi-article .throw-rooms .tr-name { fill: var(--color-text-mid); font-size: 14px; letter-spacing: 0.02em; }
+.xgimi-article .throw-rooms .tr-size { fill: var(--color-text-strong); font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
+.xgimi-article .throw-rooms .tr-dist { fill: var(--color-text-strong); font-size: 14px; letter-spacing: 0.02em; }
+.xgimi-article .throw-room-list { list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; line-height: 1.7; }
+.xgimi-article .throw-room-list li { padding: 8px 0; border-top: var(--hairline); color: var(--color-text); }
+.xgimi-article .throw-room-list li:last-child { border-bottom: var(--hairline); }
+.xgimi-article .throw-room-list b { font-weight: 600; color: var(--color-text-strong); }
+
+/* ---------- 画像の拡大（クリックで重ねて表示。ほかのレビューと同じ lightbox。2026-11-27） ---------- */
+/* 対象は本文の図（figure の中の img）。ヒーローは除く。対象には script が .is-zoomable を付ける */
+.xgimi-article img.is-zoomable { cursor: zoom-in; }
+.xgimi-article .lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+  padding: 28px; background: rgba(22, 23, 25, 0.93);
+  cursor: zoom-out; opacity: 0; transition: opacity 0.18s ease;
+}
+.xgimi-article .lightbox.open { display: flex; opacity: 1; }
+.xgimi-article .lightbox img {
+  max-width: 92vw; max-height: 84vh; width: auto; height: auto;
+  border-radius: var(--radius); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); background: #fff; cursor: zoom-out;
+}
+.xgimi-article .lightbox figcaption {
+  max-width: 760px; margin: 0;
+  color: var(--color-text); font-family: var(--font-body); font-size: 13px; line-height: 1.6; text-align: center;
+}
+.xgimi-article .lb-close {
+  position: fixed; top: 16px; right: 20px; width: 42px; height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius);
+  background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.xgimi-article .lb-close:hover,
+.xgimi-article .lb-close:focus-visible { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* 販売ページへの案内（2026-12-01）: 結論の章の終わり。ボタンは差し色の地に暗い文字（EAMAX395C 記事の .cta と同じ形） */
+.xgimi-article .cta-box { margin: 40px 0 8px; padding: 24px 20px; border: 1px solid var(--color-accent-line); background: var(--color-accent-soft); text-align: center; }
+.xgimi-article .cta-box p { margin: 0; }
+.xgimi-article .cta-box .cta-lead { font-size: 15px; color: var(--color-text-strong); }
+.xgimi-article .cta-box .cta-lead + p { margin-top: 16px; }
+.xgimi-article a.cta { display: inline-block; background: var(--color-accent); color: var(--color-dark); font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 6px; letter-spacing: 0.02em; }
+.xgimi-article a.cta:hover { filter: brightness(0.95); }
+.xgimi-article .cta-box .cta-sub { margin-top: 14px; font-size: 13px; }
