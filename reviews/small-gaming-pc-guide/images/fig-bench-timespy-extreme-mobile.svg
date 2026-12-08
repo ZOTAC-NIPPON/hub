@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 544" width="640" height="544" role="img" aria-label="3DMark Time Spy Extreme総合スコアの自社実測グラフ。MAGNUS ONE ULTRA EU275080Cが14,859、MAGNUS ONE EU27507TCが12,501、MAGNUS EN275060TCが7,674">
+<rect width="640" height="544" fill="#FFFFFF"/>
+<rect x="24" y="22" width="9" height="27" fill="#FFD400"/>
+<text x="45" y="46" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="21" fill="#2A2D2F" font-weight="700">3DMark Time Spy Extreme 総合スコア（自社実測）</text>
+<text x="24" y="76" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71">MAGNUS 3機種の実測値（2026年6〜7月時点）</text>
+<line x1="24" y1="126" x2="24" y2="446" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="24" y="160" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15.5" fill="#2A2D2F" font-weight="700">MAGNUS ONE ULTRA EU275080C</text>
+<text x="24" y="182" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71">GeForce RTX 5080</text>
+<rect x="24" y="194" width="399.3" height="34" fill="#2A2D2F"/>
+<text x="435.3" y="220" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="20" fill="#2A2D2F" font-weight="700">14,859</text>
+<line x1="24" y1="232" x2="616" y2="232" stroke="#E6E6E4" stroke-width="1"/>
+<text x="24" y="268" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15.5" fill="#2A2D2F" font-weight="700">MAGNUS ONE EU27507TC</text>
+<text x="24" y="290" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71">GeForce RTX 5070 Ti</text>
+<rect x="24" y="302" width="336.0" height="34" fill="#2A2D2F"/>
+<text x="372.0" y="328" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="20" fill="#2A2D2F" font-weight="700">12,501</text>
+<line x1="24" y1="340" x2="616" y2="340" stroke="#E6E6E4" stroke-width="1"/>
+<text x="24" y="376" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15.5" fill="#2A2D2F" font-weight="700">MAGNUS EN275060TC</text>
+<text x="24" y="398" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12.5" fill="#6D6E71">GeForce RTX 5060 Ti</text>
+<rect x="24" y="410" width="206.2" height="34" fill="#2A2D2F"/>
+<text x="242.2" y="436" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="20" fill="#2A2D2F" font-weight="700">7,674</text>
+<text x="24" y="492" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71">いずれも自社実測。計測条件の詳細は</text>
+<text x="24" y="512" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="12" fill="#6D6E71">各レビュー記事に記載しています。</text>
+</svg>

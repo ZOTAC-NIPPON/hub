@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" role="img" aria-label="GeForce RTX 5070 Tiのデスクトップ版とLaptop版の仕様比較図">
+<rect width="1240" height="600" fill="#FFFFFF"/>
+<text x="40" y="50" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="26" fill="#2A2D2F" font-weight="700">同じ名前でも、中身は別物</text>
+<text x="40" y="80" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#6D6E71">GeForce RTX 5070 Ti ― デスクトップ版とLaptop版の仕様比較（NVIDIA公式仕様）</text>
+<rect x="40" y="108" width="560" height="396" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="40" y="108" width="560" height="54" rx="10" fill="#2A2D2F"/>
+<rect x="40" y="150" width="560" height="12" fill="#2A2D2F"/>
+<text x="64" y="142.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="19" fill="#FFFFFF" font-weight="700">デスクトップ版 RTX 5070 Ti</text>
+<text x="576" y="141.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFD400" font-weight="700" text-anchor="end">デスクトップPC向け</text>
+<text x="64" y="196" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">VRAM</text>
+<text x="64" y="242" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">16GB  <tspan font-size="15" fill="#6D6E71" font-weight="400">GDDR7</tspan></text>
+<line x1="64" y1="276" x2="576" y2="276" stroke="#E6E6E4" stroke-width="1"/>
+<text x="64" y="310" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">CUDAコア</text>
+<text x="64" y="356" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">8,960</text>
+<line x1="64" y1="390" x2="576" y2="390" stroke="#E6E6E4" stroke-width="1"/>
+<text x="64" y="424" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">消費電力（TGP）</text>
+<text x="64" y="470" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">300W</text>
+<rect x="640" y="108" width="560" height="396" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="640" y="108" width="560" height="54" rx="10" fill="#2A2D2F"/>
+<rect x="640" y="150" width="560" height="12" fill="#2A2D2F"/>
+<text x="664" y="142.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="19" fill="#FFFFFF" font-weight="700">RTX 5070 Ti Laptop GPU</text>
+<text x="1176" y="141.0" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#FFD400" font-weight="700" text-anchor="end">ノートPC向け</text>
+<text x="664" y="196" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">VRAM</text>
+<text x="664" y="242" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">12GB  <tspan font-size="15" fill="#6D6E71" font-weight="400">GDDR7</tspan></text>
+<line x1="664" y1="276" x2="1176" y2="276" stroke="#E6E6E4" stroke-width="1"/>
+<text x="664" y="310" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">CUDAコア</text>
+<text x="664" y="356" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">5,888</text>
+<line x1="664" y1="390" x2="1176" y2="390" stroke="#E6E6E4" stroke-width="1"/>
+<text x="664" y="424" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71" font-weight="700">消費電力（TGP）</text>
+<text x="664" y="470" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="38" fill="#2A2D2F" font-weight="700">60〜115W</text>
+<text x="40" y="556" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13" fill="#6D6E71">数値はNVIDIA公式のリファレンス仕様です。Laptop版の消費電力（TGP）は、搭載する機種ごとに設定されます。</text>
+</svg>

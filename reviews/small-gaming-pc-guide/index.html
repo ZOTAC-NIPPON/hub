@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小型ゲーミングPCの選び方 ― 同じ「RTX」でも別物。Laptop GPUとデスクトップGPUの違いから考える | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="小型ゲーミングPCの選び方を、Laptop GPUとデスクトップGPUの違いから解説します。同じ「RTX」でもVRAM容量・CUDAコア数・電力枠（TGP）が異なり性能は別物になります。解像度とVRAMの考え方、筐体サイズと冷却、MAGNUS系3機種の自社実測（3DMark Time Spy Extreme、SDXL生成時間）、ゲーミングノートPCとの選び分けまでを整理します。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ZOTAC NIPPON HUB">
+<meta property="og:title" content="小型ゲーミングPCの選び方 ― 同じ「RTX」でも別物。Laptop GPUとデスクトップGPUの違いから考える">
+<meta property="og:description" content="小型ゲーミングPCの選び方を、Laptop GPUとデスクトップGPUの違いから解説します。同じ「RTX」でもVRAM容量・CUDAコア数・電力枠（TGP）が異なり性能は別物になります。解像度とVRAMの考え方、筐体サイズと冷却、MAGNUS系3機種の自社実測（3DMark Time Spy Extreme、SDXL生成時間）、ゲーミングノートPCとの選び分けまでを整理します。">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/">
+<meta property="og:image" content="images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hub.zotac.co.jp/#org",
+      "name": "ZOTAC NIPPON",
+      "url": "https://hub.zotac.co.jp/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://hub.zotac.co.jp/#org"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/#article",
+      "headline": "小型ゲーミングPCの選び方 ― 同じ「RTX」でも別物。Laptop GPUとデスクトップGPUの違いから考える",
+      "description": "小型ゲーミングPCの選び方を、Laptop GPUとデスクトップGPUの違いから解説します。同じ「RTX」でもVRAM容量・CUDAコア数・電力枠（TGP）が異なり性能は別物になります。解像度とVRAMの考え方、筐体サイズと冷却、MAGNUS系3機種の自社実測（3DMark Time Spy Extreme、SDXL生成時間）、ゲーミングノートPCとの選び分けまでを整理します。",
+      "image": "https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/images/ogp.jpg",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@id": "https://hub.zotac.co.jp/#org"
+      },
+      "publisher": {
+        "@id": "https://hub.zotac.co.jp/#org"
+      },
+      "mainEntityOfPage": "https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "レビュー",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "小型ゲーミングPCの選び方",
+          "item": "https://hub.zotac.co.jp/reviews/small-gaming-pc-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q1. 小型ゲーミングPCと通常のデスクトップPCでは性能にどのような違いがありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "小型ゲーミングPCは、高性能GPUを搭載しつつ筐体をコンパクトに設計することで、狭いスペースでも設置可能な利便性があります。ただし、筐体が小さい分、冷却や拡張性に制限が生じる可能性があり、長時間の高負荷運用では高温になるリスクがあります。一方で、通常のデスクトップPCは拡張性や冷却性能に余裕があり、より安定した運用が可能です。用途や設置環境に応じて選ぶのが適切です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q2. 小型ゲーミングPCを選ぶ際に最も重要なポイントは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "まず「搭載GPUがLaptop版かデスクトップ版か」の確認です。同じ名前でも、クラスによってはVRAM容量が変わり、性能も異なるため、型番の数字だけで比べないことが前提になります。そのうえで、選び方のカギは「遊びたいゲームの解像度」「グラフィックの設定」「VRAMの容量」です。4Kや高品質設定では、VRAM容量やGPU性能がより重要になります。また、筐体サイズと冷却バランスも重要な要素で、小型機は高負荷時の温度管理に注意が必要です。実際に動かすゲームや使用目的に応じて、自社実測値（例：3DMark Time Spy Extreme、SDXL生成時間など）を参考に選定すると良いでしょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3. 「RTX 5060搭載」とだけ書かれている場合、Laptop版かデスクトップ版かはどう見分けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仕様表で次の2点を確認します。①GPU名に「Laptop GPU」と明記されていないか、②GPUの電力枠（TGP）の表記です。Laptop GPUは電力枠が45〜100Wの範囲で搭載機ごとに設定されるのに対し、デスクトップ版RTX 5060のリファレンス仕様は145Wのため、電力枠が有力な判断材料になります。VRAM容量は参考情報で、デスクトップ版RTX 5060もVRAM 8GBのため、容量だけでは見分けられません（RTX 5060 Tiには16GB版もあります）。また、Laptop GPUは機種ごとに電力設定が異なるため、同じGPU名でも機種によって性能が変わります。表記が曖昧な場合は、電力枠が公式仕様で確認できるかどうかが判断材料になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q4. 小型ゲーミングPCでAI生成にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。デスクトップ版GPUとVRAM 16GB級を備えた機種では、AI生成にも使えます。具体的には、MAGNUS ONE ULTRA EU275080C、MAGNUS ONE EU27507TC、MAGNUS EN275060TCのSDXL生成は、それぞれ6.04秒／枚、7.07秒／枚、12.08秒／枚で実測されています（自社実測）。動画編集については本稿の対象外です。用途に応じて、公式仕様や既存レビューを参考に選ぶと良いでしょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q5. 小型ゲーミングPCで遊べるゲームタイトルのfps（フレームレート）はどれくらいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "fpsはゲームタイトルやそのバージョン、グラフィック設定によって変わるため、本稿ではタイトル別のfps数値は扱っていません。代わりに、3DMark Time Spy Extremeなどのベンチマーク値を、PC全体の性能の目安として参考にできます。例えば、3DMark Time Spy Extremeの総合スコアは、MAGNUS ONE ULTRA EU275080Cが14,859点、MAGNUS ONE EU27507TCが12,501点、MAGNUS EN275060TCが7,674点です（いずれも自社実測）。ただし、ベンチマーク値はゲームタイトルのfpsと直接的な対応関係があるとは限りませんので、あくまで相対比較の目安としてご検討ください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q6. ゲーミングノートPCと小型ゲーミングPCでは、どちらがいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かれ目は、設置先で確保できるスペースです。イベント会場など、モニターとキーボードを置くスペースが確保できるのであれば、デスクトップ版GPUを搭載でき、冷却設計に余裕を持たせやすい小型PCが向いています。設置スペースが限られている場合や、設営を最小限にしたい場合は、ディスプレイ・キーボード・バッテリーが一体で場所を取らないゲーミングノートPCが合理的です。なお、ノートPCのGPUはLaptop版のみで、同じ型番でも機種ごとの電力設定で性能が変わります。小型PCはモニターやキーボードを別途用意する必要がありますが、デスクトップ版GPUを搭載する機種を選べるため、VRAM容量や電力枠の面で有利な場合があります。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .hl{background:none}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#fff;padding:6px 11px;border-radius:5px;letter-spacing:.02em}
+  .chip b{color:var(--yellow)}
+
+  .tldr{background:var(--bg-subtle);padding:22px 24px;margin:8px 0}
+  .tldr h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);font-family:var(--mono);margin-bottom:12px}
+  .tldr ul{list-style:none}
+  .tldr li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+  .tldr li:first-child{border-top:none}
+  .tldr li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:var(--yellow);border-radius:2px;transform:rotate(45deg)}
+  .num{font-family:var(--mono);font-weight:700}
+
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  strong.key{background:none;padding:0;font-weight:700}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .buyrow{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:14px 0 2px}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+
+  .column-box{background:var(--bg-subtle);padding:6px 24px 10px;margin:8px 0}
+  .column-box section{border-top:none;padding:30px 0 26px}
+
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+
+  .vs-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+  .vs-col{min-width:0}
+  .vs-compare figure{margin:10px 0 0}
+  .vs-compare img{width:100%;height:auto}
+  .vs-title{font-size:19px;margin:0 0 4px}
+  .vs-sub{color:var(--ink-sub,#6D6E71);font-size:13.5px;margin:0}
+  @media(max-width:640px){.vs-compare{grid-template-columns:1fr}}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .fig-center{max-width:440px;margin-left:auto;margin-right:auto}
+  .axis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:30px 0 6px}
+  .axis .ax h3{font-size:16px;margin:10px 0 6px}
+  .axis .ax p{font-size:13.5px;color:#3c3f41;margin:0;line-height:1.7}
+  .axis .ax svg{display:block}
+  @media(max-width:640px){.axis{grid-template-columns:1fr;gap:18px}}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:26px 0}
+  .tile .v{font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.2}
+  .tile .v small{font-size:14px}
+  .tile .c{font-size:12px;color:var(--ink-mid);margin-top:5px;line-height:1.55}
+  .tile{border-top:2px solid var(--ink);padding-top:10px}
+  .condlist{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:14px;margin:20px 0}
+  .condlist dt{font-weight:700}
+  .condlist dd{margin:0;color:#3c3f41}
+  .pcards{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:22px 0}
+  @media(max-width:640px){.pcards{grid-template-columns:1fr}}
+  .pcard .req{font-size:13px;color:var(--ink-mid);margin:12px 0 4px}
+  .pcard .name{font-weight:700;font-size:16.5px;margin:0 0 6px}
+  .pcard .basis{font-size:14px;color:#3c3f41;margin:0;line-height:1.75}
+
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+
+  .cta-block{background:var(--bg-subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 30px}
+  .cta-block h2{font-weight:900;font-size:clamp(19px,3vw,23px);line-height:1.4;margin-bottom:8px}
+  .cta-block p{font-size:14.5px;color:#3c3f41;margin:8px 0 2px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+  .cta-sub{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;border:1px solid var(--line-strong);letter-spacing:.02em}
+  .cta-sub:hover{border-color:var(--ink)}
+  @media(max-width:640px){.cta-block{padding:26px 20px}}
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+  .next-guide{border:1px solid var(--line-strong);padding:24px 26px;margin-top:28px}
+  .next-guide .ng-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-mid);display:block;margin-bottom:10px}
+  .next-guide h2{font-weight:900;font-size:clamp(18px,2.8vw,21px);line-height:1.45;margin-bottom:6px}
+  .next-guide h2 a{text-decoration:none}
+  .next-guide h2 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px}
+  .next-guide p{font-size:14.5px;color:#3c3f41;margin:6px 0 14px}
+  .next-guide .ng-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--yellow)}
+  .next-guide .ng-link:hover{text-decoration-color:var(--ink)}
+  @media(max-width:640px){.next-guide{padding:20px}}
+</style>
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/small-gaming-pc-guide/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+<!-- @partial:header -->
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="ゲーミングデスクを背景に、MAGNUS EN275060TC と MAGNUS ONE ULTRA EU275080C を置いたイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Selection Guide — Small Gaming PC</span>
+        <h1>小型ゲーミングPCの<span class="hl">選び方</span><span class="h1-sub">同じ「RTX」でも別物。Laptop GPUとデスクトップGPUの違いから考える</span></h1>
+      </div>
+    </div>
+    <p class="lead">ゲーミングPCを導入する際、デスクのスペースを気にした経験がある人も多いでしょう。大型のデスクトップに比べて場所を取らず、十分な性能を発揮する小型ゲーミングPCは魅力的ですが、選び方には一つ大きな落とし穴があります。GPUの名前です。「RTX 50シリーズ搭載」と書かれていても、そのGPUがノートPC向けのLaptop GPUなのか、デスクトップ向けのGPUなのかで、性能が変わり、クラスによってはVRAM容量も変わります。小型ゲーミングPC選びは、この違いを見分けることから始まります。</p>
+  </section>
+
+  <section id="s01">
+    <span class="sec-no">01 / 結論サマリー</span>
+    <h2 class="sec">結論サマリー</h2>
+    <p>小型ゲーミングPC選びで最初に確認すべきは、GPUの型番の数字を比べる前に、「そのGPUがLaptop版かデスクトップ版か」です。同じ世代・近い名前でも、クラスによってはVRAM容量も含め、CUDAコア数や電力枠（TGP）が異なり、性能は別物になります。Laptop GPU搭載機は小さく・低消費電力に作りやすく、デスクトップGPU搭載機は筐体と冷却に余裕が要る代わりに、デスクトップ級の性能とVRAMを確保できます。</p>
+    <p>小型ゲーミングPCとは、通常のデスクトップPCよりもコンパクトなサイズで構成され、高性能GPUを搭載してゲームやグラフィック処理を快適に実行できるPCです。一般的に、デスクの上に載せられるほどの小型筐体で、限られた設置スペースでも導入しやすい点が魅力です。ただし、筐体が小さい分、冷却や拡張性には注意が必要です。そして小型化の手段としてLaptop GPUを使うか、性能を優先してデスクトップGPUを使うかで、製品の性格が大きく分かれます。</p>
+    <p>これらのPCは、「ゲーミング」としてだけでなく、AI生成や動画編集、さらには産業用途など、多用途に使われています。特に近年は、小型でありながら高パフォーマンスを実現するモデルが増えており、さまざまなニーズに対応しています。小型ゲーミングPCを選ぶ際には、まずGPUの種別（Laptop版かデスクトップ版か）を確認し、そのうえで使うGPUの性能、筐体のサイズ、冷却バランスを重視するのがおすすめです。</p>
+    <figure><img src="images/keyvisual-en275060tc.jpg" alt="MAGNUS EN275060TCのキービジュアル" width="1920" height="580"><figcaption>MAGNUS EN275060TCのキービジュアル。2.65Lの筐体に、デスクトップ版GeForce RTX 5060 Ti（VRAM 16GB）を搭載します</figcaption></figure>
+  </section>
+  <section id="s02">
+    <span class="sec-no">02 / GPUの種別</span>
+    <h2 class="sec">Laptop GPUとデスクトップGPU ― 同じ名前でも別物</h2>
+    <h3>名前が近くても、中身は違う</h3>
+    <p>NVIDIAのGeForce RTXには、デスクトップ向けとノートPC向け（Laptop GPU）の2系統があります。世代が同じで名前が近くても、両者は別の製品です。例えばRTX 5070 Tiでは、デスクトップ版がVRAM 16GB・CUDAコア8,960基・電力枠300Wなのに対し、Laptop版はVRAM 12GB・CUDAコア5,888基・電力枠60〜115Wと、同じ名前でも中身が大きく異なります（NVIDIA公式仕様）。名前が近い別クラス同士でも差はあります。デスクトップ版のRTX 5060 TiにはVRAM 16GB版がありますが、Laptop側に対応するクラスはRTX 5060 Laptop GPU（VRAM 8GB）で、VRAMは2倍違います。それでもカタログの見出しでは、どちらも「RTX 50シリーズ搭載のゲーミングPC」に見えてしまいます。</p>
+    <figure>
+      <picture>
+        <source media="(max-width:640px)" srcset="images/fig-rtx5070ti-desktop-vs-laptop-mobile.svg">
+        <img src="images/fig-rtx5070ti-desktop-vs-laptop.svg" alt="GeForce RTX 5070 Tiのデスクトップ版とLaptop版の仕様比較図。デスクトップ版はVRAM 16GB・CUDAコア8,960・消費電力300W、Laptop版はVRAM 12GB・CUDAコア5,888・消費電力60〜115W" width="1240" height="600">
+      </picture>
+      <figcaption>同じ「GeForce RTX 5070 Ti」でも、デスクトップ版とLaptop版ではVRAM・CUDAコア・消費電力が異なります（NVIDIA公式仕様）</figcaption>
+    </figure>
+    <p>この構造は前の世代でも同じでした。RTX 4070のデスクトップ版はVRAM 12GBですが、RTX 4070 Laptop GPUは8GBです。GPUの名前だけを頼りに比較すると、実際には一段下の性能や容量の機種を選んでしまうことがあります。</p>
+    <p>違いが出るのは主に3点です。</p>
+    <div class="tablewrap"><table><thead><tr><th>項目</th><th>Laptop GPU</th><th>デスクトップGPU</th></tr></thead><tbody><tr><td>VRAM容量</td><td>クラスによってはデスクトップ版より少ない（例：RTX 5070 Ti Laptop GPUは12GB、RTX 4070 Laptop GPUは8GB。8GB同士のクラスもある）</td><td>多めの傾向（例：RTX 5070 Tiは16GB、RTX 4070は12GB）</td></tr><tr><td>電力枠（TGP）</td><td>小さい。同じチップでも搭載機ごとに設定幅があり、性能が機種で変わる</td><td>大きい。Laptop版ほど搭載機ごとの設定幅が大きくなく、リファレンス仕様を基準に比較しやすい</td></tr><tr><td>性能の出方</td><td>筐体の冷却と電力設定に強く左右される</td><td>電力枠が機種ごとに大きくは変わらないため、性能差が出にくい傾向</td></tr></tbody></table></div>
+    <p>なお、デスクトップ版GPUを搭載していても、グラフィックスカードを交換（換装）できるとは限りません。換装の可否は製品ごとの設計によります。「デスクトップ版かどうか」は、性能とVRAMの性格の違いを指す言葉です。</p>
+    <p>RTX 50シリーズで全クラスを並べると、差の出方がよく分かります（出典：NVIDIA公式比較ページ、2026年12月7日確認）。</p>
+    <div class="tablewrap"><table><thead><tr><th>項目</th><th>RTX 5090</th><th>RTX 5080</th><th>RTX 5070 Ti</th><th>RTX 5070</th><th>RTX 5060 Ti / RTX 5060</th><th>RTX 5050</th></tr></thead><tbody><tr><td>デスクトップ版 CUDAコア</td><td>21,760</td><td>10,752</td><td>8,960</td><td>6,144</td><td>4,608 / 3,840</td><td>2,560</td></tr><tr><td>Laptop版 CUDAコア</td><td>10,496</td><td>7,680</td><td>5,888</td><td>4,608</td><td>3,328（5060のみ）</td><td>2,560</td></tr><tr><td>デスクトップ版 VRAM</td><td>32GB GDDR7</td><td>16GB GDDR7</td><td>16GB GDDR7</td><td>12GB GDDR7</td><td>16GBまたは8GB GDDR7 / 8GB GDDR7</td><td>8GB GDDR6</td></tr><tr><td>Laptop版 VRAM</td><td>24GB GDDR7</td><td>16GB GDDR7</td><td>12GB GDDR7</td><td>12GBまたは8GB GDDR7</td><td>8GB GDDR7</td><td>8GB GDDR7</td></tr><tr><td>デスクトップ版 バス幅／帯域</td><td>512-bit／1,792GB/s</td><td>256-bit／960GB/s</td><td>256-bit／896GB/s</td><td>192-bit／672GB/s</td><td>128-bit／448GB/s</td><td>128-bit／320GB/s</td></tr><tr><td>Laptop版 バス幅／帯域</td><td>256-bit／896GB/s</td><td>256-bit／896GB/s</td><td>192-bit／672GB/s</td><td>128-bit／384GB/s</td><td>128-bit／384GB/s</td><td>128-bit／384GB/s</td></tr><tr><td>デスクトップ版 TGP</td><td>575W</td><td>360W</td><td>300W</td><td>250W</td><td>180W / 145W</td><td>130W</td></tr><tr><td>Laptop版 TGP（範囲）※1</td><td>95〜150W</td><td>80〜150W</td><td>60〜115W</td><td>50〜100W</td><td>45〜100W</td><td>35〜100W</td></tr><tr><td>デスクトップ版 AI TOPS</td><td>3,352</td><td>1,801</td><td>1,406</td><td>988</td><td>759 / 614</td><td>421</td></tr><tr><td>Laptop版 AI TOPS</td><td>1,824</td><td>1,334</td><td>992</td><td>798</td><td>572</td><td>440</td></tr><tr><td>参考：ZOTACの搭載機種（デスクトップ版GPU）</td><td>―（該当機種なし）</td><td><a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/eu275080c/">MAGNUS ONE ULTRA EU275080C</a></td><td><a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/eu27507tc/">MAGNUS ONE EU27507TC</a></td><td><a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/eu275070c/">MAGNUS ONE EU275070C</a></td><td><a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/en275060tc/">MAGNUS EN275060TC</a>（5060 Ti側）</td><td>MAGNUS EN255050EC（※2）</td></tr></tbody></table></div>
+    <p>※1 Laptop版のTGPは搭載メーカーが設定する範囲で、同じGPUでも機種によって性能が変わります（Dynamic Boostで最大+25Wの上乗せが可能な場合があります）。RTX 5060 TiにLaptop版はなく、Laptop側の対応クラスはRTX 5060です。RTX 5070 Laptop GPUにはVRAM 8GB版と12GB版があります。デスクトップ版の数値はリファレンス仕様です。メモリ帯域はバス幅とメモリ速度からの算出値、AI TOPSはNVIDIAの公称値です。</p>
+    <p>（※2）MAGNUS EN255050ECは、デスクトップ版RTX 5050を搭載するグローバル向けラインナップの小型PCです（2026年12月時点、日本向けの製品ページはありません）。</p>
+    <p>読みどころは2つあります。RTX 5080は両版ともVRAM 16GBで、容量だけ見ると同じに見えますが、CUDAコアと電力枠は大きく違います。逆にRTX 5060 Ti 16GBとRTX 5060 Laptop GPU 8GBは、名前の近さに対してVRAMが2倍違います。なお、同名のRTX 5060同士（デスクトップ版とLaptop版）ではVRAMは同じ8GBで、この2倍の差は名前の近い別クラス同士の比較です。「VRAMが同じだから同じ」「名前が近いから近い性能」という思い込みが、どちらも成り立たないことが表から読み取れます。一方で、RTX 5050のように差が小さいクラスもあり、一部の項目（AI TOPSやメモリ帯域）ではLaptop版が上回ります。差が大きいのは主に上位クラスです。</p>
+    <h3>なぜZBOXはLaptop GPUを採用してきたのか</h3>
+    <p>ZBOXシリーズにLaptop GPUが多く使われてきたのには理由があります。消費電力と発熱が小さいため、薄く小さい筐体に収めやすく、電源も小型で済むからです。</p>
+    <p>ZOTACはこのLaptop向け部品の特性に目をつけて、ZBOXシリーズを展開してきました。性能はデスクトップ版と比べてマイルドになる分、Laptop版の特性である「省電力で高性能」という点を引き出し、高性能でありながら静音性を重視したミニPCとして設計してきた、という経緯があります。モバイル向けCPUとLaptop GPUの組み合わせは、小型PCにとって長く合理的な設計でした。</p>
+    <p>その一方で近年は、ゲームの高解像度化でGPU負荷が上がり、さらにAI画像生成やローカルLLMといった用途が広がって、求められる演算性能やVRAM容量が増えてきました。VRAM 8GBでは足りなくなる場面が出てきたことで、小型PCに求められる性能の水準そのものが上がってきた、というのが近年の変化です。</p>
+    <h3>ZOTACのENシリーズに見る転換 ― 2.65Lのまま、デスクトップ版GPUを採用</h3>
+    <p>この変化への対応として分かりやすいのが、ZOTACのMAGNUS ENシリーズの世代交代です。従来モデルのMAGNUS EN474070Cは、モバイル向けCPU（Core i7-14700HX）とRTX 4070 Laptop GPU（VRAM 8GB）の組み合わせでした。これに対して現行のMAGNUS EN275060TCは、CPUはモバイル向け（Core Ultra 7 255HX）のままに、GPUをデスクトップ版のGeForce RTX 5060 Ti（VRAM 16GB）に切り替えています。筐体サイズは同じ2.65Lです。</p>
+    <p>CPU側はモバイル向けで基板面積・消費電力・発熱を抑え、GPU側はデスクトップ版で性能とVRAMを確保する、という配分の設計です。ゲームの負荷上昇に加えて、AI用途ではVRAM容量が、GPU上で効率よく扱えるモデルの規模を大きく左右するため、16GBを確保した構成になっています。小型ゲーミングPCの選び方としても、「CPUとGPUのどちらがモバイル向けか／デスクトップ向けか」を分けて確認することが、これからの実践的なチェックポイントになります。</p>
+    <p>つまり、小型ゲーミングPCの比較は、GPUの型番の数字を比べる前に、「Laptop版か、デスクトップ版か」を確認することから始まります。この種別が、後述する性能や冷却の話にも関わってきます。</p>
+  </section>
+  <section id="s03">
+    <span class="sec-no">03 / ノートPCとの違い</span>
+    <h2 class="sec">「小型ならノートPC」という選択肢とどう違うのか</h2>
+    <p>そもそも「小さいゲーミングマシン」として真っ先に思い浮かぶのは、ゲーミングノートPCかもしれません。ノートPCはディスプレイとキーボードとバッテリーが一体で、設置スペースが最小限で済むのが強みです。</p>
+    <p>一方で、モニターとキーボードを置くスペースを確保できるなら、小型PC（ミニPC）にもノートPCにはない利点があります。</p>
+    <div class="tablewrap"><table><thead><tr><th>観点</th><th>ゲーミングノートPC</th><th>小型PC（ミニPC）</th></tr></thead><tbody><tr><td>設置</td><td>ディスプレイ・キーボード・バッテリー一体で、設置スペースが最小限で済み、設営も簡単</td><td>本体は小さいが、モニターとキーボードを置くスペースが別途必要</td></tr><tr><td>GPU</td><td>Laptop GPUのみ。同じ型番でも機種ごとに電力設定が違い、性能が変わる</td><td>機種によりデスクトップ版GPUを選べる（VRAMや電力枠で有利な場合がある）</td></tr><tr><td>画面と入力機器</td><td>付属のディスプレイとキーボードに固定される（外部接続は可能）</td><td>モニター、キーボード、マウスを自由に選べる</td></tr><tr><td>拡張・メンテナンス</td><td>メモリとSSDの交換が中心。GPUは交換できない</td><td>メモリとSSDの交換が中心なのは同じだが、筐体を開けやすく清掃や交換がしやすい機種が多い</td></tr><tr><td>冷却・静音</td><td>薄い筐体に収めるため、負荷時のファン音が大きくなりやすい</td><td>筐体に少し余裕があり、冷却設計に振れる分、据え置き時の静音性で有利な場合がある</td></tr></tbody></table></div>
+    <p>分かれ目は「設置先で確保できるスペース」です。イベント会場のブースや展示スペースなど、モニターとキーボードを置く場所が確保できるのであれば、デスクトップ版GPUを搭載でき、冷却設計に余裕を持たせやすい小型PCが向いています。逆に、設置先のスペースが限られている場合や、設営・撤収を最小限にしたい場合は、画面とキーボードが一体で場所を取らないノートPCが合理的です。自宅のデスクに置いて、大きなモニターと使い慣れたキーボードで使うのが中心なら、小型PCのほうがGPUの選択肢と設置の自由度で有利になります。ノートPCを選ぶ場合でも、前節の「Laptop GPUは機種ごとに電力設定が違う」という点はそのまま当てはまるため、型番だけでなくTGPの設定値を確認することが大切です。</p>
+  </section>
+  <section id="s04">
+    <span class="sec-no">04 / AI用途との重なり</span>
+    <h2 class="sec">小型ゲーミングPCは、ほぼAI向けPCでもある</h2>
+    <p>デスクトップ版GPUとVRAM 16GB級を備えた小型ゲーミングPCは、そのままAI用途にも使えることがほとんどです。理由は単純で、両方の用途が同じものを要求するからです。単体GPUの計算性能、VRAM容量、そして長時間の連続負荷に耐える冷却。この3点が、ゲームの快適さとAI処理の可否・速度を共通して決めています。AI画像生成（SDXLなど）の生成時間が、ゲーミングPCのレビューでもGPU性能の指標として使われることがあるのはそのためです。</p>
+    <p>特にVRAMは重なりが分かりやすい部分です。ゲームでは高解像度テクスチャやレイトレーシングで消費が増え、AIではモデルの重みと計算途中のデータがVRAMに載ります。どちらも「VRAMが足りなければ、品質を落とすか、処理が大きく遅くなるか、そもそも動かない」という同じ制約を受けます。VRAM 8GBクラス（Laptop GPUの中位以下のクラスに多い）では足りなくなる場面が増えているのも両用途共通で、AIでは「モデルが載らない」という形でより直接的に現れます。デスクトップ版GPUでVRAM 16GBを確保する構成は、ゲームとAIの両方の要求水準が上がったことへの回答の一つです。</p>
+    <p>もちろん、完全に同じではありません。違うのは評価の物差しです。</p>
+    <div class="tablewrap"><table><thead><tr><th>視点</th><th>ゲーミング用途</th><th>AI用途</th></tr></thead><tbody><tr><td>主な評価軸</td><td>解像度とフレームレート（fps）、タイトルごとの最適化</td><td>VRAMにモデルが載るか、メモリ帯域、生成・推論の処理時間</td></tr><tr><td>VRAMの役割</td><td>テクスチャやフレームバッファの置き場。不足すると品質低下やカクつき</td><td>モデルの重みと作業領域。不足するとモデル自体が動かない、または大幅に低速化</td></tr><tr><td>GPU以外で効く要素</td><td>CPU性能、モニターのリフレッシュレート</td><td>システムメモリ容量、ストレージ速度、CUDA等のソフトウェア基盤</td></tr></tbody></table></div>
+    <p>実務的な結論はシンプルです。「ゲーム用に、デスクトップ版GPUとVRAM 16GB級で選んでおく」ことは、そのまま「AI生成やローカルLLMの入門機としても使える構成を選ぶ」こととほぼ重なります。逆に、AI用途を視野に入れるなら、ゲーミングPCの比較で使われるベンチマークやVRAMの考え方がそのまま流用できます。用途を分けて2台持つ前に、まず1台で両方を担える構成かどうかを確認するのが、小型PCでは特に合理的です。</p>
+    <div class="note"><span class="tag">関連ガイド</span><p>詳しくは：<a class="txtlink" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">「ローカルAI向けPCの選定ガイド」</a></p></div>
+  </section>
+  <section id="s05">
+    <span class="sec-no">05 / GPUクラス</span>
+    <h2 class="sec">GPUクラスの考え方 ― 解像度とVRAMで考える</h2>
+    <p>小型ゲーミングPCを選ぶ際には、自分が目指すゲームプレイ環境に応じて、GPUの性能をどう選ぶかがカギとなります。特に、解像度とタイトルのグラフィック負荷がGPUの選定において大きな影響を与えます。また、VRAM（ビデオメモリ）の容量も、高負荷のゲームやAI生成などの用途において重要な要素です。</p>
+    <div class="note"><span class="tag">一口コラム</span><p><b>VRAMとは？</b></p><p>VRAMは、GPUが使用するメモリで、ゲームのテクスチャや描画用データ、AIモデルの重みや計算途中のデータなどを保持する領域です。PCのメインメモリ（RAM）とは別物で、ここに入りきらない場合は、品質を落とすか、大きく速度が落ちます。この記事では、VRAMの容量が、解像度やグラフィック負荷、AI処理の性能を左右する、GPU選定の重要な指標になります。</p><p>詳しくは：<a class="txtlink" href="https://hub.zotac.co.jp/reviews/what-is-vram/">「ビデオメモリ（VRAM）とは」</a></p></div>
+    <figure><img src="images/gpu-board-vram-cut.png" alt="グラフィックスカードの基板。GPUダイの周囲にVRAMチップが並ぶ（イメージ）" width="1000" height="1000" style="width:min(440px,100%);height:auto;margin:0 auto"><figcaption>GPUダイの周囲に配置されるVRAMチップ（イメージ）</figcaption></figure>
+    <h3>解像度の違いがGPU性能に与える影響</h3>
+    <p>ゲームプレイにおける解像度は、GPUに課される負荷に大きな影響を与えます。解像度が上がるほど、GPUが処理する画素数が増え、求められる演算性能とVRAM容量も上がります。4K（3840×2160）など高い解像度で高い画質設定を目指す場合は、より高性能なGPUが求められる傾向があり、その性能を維持できる冷却設計も重要になります。</p>
+    <p>高解像度でグラフィック設定を上げるほど、GPUには高い演算性能とVRAM容量が求められます。逆に解像度を抑えれば、より小型の筐体のモデルでも快適に動作する余地が広がります。どのクラスのGPUが要るかは、解像度とグラフィック設定の組み合わせで変わります。</p>
+    <h3>タイトルのグラフィック負荷も選定の指標に</h3>
+    <p>GPUの性能選定には、自分がプレイしたいタイトルのグラフィック負荷も重要な要素です。レイトレーシングや高品質なシャドウや反射が実装されているタイトルでは、GPUがより多くの計算を必要とします。また、マルチプレイヤーや大規模マップを扱うタイトルでは、大量のオブジェクトやキャラクターを同時に描画する必要があり、GPU負荷が増加します。</p>
+    <p>ゲームタイトル別のフレームレート（fps）は、タイトルやそのバージョン、グラフィック設定によって変わるため、本稿ではタイトル別のfps数値は掲載していません。その代わり、3DMark Time Spy Extremeスコアなどのベンチマーク値（自社実測）を、PC全体の性能を比べるための参考値として活用しています。ベンチマークスコアはあくまで目安であり、実際のfpsはプレイするタイトルと設定で確認するのが確実です。</p>
+    <h3>VRAM容量の重要性</h3>
+    <p>VRAM（ビデオメモリ）は、GPUがグラフィックデータを一時的に保持するためのメモリであり、高解像度や高負荷のゲームプレイにおいて特に重要です。特に、4K環境やレイトレーシングを有効にしたプレイでは、VRAMが不足するとテクスチャの品質が低下したり、ゲームがクラッシュする場合があります。</p>
+    <p>AI生成などの用途では、VRAMの容量が扱えるモデルの大きさに影響を与えるため、VRAMに余裕があるほど、扱えるモデルや解像度の幅が広がります。NVIDIAの公式仕様では、デスクトップ版のRTX 5080、RTX 5070 Ti、RTX 5060 Tiに16GBのVRAMを備えるモデルがあります。具体的な容量の目安は、本稿の一口コラムからリンクする用語記事で扱います。</p>
+    <h3>GPU性能の選定は用途に応じて柔軟に</h3>
+    <p>小型ゲーミングPCを選ぶ際には、GPUの性能を単に「最新かどうか」で判断するのではなく、自分が目指すプレイ環境や用途に応じて選定することが重要です。解像度、タイトルのグラフィック負荷、VRAMの必要性を考慮しながら、自分に合ったGPUを選択することで、快適なゲームプレイやAI生成など、多様な用途を満足させる一台が見つかるでしょう。</p>
+    <p>実際のfpsは、プレイするタイトルの推奨環境や、設定ごとの情報をあわせて確認してください。</p>
+    <p>つまり、小型ゲーミングPCにおけるGPU選定は、解像度やグラフィック負荷、VRAMの容量など、使用目的に応じて柔軟に検討することが快適な環境につながります。</p>
+  </section>
+  <section id="s06">
+    <span class="sec-no">06 / 筐体と冷却</span>
+    <h2 class="sec">筐体サイズと冷却のトレードオフ</h2>
+    <p>小型ゲーミングPCを選ぶ際には、筐体サイズと冷却性能のバランスを理解することが重要です。筐体が小さいと、搭載できるコンポーネントや冷却手段に制限が生じるため、高い性能を維持しつつ熱を効率的に排出する設計が必要になります。特に、高性能GPUを搭載するモデルでは、連続使用時の熱管理が安定性に直結します。</p>
+    <p>筐体サイズは、部品の配置や空気の流れに大きな影響を与えるため、設置場所のスペースに応じて選ぶことも求められます。例えば、デスクの上に置く用途であれば、10Lを超えるような比較的大きな筐体は、冷却設計の自由度を確保しやすい傾向があります。一方で、デスクスペースが限られている場合や、設置場所の移しやすさを重視する用途では、3Lを切る非常にコンパクトな筐体が適しているケースもあります。</p>
+    <p>ただし、筐体が小型化すると、熱の排出が難しくなるため、冷却性能が低下する可能性があります。これは、ヒートシンクやファンのサイズが制限されるためで、結果として連続使用時の温度上昇が懸念されます。例えば、筐体が小型化されたモデルでは、限られた空間で熱を逃がすため、冷却設計の工夫がより求められます。</p>
+    <figure><img src="images/internal-eu275080c.png" alt="MAGNUS ONE ULTRA EU275080Cの内部（側板を外した状態）。デスクトップ版グラフィックスカードとその冷却ファンが見える" width="1700" height="1235"><figcaption>MAGNUS ONE ULTRA EU275080Cの内部（側板を外した状態）。デスクトップ版グラフィックスカードの冷却機構が、筐体内の大きな割合を占めます</figcaption></figure>
+    <p>また、筐体の小型化は冷却に影響を与えるだけでなく、拡張性とも関係があります。大型筐体では、複数のスロットや拡張カードを搭載することが可能ですが、小型筐体では拡張性が制限される傾向があります。これは、将来的なアップグレードを考慮する際には重要なポイントです。本稿で扱うMAGNUS系のような一体設計のベアボーン構成の製品では、メモリやストレージは導入側が選定できるため自由度はありますが、GPUを交換する拡張性は持ちません。</p>
+    <div class="note"><span class="tag">一口コラム</span><p><b>ベアボーンとは？</b></p><p>ベアボーンとは、メモリやストレージなどが未搭載（または最小構成）で、導入する側が用途に合わせて選定・搭載する販売形態です。必要な容量を自分で決められる柔軟さがある一方、導入時に構成を決める手間がかかります。ベアボーン構成は、筐体の拡張性や冷却設計との関係で、導入時の選定において特に重要な要素となります。</p></div>
+    <p>さらに、設置場所の環境も筐体サイズと冷却性能のバランスに影響を与えます。小型筐体は、吸気口や排気口が狭いため、周囲の空気の流れを妨げる配置では冷却効率が低下しやすくなります。そのため、設置場所に十分な吸排気スペースがあるかを確認する必要があります。特に、連続使用が予想される用途では、熱が滞留しないよう、周囲に障害物がない場所に置くことが望ましいです。</p>
+    <figure><img src="images/photo-eu275080c-34.jpg" alt="MAGNUS ONE ULTRA EU275080Cを斜め上から見た外観。天面と側面の通気孔が見える" width="1200" height="773"><figcaption>MAGNUS ONE ULTRA EU275080Cを斜め上から見た外観。天面と側面に通気孔を備え、筐体サイズは11.46Lです</figcaption></figure>
+    <p>筐体サイズが小さいほど、冷却には設計上の工夫が必要になります。そのため、用途に応じて筐体のサイズを選定するだけでなく、レビュー記事の温度記録などから冷却設計の信頼性を確認することも重要です。</p>
+    <p>筐体サイズと冷却性能は、一見相反する要素のように思われますが、設計と使用環境の工夫次第で、高性能を維持しつつも小型化を実現可能です。特に、ゲーミング用途では長時間の連続使用が多いため、冷却性能は筐体サイズとは別に、製品の品質として評価されるべき要素です。小型ゲーミングPCを選ぶ際には、筐体のサイズと冷却性能のバランスをしっかり理解し、用途に合った機種を選ぶことが求められます。</p>
+    <p>つまり、小型ゲーミングPCを選ぶ際には、筐体サイズと冷却性能のバランスを考慮し、用途に応じて最適な機種を選ぶことが重要です。</p>
+  </section>
+  <section id="s07">
+    <span class="sec-no">07 / 実測の読み方</span>
+    <h2 class="sec">既存レビューの実測で見る ― ベンチマーク値の読み方</h2>
+    <p>小型ゲーミングPCを選ぶ際、レビュー記事などで示されるベンチマーク値は性能の目安として参考になります。しかし、ベンチマーク値が実際の使用感にどれだけ反映されるかは、用途やソフトウェアの特性によって異なります。ここでは、ZOTAC MAGNUS製品の自社実測値をもとに、ベンチマーク値の意味や解釈のポイントを解説します。</p>
+    <h3>3DMark Time Spy Extreme：PC全体の性能の目安</h3>
+    <p>3DMark Time Spy Extremeは、DirectX 12環境でのGPU性能を測定するためのベンチマークです。本稿の3機種でも計測しており、総合スコアは、MAGNUS ONE ULTRA EU275080C（GeForce RTX 5080）が<b>14,859</b>、MAGNUS ONE EU27507TC（GeForce RTX 5070 Ti）が<b>12,501</b>、MAGNUS EN275060TC（GeForce RTX 5060 Ti）が<b>7,674</b>でした（いずれも自社実測）。総合スコアにはCPU性能も含まれるため、GPU単体の性能を示す値ではありません。また、ゲームタイトルごとのフレームレート（fps）とは直接的な対応関係があるわけではありません。タイトルによっては、ドライバー最適化やAPIの違い、ゲームエンジンの特性が結果に大きく影響するため、ベンチマークスコアから特定タイトルのfpsを読み替えることはしません。スコアは、異なるGPUクラスを搭載するPCの総合的な性能を相対比較するための参考値として扱います。</p>
+    <figure>
+      <picture>
+        <source media="(max-width:640px)" srcset="images/fig-bench-timespy-extreme-mobile.svg">
+        <img src="images/fig-bench-timespy-extreme.svg" alt="3DMark Time Spy Extreme総合スコアの自社実測グラフ。MAGNUS ONE ULTRA EU275080Cが14,859、MAGNUS ONE EU27507TCが12,501、MAGNUS EN275060TCが7,674" width="1240" height="468">
+      </picture>
+      <figcaption>3DMark Time Spy Extreme総合スコアの自社実測値（3機種）</figcaption>
+    </figure>
+    <figure><img src="images/product-eu275080c-front.png" alt="MAGNUS ONE ULTRA EU275080Cの前面" width="492" height="941" style="width:min(320px,100%);height:auto;margin:0 auto"><figcaption>MAGNUS ONE ULTRA EU275080Cの前面。デスクトップ版GeForce RTX 5080を搭載し、筐体サイズは11.46Lです</figcaption></figure>
+    <h3>SDXL生成時間：AI生成処理の性能評価</h3>
+    <p>AI画像生成ツール「Stable Diffusion XL（SDXL）」の生成速度も、GPU性能を測る指標の一つです。MAGNUS ONE ULTRA EU275080Cでは、SDXLの生成にかかる平均時間は<b>6.04秒／枚</b>（自社実測）。同じSDXLによる生成で、RTX 5070 Ti搭載モデル（MAGNUS ONE EU27507TC）では<b>7.07秒／枚</b>（自社実測）、RTX 5060 Ti搭載モデル（MAGNUS EN275060TC）では<b>12.08秒／枚</b>（自社実測）と、GPU性能の差が顕著に現れています。3機種はいずれもVRAM 16GBのため、この差は主にGPUの計算性能の違いによるものと考えられます。</p>
+    <figure>
+      <picture>
+        <source media="(max-width:640px)" srcset="images/fig-bench-sdxl-time-mobile.svg">
+        <img src="images/fig-bench-sdxl-time.svg" alt="SDXL生成時間の自社実測グラフ。MAGNUS ONE ULTRA EU275080Cが6.04秒／枚、MAGNUS ONE EU27507TCが7.07秒／枚、MAGNUS EN275060TCが12.08秒／枚。数値が小さいほど高速" width="1240" height="468">
+      </picture>
+      <figcaption>SDXL生成時間の自社実測値（3機種）。数値が小さいほど高速です</figcaption>
+    </figure>
+    <p>ただし、単体GPUを持たない構成（統合GPUなど）は、本稿の数値とは別の観点で評価する必要があります。AI用途では、GPUのアーキテクチャやソフトウェア最適化が結果に大きく影響するため、ベンチマーク値に加えて用途に合った導入検討が重要です。</p>
+    <h3>GPU温度：冷却性能の実測と連続動作への影響</h3>
+    <p>連続生成時のGPU温度も、小型筐体においては重要な観測ポイントです。MAGNUS ONE ULTRA EU275080Cでは、筐体11.46Lで、SDXL生成を連続に行った際のGPU温度が<b>69℃</b>（自社実測）でした。なお、温度の実測は、本稿ではEU275080Cのみです。一方で、MAGNUS EN275060TCのように、筐体が<b>2.65L</b>と非常にコンパクトなモデルでは、冷却設計が性能維持の鍵になります。</p>
+    <p>GPU温度が高いと、サーマルスロットリング（温度上昇時に性能を自動的に抑える保護動作）によって性能が低下する可能性があります。特に、連続AI処理や高画質設定でのゲームプレイでは、冷却性能の差が顕著に現れるため、連続使用を想定する場合は、レビュー記事の温度記録を参考にすることが望ましいです。</p>
+    <h3>ベンチマーク値が意味するものとしないもの</h3>
+    <p>ベンチマーク値は、GPUやCPUの基本性能を数値化したものです。しかし、それが「実際のゲームプレイでのfps」や「長時間連続稼働時の性能維持」にどれだけ反映されるかは、用途や使用環境によって異なります。たとえば、3DMark Time Spy Extremeが高スコアを示すモデルであっても、タイトルによってはfpsが頭打ちになるケースもあります。また、小型筐体で冷却が制限されている場合、連続使用時の性能低下が懸念されます。</p>
+    <p>さらに、ベンチマーク値は「一時的なスパイク性能」を反映する可能性があるため、長時間の負荷下での持続性能を正確に測定するには限界があります。このため、ベンチマーク値は性能の目安として用いるべきであり、用途に合わせた実測や導入検討が不可欠です。</p>
+    <h3>まとめ</h3>
+    <p>小型ゲーミングPCの選定においては、3DMarkやSDXL生成時間などのベンチマーク値が目安になりますが、それだけをもとに判断するのではなく、用途や連続使用の想定を踏まえた総合的な評価が求められます。ゲームタイトル別のfpsはタイトルやバージョン、設定によって変わるため、ベンチマーク値は「PC全体の性能の相対的な目安」としてとらえ、実際のプレイ環境はタイトルごとの情報と合わせて確認する必要があります。</p>
+    <p>公式仕様やレビュー記事の記載をもとに、自分に合った一台を選ぶために、ベンチマーク値の意味と限界を理解することが重要です。製品仕様は公式情報で確認してください。</p>
+    <p>※本稿に引用した自社実測値は、2026年6〜7月時点の計測です（計測条件の詳細は各レビュー記事に記載。OS：Windows 11 Home 25H2、GPUドライバー：NVIDIA GeForce 610.47）。ベンチマークソフトやドライバーのバージョンによって結果は変動します。</p>
+  </section>
+  <section id="s08">
+    <span class="sec-no">08 / 機種比較</span>
+    <h2 class="sec">比較表 ― MAGNUS系3機種の位置づけ</h2>
+    <p>MAGNUSシリーズの中でも、レビュー実測のある3モデル（MAGNUS ONE ULTRA EU275080C、MAGNUS ONE EU27507TC、MAGNUS EN275060TC）は、筐体サイズとGPU性能のバランスで選ぶことが可能です。なお、前掲の仕様比較表にだけ登場するEU275070Cは、レビュー実測がないため本表には含めていません。以下に、それぞれの特徴を比較表にまとめ、世代比較の参考として従来モデルのEN474070Cも併記します。</p>
+    <div class="tablewrap"><table><thead><tr><th>機種</th><th>GPU</th><th>GPU種別</th><th>VRAM</th><th>筐体サイズ</th><th>実測値（根拠）</th></tr></thead><tbody><tr><td>MAGNUS ONE ULTRA EU275080C</td><td>GeForce RTX 5080</td><td>デスクトップ版</td><td>16GB（GDDR7）</td><td>11.46L</td><td><ul><li>SDXL生成：6.04秒／枚（自社実測）</li><li>3DMark Time Spy Extreme 総合スコア：14,859（自社実測）</li><li>連続生成時GPU温度：69℃（自社実測）</li></ul></td></tr><tr><td>MAGNUS ONE EU27507TC</td><td>GeForce RTX 5070 Ti</td><td>デスクトップ版</td><td>16GB（GDDR7）</td><td>8.48L</td><td><ul><li>SDXL生成：7.07秒／枚（自社実測）</li><li>3DMark Time Spy Extreme 総合スコア：12,501（自社実測）</li></ul></td></tr><tr><td>MAGNUS EN275060TC</td><td>GeForce RTX 5060 Ti</td><td>デスクトップ版</td><td>16GB（GDDR7）</td><td>2.65L</td><td><ul><li>SDXL生成：12.08秒／枚（自社実測）</li><li>3DMark Time Spy Extreme 総合スコア：7,674（自社実測）</li></ul></td></tr><tr><td>（参考・従来モデル）MAGNUS EN474070C</td><td>GeForce RTX 4070 Laptop GPU</td><td>Laptop版</td><td>8GB（GDDR6）</td><td>2.65L</td><td>―（世代比較用。実測は本稿の対象外）</td></tr></tbody></table></div>
+    <p>3機種はいずれもデスクトップ版GPUを搭載しており、同名・同世代のLaptop GPU搭載機とは性能条件が異なります。EN275060TCについては、従来モデルEN474070C（Laptop GPU／VRAM 8GB）と同じ2.65Lのまま、GPU種別とVRAM容量が変わった点が世代交代の要点です。</p>
+    <p>※表中の実測値は2026年6〜7月時点の自社計測（条件は前節の注記および各レビュー記事を参照）。</p>
+    <figure><img src="images/photo-en275060tc-quarter.png" alt="MAGNUS EN275060TCを斜め上から見た外観。天板全面の通気孔が見える" width="1600" height="1123"><figcaption>MAGNUS EN275060TCを斜め上から見た外観。天板全面に通気孔を設けています</figcaption></figure>
+    <p>MAGNUS ONE ULTRA EU275080Cは、RTX 5080を搭載し、SDXL生成6.04秒／枚などの実測結果が得られています。筐体サイズは11.46Lと、3機種の中では最も大きく、連続生成時のGPU温度は69℃でした（自社実測）。</p>
+    <p>MAGNUS ONE EU27507TCは、筐体サイズを8.48Lに絞りつつRTX 5070 Tiを搭載しています。SDXL生成では7.07秒／枚（自社実測）と、性能とコンパクトさのバランスを取った選択肢として適しています。</p>
+    <p>MAGNUS EN275060TCは、筐体サイズ2.65Lと3機種の中で最もコンパクトで、RTX 5060 Tiを搭載。ベアボーン設計のため導入側がメモリやストレージを選定する形になります。SDXL生成では12.08秒／枚（自社実測）で、EU275080Cの約2倍の時間でした。高負荷用途では性能に余裕が必要になる可能性がありますが、スペースが限られた環境での導入に適しています。</p>
+    <figure><img src="images/product-en275060tc-front.jpg" alt="MAGNUS EN275060TCの前面" width="698" height="211"><figcaption>MAGNUS EN275060TCの前面。筐体2.65Lに、デスクトップ版GeForce RTX 5060 Ti（VRAM 16GB）を搭載します</figcaption></figure>
+    <p>これら3機種は、GPU性能に応じた筐体サイズの違いが明確で、使用目的に応じて選定が可能です。特にAI生成や高解像度でのゲームプレイを重視する場合、大型筐体と高性能GPUの組み合わせが有利になります。一方で、設置スペースの制約がある場合は、筐体サイズを抑えたモデルの検討も有効です。</p>
+    <ul><li><a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">MAGNUS ONE ULTRA EU275080C レビュー記事</a></li><li><a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-one-rtx-5070-ti/">MAGNUS ONE EU27507TC レビュー記事</a></li><li><a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">MAGNUS EN275060TC レビュー記事</a></li></ul>
+  </section>
+  <section id="s09">
+    <span class="sec-no">09 / FAQ</span>
+    <h2 class="sec">FAQ</h2>
+    <details><summary>Q1. 小型ゲーミングPCと通常のデスクトップPCでは性能にどのような違いがありますか？</summary><p>小型ゲーミングPCは、高性能GPUを搭載しつつ筐体をコンパクトに設計することで、狭いスペースでも設置可能な利便性があります。ただし、筐体が小さい分、冷却や拡張性に制限が生じる可能性があり、長時間の高負荷運用では高温になるリスクがあります。一方で、通常のデスクトップPCは拡張性や冷却性能に余裕があり、より安定した運用が可能です。用途や設置環境に応じて選ぶのが適切です。</p></details>
+    <details><summary>Q2. 小型ゲーミングPCを選ぶ際に最も重要なポイントは何ですか？</summary><p>まず「搭載GPUがLaptop版かデスクトップ版か」の確認です。同じ名前でも、クラスによってはVRAM容量が変わり、性能も異なるため、型番の数字だけで比べないことが前提になります。そのうえで、選び方のカギは「遊びたいゲームの解像度」「グラフィックの設定」「VRAMの容量」です。4Kや高品質設定では、VRAM容量やGPU性能がより重要になります。また、筐体サイズと冷却バランスも重要な要素で、小型機は高負荷時の温度管理に注意が必要です。実際に動かすゲームや使用目的に応じて、自社実測値（例：3DMark Time Spy Extreme、SDXL生成時間など）を参考に選定すると良いでしょう。</p></details>
+    <details><summary>Q3. 「RTX 5060搭載」とだけ書かれている場合、Laptop版かデスクトップ版かはどう見分けますか？</summary><p>仕様表で次の2点を確認します。①GPU名に「Laptop GPU」と明記されていないか、②GPUの電力枠（TGP）の表記です。Laptop GPUは電力枠が45〜100Wの範囲で搭載機ごとに設定されるのに対し、デスクトップ版RTX 5060のリファレンス仕様は145Wのため、電力枠が有力な判断材料になります。VRAM容量は参考情報で、デスクトップ版RTX 5060もVRAM 8GBのため、容量だけでは見分けられません（RTX 5060 Tiには16GB版もあります）。また、Laptop GPUは機種ごとに電力設定が異なるため、同じGPU名でも機種によって性能が変わります。表記が曖昧な場合は、電力枠が公式仕様で確認できるかどうかが判断材料になります。</p></details>
+    <details><summary>Q4. 小型ゲーミングPCでAI生成にも使えますか？</summary><p>はい。デスクトップ版GPUとVRAM 16GB級を備えた機種では、AI生成にも使えます。具体的には、MAGNUS ONE ULTRA EU275080C、MAGNUS ONE EU27507TC、MAGNUS EN275060TCのSDXL生成は、それぞれ6.04秒／枚、7.07秒／枚、12.08秒／枚で実測されています（自社実測）。動画編集については本稿の対象外です。用途に応じて、公式仕様や既存レビューを参考に選ぶと良いでしょう。</p></details>
+    <details><summary>Q5. 小型ゲーミングPCで遊べるゲームタイトルのfps（フレームレート）はどれくらいですか？</summary><p>fpsはゲームタイトルやそのバージョン、グラフィック設定によって変わるため、本稿ではタイトル別のfps数値は扱っていません。代わりに、3DMark Time Spy Extremeなどのベンチマーク値を、PC全体の性能の目安として参考にできます。例えば、3DMark Time Spy Extremeの総合スコアは、MAGNUS ONE ULTRA EU275080Cが14,859点、MAGNUS ONE EU27507TCが12,501点、MAGNUS EN275060TCが7,674点です（いずれも自社実測）。ただし、ベンチマーク値はゲームタイトルのfpsと直接的な対応関係があるとは限りませんので、あくまで相対比較の目安としてご検討ください。</p></details>
+    <details><summary>Q6. ゲーミングノートPCと小型ゲーミングPCでは、どちらがいいですか？</summary><p>分かれ目は、設置先で確保できるスペースです。イベント会場など、モニターとキーボードを置くスペースが確保できるのであれば、デスクトップ版GPUを搭載でき、冷却設計に余裕を持たせやすい小型PCが向いています。設置スペースが限られている場合や、設営を最小限にしたい場合は、ディスプレイ・キーボード・バッテリーが一体で場所を取らないゲーミングノートPCが合理的です。なお、ノートPCのGPUはLaptop版のみで、同じ型番でも機種ごとの電力設定で性能が変わります。小型PCはモニターやキーボードを別途用意する必要がありますが、デスクトップ版GPUを搭載する機種を選べるため、VRAM容量や電力枠の面で有利な場合があります。</p></details>
+    <p>※FAQ内の実測値も、2026年6〜7月時点の自社計測です（条件は実測節の注記を参照）。</p>
+    <p>※製品仕様や性能、用途の適合性については、公式情報で確認が必要です。</p>
+    <p>本稿で紹介した国内掲載機種の仕様の詳細は、<a class="txtlink" href="https://hub.zotac.co.jp/catalogs/">製品カタログのダウンロード</a>で確認できます。</p>
+  </section>
+
+  <section class="cta-block">
+    <h2>製品選定・導入のご相談</h2>
+    <p>ZBOXの導入・評価機のご相談は、法人向けお問い合わせフォームから受け付けています。用途や設置環境に合わせた機種選定のご相談も可能です。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://zotac.co.jp/product-biz-inquiry/">製品・導入のご相談（お問い合わせフォーム）</a>
+      <a class="cta-sub" href="https://hub.zotac.co.jp/catalogs/">製品カタログを見る</a>
+    </div>
+  </section>
+
+  <section class="next-guide">
+    <span class="ng-label">NEXT GUIDE — 次に読む</span>
+    <h2><a href="https://hub.zotac.co.jp/reviews/silent-fanless-mini-pc-guide/">静音・ファンレス小型PCの選び方</a></h2>
+    <p>静かさを求める場合の選択肢として、ファンレスの仕組みと性能のトレードオフを整理したガイドです。</p>
+    <a class="ng-link" href="https://hub.zotac.co.jp/reviews/silent-fanless-mini-pc-guide/">静音・ファンレス小型PCの選び方を読む →</a>
+  </section>
+</main>
+<footer>
+  <div class="inner">
+    <p><b>小型ゲーミングPCの選び方 ― 同じ『RTX』でも別物。Laptop GPUとデスクトップGPUの違いから考える</b></p>
+    <div class="meta">
+      実測値の出典: hub既存レビュー記事（EU275080C／EU27507TC／EN275060TC）／ 測定時期: 2026年6〜7月時点
+    </div>
+    <div class="disc">
+      ※ 実測値は、出典のレビュー記事のテスト構成・計測環境での値であり、構成や条件により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+</body>
+</html>
