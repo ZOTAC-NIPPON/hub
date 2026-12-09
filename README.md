@@ -193,6 +193,39 @@ git add -u && git commit -m "何を変えたか" && git push   # -u は追跡済
 - **`git push --force` を使わない**（サーバ側でも禁止している）
 - **`.nojekyll` を作らない**
 
+## ②' が git のときの鮮度ガード（2026-12-09 追加）
+
+②' を git の clone（`ZOTAC-NIPPON/hub-zotac-index`）にしたあと、**古い ②' から公開して
+新しい編集を巻き戻す事故**を機械で止める。場所は `HUB_EDIT_ROOT`（旧名
+`HUB_ONEDRIVE_ROOT` も読む。両方あれば前者）で指す。
+
+`hub.py doctor` / `publish` / `import` は、②' の直下に `.git` があるとき次を確かめる。
+
+| 状態 | 扱い |
+|---|---|
+| origin/main より遅れている、または origin に届かず確認できない | **公開を止める**（doctor の「問題」） |
+| main 以外のブランチ、detached HEAD | 公開を止める |
+| `.git` が OneDrive 等の同期フォルダ配下にある | 公開を止める |
+| 取り込むパス（`index/<パス>`）に未 commit の変更・追跡外ファイルがある | 取り込みを止める。②' で commit・push してから |
+| GitHub へ未 push の commit がある | 取り込みを止める（記録する commit を他端末が辿れないため） |
+| 取り込むパス以外の未 commit の変更 | 警告のみ（公開内容に入らない） |
+
+取り込んで公開した ③ の commit には、元にした ②' の commit を残す。
+
+```
+reviews: ○○ を公開
+
+Edit-Tree: hub-zotac-index@<②' の commit 40 桁>
+```
+
+取り込みの途中で ②' の HEAD が動いたときは、記録と内容が食い違うため中止する。
+パスなしの公開（`_partials/` `_tools/` だけの変更）は ②' を使わないので記録しない。
+
+**②' に `.git` が無い間（〜2026-12-13 の OneDrive 方式）は、このガードは何もしない**。
+判定は「②' の直下に `.git` があるか」だけで、親フォルダが git でも見ない。
+2026-12-14 の切替後は、OneDrive 側が `index_RETIRED_*` に改名されて `index/` が無くなるので、
+`HUB_EDIT_ROOT` を入れ忘れた端末は ②' を見つけられず公開できない（安全側）。
+
 ## 新しい端末で使い始める
 
 ```bash

@@ -177,6 +177,9 @@ def collect_status():
 
     od = hublib.onedrive_root()
     st["onedrive"] = str(od) if od else None
+    # ②' が git の clone のときだけ鮮度を見る。git でなければ None（従来の
+    # OneDrive 方式。ガードは何もしない）。
+    st["edit_tree"] = hublib.edit_tree_state(od) if od else None
     st["last_commit"] = git("log", "-1", "--format=%h %ad %s", "--date=short").stdout.strip()
     return st
 
@@ -205,6 +208,17 @@ def print_status(st):
         print("  ○ 自動検査（フック）は最新版が入っています")
     print(f"  {'○' if st['onedrive'] else '▲'} OneDrive 側: "
           f"{st['onedrive'] or '見つかりません（制作フォルダが同期されていない可能性）'}")
+    et = st.get("edit_tree")
+    if st["onedrive"] and et is None:
+        print("  ○ ②' は git ではありません（従来の OneDrive 方式。鮮度ガードは対象外）")
+    elif et:
+        print(f"  {'✗' if et['problems'] else '○'} ②' {et['name']}: "
+              f"{(et['head'] or '?')[:7]}（{et['branch'] or 'detached'}）"
+              + ("" if et["behind"] is None else
+                 f" / GitHub より遅れ {et['behind']}・進み {et['ahead']}")
+              + (f" / 未 commit {len(et['dirty'])} 件" if et["dirty"] else ""))
+        for msg in et["problems"]:
+            print(f"       ✗ {msg}")
 
 
 # ── サブコマンド ──────────────────────────────────────────────────────
@@ -239,6 +253,17 @@ def cmd_doctor(args):
                             "（この状態では commit がガードで止まります）")
     if st["behind"]:
         warns.append(f"GitHub 側に {st['behind']} 件の新しい変更があります")
+
+    # ②' が git の clone なら鮮度を見る。遅れている・確認できない場合は公開を
+    # 止める（problems）。未 push・未 commit は公開するパスで意味が変わるので
+    # ここでは警告にとどめ、取り込み（import）で判定する。
+    et = st["edit_tree"]
+    if et:
+        problems.extend(et["problems"])
+        if et["ahead"]:
+            warns.append(f"②' に GitHub へ未 push の commit が {et['ahead']} 件あります")
+        if et["dirty"]:
+            warns.append(f"②' に未 commit の変更が {len(et['dirty'])} 件あります")
 
     r = git("config", "--get", "user.email")
     if not r.stdout.strip():
@@ -349,6 +374,41 @@ def cmd_check(args):
     return 0 if ok_all else 1
 
 
+def _import_targets(paths):
+    """取り込むパス（②' index/ 基準）を、②' のリポジトリ基準に直す。"""
+    return ["index/" + str(p).replace("\\", "/").strip("/") for p in (paths or [])]
+
+
+def edit_tree_gate(od, paths):
+    """②' が git の clone なら、取り込んでよい状態かを確かめる。通れば True。
+
+    止めるもの（②' が git でなければ何もしない）:
+      - origin より遅れている／確認できない（古い内容で公開する事故）
+      - 対象パスに未 commit の変更がある（commit に残らない内容を公開する）
+      - 未 push の commit がある（記録する commit が他端末から辿れない）
+    """
+    et = hublib.edit_tree_state(od)
+    if et is None:
+        return True
+    problems = list(et["problems"])
+    dirty = hublib.edit_tree_dirty(od, _import_targets(paths))
+    if dirty:
+        problems.append(f"②' の取り込み対象に未 commit の変更が {len(dirty)} 件あります"
+                        "（commit・push してから公開してください）:\n"
+                        + "\n".join(f"         {l}" for l in dirty[:10])
+                        + ("\n         …" if len(dirty) > 10 else ""))
+    if et["ahead"]:
+        problems.append(f"②' に GitHub へ未 push の commit が {et['ahead']} 件あります"
+                        "（push してから公開してください）")
+    if not problems:
+        print(f"  ○ ②' は最新です（{et['name']}@{et['head'][:7]}）")
+        return True
+    print(f"  ✗ ②' の鮮度ガードが公開を止めました（{et['name']}）:")
+    for m in problems:
+        print(f"     - {m}")
+    return False
+
+
 def cmd_publish(args):
     hr("公開の準備")
     if cmd_doctor(argparse.Namespace(json=False)) == 2:
@@ -387,11 +447,31 @@ def cmd_publish(args):
     # 取り込みを publish に内包する。手コピーの余地を残すと、規約でしか
     # 「import が唯一の経路」を担保できない（Codex 指摘）。経路が 1 本になれば
     # ②'↔③ のずれ自体が起きにくくなり、drift 検査を持つ必要がなくなる。
+    et_before = st.get("edit_tree")
     if args.paths:
         if cmd_import(argparse.Namespace(paths=args.paths, json=False,
                                          verbose=args.verbose,
                                          delete=getattr(args, "delete", False))) != 0:
             return 1
+
+    # ②' が git のとき、取り込みの間に ②' が動いていないかを確かめ、③ の commit
+    # に残す ②' の commit を決める。取り込み前の HEAD と違えば、取り込んだ内容と
+    # 記録する commit が食い違うので止める。
+    # 記録するのは ②' から取り込んだとき（paths あり）だけ。パスなしの公開
+    # （_partials/ や _tools/ だけの変更）は ②' を使っていない。
+    edit_tree_trailer = None
+    if et_before and args.paths:
+        od = hublib.onedrive_root()
+        et_after = hublib.edit_tree_state(od, fetch=False) if od else None
+        if not et_after or et_after["head"] != et_before["head"]:
+            print("\n  ✗ 公開の途中で ②' の commit が変わりました。取り込んだ内容と")
+            print("     記録する commit が食い違うため中止します。もう一度実行してください。")
+            return 1
+        dirty = hublib.edit_tree_dirty(od, _import_targets(args.paths))
+        if dirty:
+            print("\n  ✗ 取り込み中に ②' の対象パスへ未 commit の変更が入りました。中止します。")
+            return 1
+        edit_tree_trailer = f"Edit-Tree: {et_after['name']}@{et_after['head']}"
 
     hr("共通パーツと sitemap を反映")
     for rel in (["_partials/inject.py"], ["_tools/gen-sitemap.py"]):
@@ -452,7 +532,10 @@ def cmd_publish(args):
     if st["dirty"]:
         msg = args.message or input("  変更内容の説明を一行で: ").strip() or "content: 更新"
         git("add", "-A")
-        r = git("commit", "-m", msg)
+        commit_args = ["commit", "-m", msg]
+        if edit_tree_trailer:
+            commit_args += ["-m", edit_tree_trailer]
+        r = git(*commit_args)
         print("  " + (r.stdout or r.stderr).strip().replace("\n", "\n  "))
         if r.returncode != 0:
             print("\n  ✗ 自動検査が commit を止めました。上の理由を確認してください。")
@@ -483,6 +566,8 @@ def cmd_import(args):
     if od is None:
         print("  ✗ OneDrive 側の制作フォルダが見つかりません（doctor を実行してください）")
         return 2
+    if not edit_tree_gate(od, args.paths):
+        return 1
     src_root, dst_root = od / "index", ROOT
 
     targets = []
