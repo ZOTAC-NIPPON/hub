@@ -315,6 +315,28 @@ CLOUD_CASES = [
 ]
 
 
+# 2026-12-09: VM では pre-commit フックが実行されないため、HUB_HOOKS_EXEMPT=1 のときだけ
+# フックの欠如を警告に落とす。それ以外（Mac を含む）は従来どおり「問題」で publish を止める。
+HOOK_EXEMPT_ENV_CASES = [
+    # (説明, 環境, 例外か)
+    ("未設定は例外にしない（Mac）", {}, False),
+    ("1 だけが例外", {"HUB_HOOKS_EXEMPT": "1"}, True),
+    ("0 は例外にしない", {"HUB_HOOKS_EXEMPT": "0"}, False),
+    ("true など 1 以外は例外にしない", {"HUB_HOOKS_EXEMPT": "true"}, False),
+    ("空文字は例外にしない", {"HUB_HOOKS_EXEMPT": ""}, False),
+    ("別名の変数は効かない", {"HUB_HOOKS_EXEMPTED": "1"}, False),
+]
+HOOK_FINDING_CASES = [
+    # (説明, installed, current, exempt, 期待される level。None=指摘なし)
+    ("最新のフックが入っている", True, True, False, None),
+    ("最新のフックが入っている（例外指定があっても指摘なし）", True, True, True, None),
+    ("フック無し・例外なし → 問題", False, False, False, "problem"),
+    ("古いフック・例外なし → 問題", True, False, False, "problem"),
+    ("フック無し・例外 → 警告", False, False, True, "warn"),
+    ("古いフック・例外 → 警告", True, False, True, "warn"),
+]
+
+
 def _git_env():
     env = dict(os.environ)
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
@@ -519,13 +541,23 @@ def main():
         elif again != got:
             fails.append(f"strip_comments: {label} → 2 回目で結果が変わる（冪等でない）")
 
+    for label, env, want in HOOK_EXEMPT_ENV_CASES:
+        got = hublib.hooks_exempt(env)
+        if got != want:
+            fails.append(f"hooks_exempt: {label} → {got} 期待={want}")
+    for label, installed, current, exempt, want in HOOK_FINDING_CASES:
+        f = hublib.hook_finding(installed, current, exempt)
+        got = f[0] if f else None
+        if got != want:
+            fails.append(f"hook_finding: {label} → {got} 期待={want}")
+
     try:
         n_edit, edit_fails = edit_tree_checks()
     except (OSError, RuntimeError) as e:
         n_edit, edit_fails = 1, [f"edit_tree: git で検証できなかった → {e}"]
     fails += edit_fails
 
-    total = (n_edit + len(CASES) + len(ALLOWLIST_CASES) + len(MARKUP_CASES)
+    total = (n_edit + len(HOOK_EXEMPT_ENV_CASES) + len(HOOK_FINDING_CASES) + len(CASES) + len(ALLOWLIST_CASES) + len(MARKUP_CASES)
              + len(HEADER_CSS_CASES) + len(HEADER_CSS_LINK_CASES)
              + len(UTM_CASES) + len(UTM_EXTRACT_CASES)
              + len(TITLE_EXTRACT_CASES) + len(TITLE_COMMENT_CASES)

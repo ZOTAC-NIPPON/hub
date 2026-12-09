@@ -174,6 +174,7 @@ def collect_status():
     st["hook_installed"] = hook.is_file()
     st["hook_current"] = (st["hook_installed"] and tracked.is_file()
                           and hook.read_bytes() == tracked.read_bytes())
+    st["hooks_exempt"] = hublib.hooks_exempt()
 
     od = hublib.onedrive_root()
     st["onedrive"] = str(od) if od else None
@@ -200,7 +201,9 @@ def print_status(st):
         print("  ○ GitHub の最新に追いついています")
     if st["ahead"]:
         print(f"  ● 手元に {st['ahead']} 件の未送信の記録があります")
-    if not st["hook_installed"]:
+    if st["hooks_exempt"] and not (st["hook_installed"] and st["hook_current"]):
+        print("  ▲ 自動検査（フック）は例外扱いです（HUB_HOOKS_EXEMPT=1。publish 内蔵の検査で担保）")
+    elif not st["hook_installed"]:
         print("  ▲ 自動検査（フック）が入っていません → メニュー 2 で確認")
     elif not st["hook_current"]:
         print("  ▲ 自動検査（フック）が古い版です → メニュー 2 で確認")
@@ -237,10 +240,9 @@ def cmd_doctor(args):
 
     if st["branch"] != "main":
         warns.append(f"ブランチが main ではありません: {st['branch']}")
-    if not st["hook_installed"]:
-        problems.append("自動検査（フック）が入っていません")
-    elif not st["hook_current"]:
-        problems.append("自動検査（フック）が追跡版と違います（古い可能性）")
+    hf = hublib.hook_finding(st["hook_installed"], st["hook_current"], st["hooks_exempt"])
+    if hf:
+        (problems if hf[0] == "problem" else warns).append(hf[1])
     if st["onedrive"] is None:
         # 警告ではなく問題として扱う。ここが解決しないと pre-commit ガードが
         # fail-closed で commit を止める（Windows 機で実際に起きた）。
@@ -287,7 +289,7 @@ def cmd_doctor(args):
         print(f"  ▲ {w}")
     if not problems and not warns:
         print("  ✓ 問題ありません")
-    if not st["hook_installed"] or not st["hook_current"]:
+    if (not st["hook_installed"] or not st["hook_current"]) and not st["hooks_exempt"]:
         print("\n  【直し方】次のコマンドで自動検査を入れ直せます:")
         print(f"    cd {ROOT}")
         print("    cp _tools/hooks/pre-commit .git/hooks/    （Windows は copy）")

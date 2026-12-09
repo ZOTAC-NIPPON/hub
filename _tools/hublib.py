@@ -190,6 +190,35 @@ def index_path():
 
 
 
+# --- pre-commit フックの例外（2026-12-09 決定: C-2 条件(1)） ---------------------
+# VM（Muse の環境）では git ガードが repo の hooks を退避し core.hookspath を
+# /dev/null に固定するため、フックを置いても実行されない。そこで
+# HUB_HOOKS_EXEMPT=1 のときに限り、フックの欠如を「問題」ではなく「警告」にする。
+# 担保は publish 内蔵の検査（取り込み後に必ず 6 検査が走る）と ②' の鮮度ガード。
+# "1" 以外（未設定・0・true など）は例外にしない。Mac は何も設定しないので不変。
+HOOKS_EXEMPT_ENV = "HUB_HOOKS_EXEMPT"
+
+
+def hooks_exempt(environ=None):
+    env = os.environ if environ is None else environ
+    return env.get(HOOKS_EXEMPT_ENV, "").strip() == "1"
+
+
+def hook_finding(installed, current, exempt):
+    """pre-commit フックの状態を (level, message) にする。問題なければ None。
+
+    level は "problem"（publish を止める）か "warn"（止めない）。
+    """
+    if installed and current:
+        return None
+    msg = ("自動検査（フック）が入っていません" if not installed
+           else "自動検査（フック）が追跡版と違います（古い可能性）")
+    if exempt:
+        return ("warn", msg + f"（{HOOKS_EXEMPT_ENV}=1 のため例外。この端末ではフックが"
+                "実行されない前提で、publish 内蔵の検査と ②' の鮮度ガードで担保する）")
+    return ("problem", msg)
+
+
 # --- ②' の鮮度ガード（2026-12-09 設計書 第2段階） ------------------------------
 # ②' が git の clone のとき、「origin より遅れた ②' から公開する」巻き戻し事故を
 # 止め、③ の commit に「どの時点の ②' から作ったか」を残す。
