@@ -9,8 +9,11 @@
 終了コード: 0 = 全て合格 / 1 = 不合格
 """
 
+import os
+import subprocess
 import sys
-from pathlib import Path
+import tempfile
+from pathlib import Path, PurePath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hublib  # noqa: E402
@@ -301,6 +304,149 @@ COMMENT_STRIP_CASES = [
 ]
 
 
+# 2026-12-09: ②' が git になったあとの鮮度ガード（設計書 第2段階）。
+CLOUD_CASES = [
+    # (説明, パス, 同期フォルダ配下と判定されるべきか)
+    ("OneDrive の同期フォルダ（macOS）",
+     "/Users/x/Library/CloudStorage/OneDrive-Zotac/00_Share Point/hub_zotac", True),
+    ("OneDrive の同期フォルダ（Windows）", "C:/Users/x/OneDrive - Zotac/hub_zotac", True),
+    ("開発用フォルダ", "/Users/x/Developer/hub-zotac-index", False),
+    ("VM の作業フォルダ", "/home/bot/workspace/projects/hub-zotac-index", False),
+]
+
+
+# 2026-12-09: VM では pre-commit フックが実行されないため、HUB_HOOKS_EXEMPT=1 のときだけ
+# フックの欠如を警告に落とす。それ以外（Mac を含む）は従来どおり「問題」で publish を止める。
+HOOK_EXEMPT_ENV_CASES = [
+    # (説明, 環境, 例外か)
+    ("未設定は例外にしない（Mac）", {}, False),
+    ("1 だけが例外", {"HUB_HOOKS_EXEMPT": "1"}, True),
+    ("0 は例外にしない", {"HUB_HOOKS_EXEMPT": "0"}, False),
+    ("true など 1 以外は例外にしない", {"HUB_HOOKS_EXEMPT": "true"}, False),
+    ("空文字は例外にしない", {"HUB_HOOKS_EXEMPT": ""}, False),
+    ("別名の変数は効かない", {"HUB_HOOKS_EXEMPTED": "1"}, False),
+]
+HOOK_FINDING_CASES = [
+    # (説明, installed, current, exempt, 期待される level。None=指摘なし)
+    ("最新のフックが入っている", True, True, False, None),
+    ("最新のフックが入っている（例外指定があっても指摘なし）", True, True, True, None),
+    ("フック無し・例外なし → 問題", False, False, False, "problem"),
+    ("古いフック・例外なし → 問題", True, False, False, "problem"),
+    ("フック無し・例外 → 警告", False, False, True, "warn"),
+    ("古いフック・例外 → 警告", True, False, True, "warn"),
+]
+
+
+def _git_env():
+    env = dict(os.environ)
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+               GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+    return env
+
+
+def _g(cwd, *args):
+    r = subprocess.run(["git", "-C", str(cwd), "-c", "commit.gpgsign=false", *args],
+                       capture_output=True, text=True, env=_git_env())
+    if r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def _commit(repo, rel, text):
+    f = Path(repo) / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+    _g(repo, "add", "-A")
+    _g(repo, "commit", "-q", "-m", f"edit {rel}")
+
+
+def edit_tree_checks():
+    """鮮度ガードを、本物の git（一時ディレクトリの origin + 2 つの clone）で確かめる。
+
+    返り値: (件数, 失敗メッセージの一覧)。git が無い環境では失敗にする
+    （CI にも手元にも git はある。黙って飛ばすとガードが無検査になる）。
+    """
+    fails, n = [], 0
+
+    def expect(label, got, want):
+        nonlocal n
+        n += 1
+        if got != want:
+            fails.append(f"edit_tree: {label} → {got!r} 期待={want!r}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        origin = tmp / "hub-zotac-index.git"
+        _g(tmp, "init", "-q", "--bare", str(origin))
+        writer, reader = tmp / "writer", tmp / "reader"
+        _g(tmp, "clone", "-q", str(origin), str(writer))
+        _g(writer, "checkout", "-q", "-b", "main")
+        _commit(writer, "index/a/index.html", "v1")
+        _g(writer, "push", "-q", "origin", "main")
+        _g(origin, "symbolic-ref", "HEAD", "refs/heads/main")
+        _g(tmp, "clone", "-q", str(origin), str(reader))
+
+        plain = tmp / "onedrive-like"
+        plain.mkdir()
+        expect("git ではない ②'（従来の OneDrive 方式）はガード対象外",
+               hublib.edit_tree_state(plain), None)
+
+        st = hublib.edit_tree_state(reader)
+        expect("最新で clean: problems なし", st["problems"], [])
+        expect("最新で clean: behind/ahead", (st["behind"], st["ahead"]), (0, 0))
+        expect("HEAD は 40 桁", len(st["head"] or ""), 40)
+        expect("名前は origin の URL 末尾", st["name"], "hub-zotac-index")
+        expect("clean なら dirty なし", hublib.edit_tree_dirty(reader), [])
+
+        # 別端末が先に commit・push → reader は遅れる（巻き戻し事故の型）
+        _commit(writer, "index/a/index.html", "v2")
+        _g(writer, "push", "-q", "origin", "main")
+        st = hublib.edit_tree_state(reader)
+        expect("遅れている: behind=1", st["behind"], 1)
+        expect("遅れている: 公開を止める", bool(st["problems"]), True)
+        _g(reader, "pull", "-q", "--ff-only")
+        expect("追いつけば通る", hublib.edit_tree_state(reader)["problems"], [])
+
+        # 未 commit・追跡外は対象パスだけで判定できる
+        (reader / "index/a/index.html").write_text("local edit", encoding="utf-8")
+        (reader / "index/b").mkdir()
+        (reader / "index/b/new.html").write_text("new", encoding="utf-8")
+        expect("対象パスの未 commit を検出", len(hublib.edit_tree_dirty(reader, ["index/a"])), 1)
+        expect("追跡外のファイルも検出", len(hublib.edit_tree_dirty(reader, ["index/b"])), 1)
+        expect("無関係なパスの変更では止めない", hublib.edit_tree_dirty(reader, ["index/c"]), [])
+        expect("全体では 2 件", len(hublib.edit_tree_dirty(reader)), 2)
+        expect("dirty は problems に入れない（パスで判断するため）",
+               hublib.edit_tree_state(reader)["problems"], [])
+        _g(reader, "checkout", "-q", "--", "index/a/index.html")
+        (reader / "index/b/new.html").unlink()
+        (reader / "index/b").rmdir()
+
+        # 未 push の commit
+        _commit(reader, "index/a/index.html", "v3 local only")
+        st = hublib.edit_tree_state(reader)
+        expect("未 push: ahead=1", st["ahead"], 1)
+        _g(reader, "push", "-q", "origin", "main")
+
+        # main 以外のブランチ
+        _g(reader, "checkout", "-q", "-b", "side")
+        expect("main 以外は止める",
+               bool(hublib.edit_tree_state(reader)["problems"]), True)
+        _g(reader, "checkout", "-q", "main")
+
+        # origin に届かない: 確認できないものは通さない（fail-closed）
+        _g(reader, "remote", "set-url", "origin", str(tmp / "nowhere.git"))
+        st = hublib.edit_tree_state(reader)
+        expect("origin に届かない: 止める", bool(st["problems"]), True)
+
+    for label, path, want in CLOUD_CASES:
+        n += 1
+        got = hublib.in_cloud_sync_folder(PurePath(path))
+        if got != want:
+            fails.append(f"in_cloud_sync_folder: {label} → {got} 期待={want}")
+    return n, fails
+
+
 def main():
     hublib.use_utf8_stdout()
     fails = []
@@ -395,7 +541,23 @@ def main():
         elif again != got:
             fails.append(f"strip_comments: {label} → 2 回目で結果が変わる（冪等でない）")
 
-    total = (len(CASES) + len(ALLOWLIST_CASES) + len(MARKUP_CASES)
+    for label, env, want in HOOK_EXEMPT_ENV_CASES:
+        got = hublib.hooks_exempt(env)
+        if got != want:
+            fails.append(f"hooks_exempt: {label} → {got} 期待={want}")
+    for label, installed, current, exempt, want in HOOK_FINDING_CASES:
+        f = hublib.hook_finding(installed, current, exempt)
+        got = f[0] if f else None
+        if got != want:
+            fails.append(f"hook_finding: {label} → {got} 期待={want}")
+
+    try:
+        n_edit, edit_fails = edit_tree_checks()
+    except (OSError, RuntimeError) as e:
+        n_edit, edit_fails = 1, [f"edit_tree: git で検証できなかった → {e}"]
+    fails += edit_fails
+
+    total = (n_edit + len(HOOK_EXEMPT_ENV_CASES) + len(HOOK_FINDING_CASES) + len(CASES) + len(ALLOWLIST_CASES) + len(MARKUP_CASES)
              + len(HEADER_CSS_CASES) + len(HEADER_CSS_LINK_CASES)
              + len(UTM_CASES) + len(UTM_EXTRACT_CASES)
              + len(TITLE_EXTRACT_CASES) + len(TITLE_COMMENT_CASES)

@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -90,6 +91,11 @@ _ONEDRIVE_CANDIDATES = (
 )
 
 
+# ②' の場所を明示する環境変数。先に書いたものが勝つ。旧名は切り戻し（設計書
+# 「移行の切り戻し」）のために残す。
+EDIT_ROOT_ENVS = ("HUB_EDIT_ROOT", "HUB_ONEDRIVE_ROOT")
+
+
 def _safe_dirs(p):
     """p 直下のディレクトリ。列挙できなければ空。
 
@@ -147,15 +153,21 @@ def onedrive_root():
     """(2') 00_hub_zotac、見つからない／一意に決まらない場合は None。
 
     移行期のミラー検査だけがこれを必要とする。サイト本体の正本は deploy
-    リポジトリ側。$HUB_ONEDRIVE_ROOT で明示指定できる。
+    リポジトリ側。$HUB_EDIT_ROOT（新名）または $HUB_ONEDRIVE_ROOT（旧名）で
+    明示指定できる。両方あれば新名が勝つ。
+
+    2026-12-14 以降の ②' は git の clone（ZOTAC-NIPPON/hub-zotac-index）で、
+    ここがその clone を返す。clone かどうかの判定と鮮度の確認は
+    edit_tree_state() が行う（この関数は場所を返すだけ）。
 
     候補が複数見つかった場合は推測せず None を返す（古いコピーや別の同期先を
     掴んで「正本が1つ」の前提を壊さないため）。
     """
-    env = os.environ.get("HUB_ONEDRIVE_ROOT")
-    if env:
-        p = Path(env).expanduser()
-        return p if p.is_dir() else None
+    for name in EDIT_ROOT_ENVS:
+        env = os.environ.get(name)
+        if env:
+            p = Path(env).expanduser()
+            return p if p.is_dir() else None
     for rel in _ONEDRIVE_CANDIDATES:
         p = Path.home() / rel
         if p.is_dir():
@@ -175,6 +187,171 @@ def index_path():
         return local
     root = onedrive_root()
     return (root / "index") if root else local
+
+
+
+# --- pre-commit フックの例外（2026-12-09 決定: C-2 条件(1)） ---------------------
+# VM（Muse の環境）では git ガードが repo の hooks を退避し core.hookspath を
+# /dev/null に固定するため、フックを置いても実行されない。そこで
+# HUB_HOOKS_EXEMPT=1 のときに限り、フックの欠如を「問題」ではなく「警告」にする。
+# 担保は publish 内蔵の検査（取り込み後に必ず 6 検査が走る）と ②' の鮮度ガード。
+# "1" 以外（未設定・0・true など）は例外にしない。Mac は何も設定しないので不変。
+HOOKS_EXEMPT_ENV = "HUB_HOOKS_EXEMPT"
+
+
+def hooks_exempt(environ=None):
+    env = os.environ if environ is None else environ
+    return env.get(HOOKS_EXEMPT_ENV, "").strip() == "1"
+
+
+def hook_finding(installed, current, exempt):
+    """pre-commit フックの状態を (level, message) にする。問題なければ None。
+
+    level は "problem"（publish を止める）か "warn"（止めない）。
+    """
+    if installed and current:
+        return None
+    msg = ("自動検査（フック）が入っていません" if not installed
+           else "自動検査（フック）が追跡版と違います（古い可能性）")
+    if exempt:
+        return ("warn", msg + f"（{HOOKS_EXEMPT_ENV}=1 のため例外。この端末ではフックが"
+                "実行されない前提で、publish 内蔵の検査と ②' の鮮度ガードで担保する）")
+    return ("problem", msg)
+
+
+# --- ②' の鮮度ガード（2026-12-09 設計書 第2段階） ------------------------------
+# ②' が git の clone のとき、「origin より遅れた ②' から公開する」巻き戻し事故を
+# 止め、③ の commit に「どの時点の ②' から作ったか」を残す。
+#
+# ②' が git ではない（〜2026-12-13 の OneDrive 方式）場合は edit_tree_state() が
+# None を返し、ガードは何もしない。従来の流れはそのまま動く。
+# 判定は「root 直下に .git があるか」だけ。親ディレクトリが git でも見ない
+# （ホームを git 管理している端末で、OneDrive 方式まで止めないため）。
+
+EDIT_TREE_BRANCH = "main"
+_CLOUD_PARTS = ("onedrive", "cloudstorage", "dropbox", "mobile documents")
+
+
+def in_cloud_sync_folder(path):
+    """path がクラウド同期フォルダ（OneDrive 等）の配下か。
+
+    .git を同期フォルダに置くと、同期が .git の中身を壊す／競合コピーを作る。
+    設計書で禁止している置き方。
+    """
+    for part in Path(path).parts:
+        low = part.lower()
+        if any(low.startswith(c) for c in _CLOUD_PARTS):
+            return True
+    return False
+
+
+def _edit_git(root, *args, timeout=60):
+    """②' に対して git を実行し (returncode, stdout, stderr) を返す。
+
+    読み取りだけ。GIT_OPTIONAL_LOCKS=0 で status が index.lock を取らないように
+    し、GIT_TERMINAL_PROMPT=0 で認証待ちに固まらないようにする。
+    """
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(root), "-c", "core.quotepath=false", *args],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=timeout, env=env)
+    except (OSError, subprocess.SubprocessError) as e:
+        return 127, "", str(e)
+    return r.returncode, r.stdout, r.stderr
+
+
+def edit_tree_name(root):
+    """commit メッセージに書く ②' の名前。origin の URL の末尾、無ければフォルダ名。"""
+    rc, out, _ = _edit_git(root, "remote", "get-url", "origin")
+    url = out.strip().rstrip("/") if rc == 0 else ""
+    name = re.split(r"[/:]", url)[-1] if url else ""
+    if name.endswith(".git"):
+        name = name[:-4]
+    return name or Path(root).name
+
+
+def edit_tree_dirty(root, paths=()):
+    """②' の未 commit の変更（追跡外を含む）。paths は root 基準、省略で全体。
+
+    .gitignore で除外されたものは出ない。1 行 1 件（git status --porcelain）。
+    """
+    args = ["status", "--porcelain", "--untracked-files=normal"]
+    if paths:
+        args += ["--", *paths]
+    rc, out, err = _edit_git(root, *args)
+    if rc != 0:
+        # 読めないものは「変更なし」にしない（fail-closed）
+        return ["?? （git status が失敗: " + (err.strip() or "原因不明") + "）"]
+    return [l for l in out.splitlines() if l.strip()]
+
+
+def edit_tree_state(root, fetch=True):
+    """②' の鮮度の状態。②' が git ではなければ None（ガード対象外）。
+
+    返す dict:
+      name      commit メッセージ用の名前（例: hub-zotac-index）
+      head      HEAD の commit（40 桁）。取れなければ None
+      branch    いまのブランチ。detached なら None
+      behind    origin/main より遅れている commit 数（確認できなければ None）
+      ahead     origin/main より進んでいる（未 push の）commit 数
+      dirty     未 commit の変更（1 行 1 件）。全体
+      problems  公開を止めるべき理由（空なら鮮度は問題なし）
+
+    problems に入れるのは「古い・確認できない」だけ。ahead と dirty は公開する
+    パスによって意味が変わるので、呼び出し側（hub.py）が判断する。
+    """
+    root = Path(root)
+    if not (root / ".git").exists():
+        return None
+
+    st = {"name": edit_tree_name(root), "head": None, "branch": None,
+          "behind": None, "ahead": 0, "dirty": [], "problems": []}
+    problems = st["problems"]
+
+    if in_cloud_sync_folder(root) or in_cloud_sync_folder(root.resolve()):
+        problems.append("②' の git がクラウド同期フォルダ（OneDrive 等）の中にあります。"
+                        "同期が .git を壊すため、同期されない場所（例: ~/Developer）へ"
+                        "clone し直してください")
+
+    rc, out, err = _edit_git(root, "rev-parse", "HEAD")
+    if rc != 0:
+        problems.append("②' の HEAD を読めません（clone が壊れているか、commit がありません）: "
+                        + (err.strip() or "原因不明"))
+        return st
+    st["head"] = out.strip()
+
+    rc, out, _ = _edit_git(root, "symbolic-ref", "--short", "-q", "HEAD")
+    st["branch"] = out.strip() or None
+    if st["branch"] != EDIT_TREE_BRANCH:
+        problems.append(f"②' が {EDIT_TREE_BRANCH} ではありません"
+                        f"（{st['branch'] or 'detached HEAD'}）。"
+                        f"{EDIT_TREE_BRANCH} に戻してから公開してください")
+
+    if fetch:
+        rc, _, err = _edit_git(root, "fetch", "--quiet", "origin", timeout=120)
+        if rc != 0:
+            problems.append("②' を origin から取得できず、最新かどうか確かめられません: "
+                            + (err.strip().splitlines() or ["原因不明"])[-1])
+            st["dirty"] = edit_tree_dirty(root)
+            return st
+
+    rc, out, _ = _edit_git(root, "rev-list", "--left-right", "--count",
+                           f"origin/{EDIT_TREE_BRANCH}...HEAD")
+    parts = out.split()
+    if rc != 0 or len(parts) != 2:
+        problems.append(f"②' に origin/{EDIT_TREE_BRANCH} がありません。"
+                        "最新かどうか確かめられません")
+    else:
+        st["behind"], st["ahead"] = int(parts[0]), int(parts[1])
+        if st["behind"]:
+            problems.append(f"②' が GitHub より {st['behind']} commit 遅れています。"
+                            "公開すると古い内容で上書きします。②' で "
+                            "git pull --ff-only してから公開してください")
+
+    st["dirty"] = edit_tree_dirty(root)
+    return st
 
 
 # deploy リポジトリ (3) の置き場所。端末ごとに違ってよい。
