@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ファンレスPCとは ― 放熱の仕組みと向く用途 | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="ファンレスPCの定義と、ヒートシンクへの熱伝導と自然対流による放熱の仕組み、ファン付きとの違い、向く用途・向かない用途、ファンレス設計のZBOXの位置づけを解説する用語解説記事です。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/what-is-fanless-pc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ファンレスPCとは ― 放熱の仕組みと向く用途">
+<meta property="og:description" content="ファンレスPCの定義と放熱の仕組み、ファン付きとの違い、向く用途を解説する用語解説。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/what-is-fanless-pc/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/what-is-fanless-pc/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/what-is-fanless-pc/#article",
+      "headline": "ファンレスPCとは ― 放熱の仕組みと向く用途",
+      "description": "ファンレスPCの定義と、ヒートシンクへの熱伝導と自然対流による放熱の仕組み、ファン付きとの違い、向く用途・向かない用途、ファンレス設計のZBOXの位置づけを解説する用語解説記事です。",
+      "image": "https://hub.zotac.co.jp/reviews/what-is-fanless-pc/ogp.jpg",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/what-is-fanless-pc/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ファンレスPC"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ファンレスPCとは"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ファンレスは本当に無音ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファンレスPCは冷却ファンを持たないため、ファンの風切り音や回転に伴う振動音は発生しません。ただし完全な無音とは限りません。電源回路のコイルやコンデンサが負荷変動にともなって微かに鳴る、いわゆるコイル鳴きが、静かな部屋で聞こえることがあります。HDDを搭載した場合はその動作音も加わります。なお、ZOTAC製品の騒音値（dB）は実測していないため、数値での評価は行っていません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "放熱性能は劣るのでしょうか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファンレスPCは自然対流で放熱するため、同程度の大きさの筐体で比べると、単位時間あたりに逃がせる熱の量はファン付きPCより小さくなります。そのため、高負荷が長時間続くと、温度を保つために電力や性能が自動的に抑えられること（スロットリング）があります。一方、負荷の低い用途では余裕を持って動作します。たとえばZBOX CI655 nanoでは、1080p動画の2時間連続再生で、開始30分以降はCPU電力6.3〜6.4W、CPUパッケージ温度60〜61℃、CPU負荷1.1〜1.2%でほぼ定常に推移した実測値があります。これはこの機種・この条件での結果ですが、動画再生のような低負荷の連続動作はファンレスPCが得意とする使い方です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの用途に適しているのでしょうか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファンレスPCは、静かさが求められる場所や、可動部を減らしたい設置環境に適しています。例えば、オフィスの受付、リビング、デジタルサイネージ、組み込み機器などです。冷却ファンがないため、ファンの摩耗や故障という要因がなくなる点も、長期の常設運用ではメリットになります。一方で、長時間の高負荷処理（例：動画レンダリング、AI推論など）が中心の用途では、冷却に余裕のあるファン付きPCのほうが扱いやすくなります。ZOTACでは、筐体サイズや性能バランスに応じて複数のファンレスモデルをラインナップしています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ZBOXのファンレスモデルはどれですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ZOTACのファンレスモデルには、ZBOX CI675 nano／CI655 nano、ZBOX PRO S35W3などがあります。CI675 nano／CI655 nanoは筐体1.79L、メモリ最大64GB（メーカー公表値）のデスクトップ向けモデルです。S35W3はIntel Core 3 プロセッサー 304を搭載する0.82Lの産業・組み込み向けモデルで、動作温度-20〜+45℃（本体。組み込む部品の仕様にも左右されます）、DC 9〜36V入力に対応します。各機種の詳細な仕様や用途については、製品カタログで確認できます。製品の選定に際しては、用途に応じた性能と設計のバランスを考慮することが重要です。関連記事：「静音・ファンレス小型PCの選び方」"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .gpuz-pair{display:flex;flex-direction:column;gap:22px;align-items:center}
+  .gpuz-shot{width:100%;max-width:560px}
+  .gpuz-shot img{width:100%;height:auto}
+  .gpuz-label{font-size:13px;font-weight:700;text-align:center;margin-top:6px}
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+  ul.bytes{margin:10px 0 10px 1.2em}
+  ul.bytes li{margin:6px 0}
+  ol.steps{margin:10px 0 10px 1.2em}
+  ol.steps li{margin:6px 0}
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:89% 50%}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+  .mcards{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0}
+  .mcard{border-top:1px solid var(--line);padding:6px 0 14px}
+  .mcard h3{margin-top:18px}
+  .next-guide{border:1px solid var(--line-strong);padding:24px 26px}
+  .next-guide .ng-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-mid);display:block;margin-bottom:10px}
+  .next-guide h2{font-weight:900;font-size:clamp(18px,2.8vw,21px);line-height:1.45;margin-bottom:6px}
+  .next-guide h2 a{text-decoration:none}
+  .next-guide h2 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px}
+  .next-guide p{font-size:14.5px;color:#3c3f41;margin:6px 0 14px}
+  .next-guide .ng-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--yellow)}
+  .next-guide .ng-link:hover{text-decoration-color:var(--ink)}
+  @media(max-width:640px){.next-guide{padding:20px}}
+</style>
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;border:none;background:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;background:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/what-is-fanless-pc/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="放熱フィンを備えた産業用ファンレスPCのイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Glossary — Fanless PC</span>
+        <h1>ファンレスPCとは<span class="h1-sub">放熱の仕組みと向く用途</span></h1>
+      </div>
+    </div>
+
+    <p class="lead">ファンレスPCはファン音がなく静かな一方で、長時間の高負荷時には熱をどう逃がし、どこまで性能を維持できるのかが気になる方式です。本記事では、ファンレスPCの放熱の仕組みや、どのような用途に適しているのかを整理します。</p>
+  </section>
+
+<section id="s01">
+    <span class="sec-no">01 / 定義と結論</span>
+    <h2 class="sec">ファンレスPCとは何か</h2>
+    <p>ファンレスPCとは、冷却ファンを持たず、ヒートシンクや筐体を介した熱伝導と自然対流によって放熱を実現するPCの総称である。冷却ファンを持たないことによる静音性が特徴であり、放熱は自然放熱の範囲で行われるため、持続性能は熱設計の枠の中で発揮される。本記事はファンレスPCの定義と仕組みを整理した用語解説記事である。</p>
+    <p>ファンレスPCは、静音性が求められる場面や常設の設置環境に適した設計である。一方、長時間の高負荷が続く用途では、ファンを備え冷却に余裕のある構成のほうが扱いやすい。放熱の仕組みを理解したうえで、用途に応じた選択が重要となる。</p>
+  </section>
+
+<section id="s02">
+    <span class="sec-no">02 / 放熱の仕組み</span>
+    <h2 class="sec">放熱の仕組み ― ヒートシンクと自然対流</h2>
+    <p>ファンレスPCは、冷却ファンを持たず、ヒートシンクや筐体を介した熱伝導と自然対流によって発熱を逃がす構造を持っています。ファンなしで放熱を実現するためには、熱源（主にCPUやGPU）から筐体表面までの熱伝導経路を効率よく設計することが鍵となります。基本は、熱源からヒートシンクや筐体までの熱の通り道を太く短くし、広い表面へ熱を広げて周囲へ逃がすという考え方です。</p>
+    <figure><img class="fig-pc" src="images/fig-c8-heat-dissipation.svg" alt="ファンレスとファン付きの放熱の仕組みを示す概念図" width="1240" height="700"><img class="fig-mob" src="images/fig-c8-heat-dissipation-mobile.svg" alt="ファンレスとファン付きの放熱の仕組みを示す概念図" width="640" height="1180"><figcaption>放熱の仕組み（概念図）。ファンレスは熱伝導と自然対流で、ファン付きは熱伝導とファンによる強制空冷で放熱します</figcaption></figure>
+    <figure><img src="images/photo-ci-nano-angle.jpg" alt="ファンレス設計のZBOX CI nanoシリーズを斜め上から見た外観" width="1600" height="1000"><figcaption>ファンレス設計のZBOX CI nanoシリーズ。天面と側面に通気孔を設け、筐体全体で熱を逃がします</figcaption></figure>
+    <h3>熱伝導：熱を逃がす「経路」の設計</h3>
+    <p>ファンレスPCでは、発熱部品（CPUやGPU）の熱を、ヒートシンクや筐体表面へと伝えます。ヒートシンクには、アルミニウムなど熱伝導率の高い金属が使われます。伝わった熱は、フィンなどで広げた表面から周囲の空気へ放たれます。一般にファンレス機には、筐体自体をヒートシンクとして使うタイプと、通気孔を設けて内部のヒートシンクに空気を通すタイプがあり、両方を組み合わせる設計もあります。</p>
+    <figure><img src="images/photo-ci675-fins.png" alt="ZBOX CI675 nano／CI655 nanoのヒートシンクのフィン" width="1540" height="758"><figcaption>ヒートシンクのフィン（ZBOX CI675 nano／CI655 nano）。表面積を稼ぐため、薄い板を多数並べた形状です</figcaption></figure>
+    <p>熱伝導の効率は、ヒートシンクの形状や材質、筐体の表面積、熱伝導経路の設計に大きく依存します。特に、ヒートシンクと筐体の接合部の熱伝導性が高ければ、熱を効率的に逃がすことが可能になります。このため、一般に接合部には熱伝導材などを用いて隙間を埋め、熱が伝わりにくい空気層を減らす工夫が施されます。</p>
+    <figure><img src="images/photo-ci675-exploded-top2.png" alt="ZBOX CI675 nano／CI655 nanoの分解図。筐体の下にヒートシンクの塊が見える" width="940" height="1222"><figcaption>ZBOX CI675 nano／CI655 nanoの分解図（上部）。筐体の内側に、フィンを備えたヒートシンクが収まります</figcaption></figure>
+    <h3>自然対流：空気の流れを利用して熱を逃がす</h3>
+    <p>ヒートシンクや筐体で熱を拡散した後、熱を外部に逃がすためには「自然対流」が重要な役割を果たします。自然対流とは、温度差によって生じる空気の流れを利用した冷却方法です。温まった空気が上昇する性質を利用して、筐体表面やヒートシンクの表面で温かい空気が上昇し、冷たい空気が補充される仕組みになります。このほか、温まったヒートシンクや筐体の表面からの熱放射（赤外線としての放熱）も、放熱の一部を担います。</p>
+    <p>自然対流は、ファンのような外力が使われないため、ファン音のない静音性が得られます。ただし、自然対流で動かせる空気の量は限られるため、放熱はヒートシンクや筐体の表面積に応じた範囲で行われます。特に、長時間高負荷で動作すると、筐体表面やヒートシンクの温度が上昇し、放熱が追い付かなくなる可能性があります。このため、ファンレスPCは熱設計の枠（電力制限などの設計値）内で性能を維持する設計になっています。設置するときは、通気孔や天面をふさがず、上に物を置かないようにし、密閉した収納も避けて、筐体のまわりに空気が流れる空間を確保します。設置方向や必要な空間は、機種ごとの指定を確認してください。</p>
+    <h3>放熱能力と持続性能の関係</h3>
+    <p>ファンレスPCの放熱能力は、ヒートシンクの設計や筐体の表面積、空気の流れやすさに強く依存します。これらの要素が適切に設計されれば、静音性を維持しながら、ある程度の負荷でも安定した動作が可能になります。放熱能力はヒートシンクや筐体の大きさだけでなく、材質や形状、周囲の環境にも左右されます。長時間の高負荷が続く場合は、温度を保つために電力や性能が抑えられることがあります。</p>
+    <figure><img src="images/photo-s35w3-top-fins.jpg" alt="産業用ファンレス機ZBOX PRO S35W3の天面フィン" width="1600" height="1200"><figcaption>産業用ファンレス機 ZBOX PRO S35W3の天面。筐体表面をフィン形状にして、放熱面積を確保しています</figcaption></figure>
+    <p>ファンレスPCは、発熱の少ない用途に適しています。短時間の高負荷であれば、ヒートシンクや筐体の熱容量で受け止められる場合もあります。一方で、長時間の連続的な高負荷処理には、放熱能力に応じた設計が求められます。長時間の高負荷が続く用途では、ファンを備えた構成のほうが冷却に余裕を持たせやすく、用途による使い分けが基本になります。</p>
+    <h3>ファンレス設計の利点と放熱の考え方</h3>
+    <p>ファンレス設計の主な利点は、ファン音が発生しないため、静音性を維持できることです。また、冷却ファンという故障しうる部品がないため、その分の故障リスクがなく、ファンの清掃・交換という保守作業も不要になります。ファン自体のスペースは不要になる一方、同じ発熱量を逃がすならヒートシンクや放熱面積は大きくなりがちです。そのため、小型のファンレス機は消費電力の低いチップや電力制限との組み合わせで成り立つことが多くなります。</p>
+    <p>一方で、ファンレスPCの放熱はヒートシンクや筐体の大きさに依存します。高熱を発生する部品（特に高性能GPUやCPU）を搭載する場合は、その発熱に見合う放熱設計が必要になります。このため、用途に応じて性能と放熱能力のバランスを考慮することが重要になります。</p>
+    <p>ファンレスPCは、静音性やシンプルな設計が求められる場面で有効な選択肢ですが、用途に応じて放熱能力と持続性能を理解し、最適な設計を選択することが大切です。</p>
+    <p>つまり、ファンレスPCはヒートシンクと自然対流によって熱を拡散させるが、その効率は熱伝導経路の設計や表面積に強く依存する。</p>
+    <p>なお、ファンレス機の性能は一律ではありません。薄型のモデルから、放熱に余裕を持たせた肉厚のモデルまで幅があり、筐体の規模や放熱設計、搭載チップによって発揮できる性能には開きがあります。映像出力の仕様にも幅があり、本記事で取り上げるZBOX CI675 nano／CI655 nanoは、HDMIとDisplayPort 1.4がそれぞれ最大4096×2160@60Hzの出力に対応し、最大3画面出力の仕様です。ただし、出力できる解像度・リフレッシュレートと、その解像度での再生・処理性能は別の確認事項です。このように、「ファンレスだから性能は控えめ」と一律に捉えるのではなく、モデルごとの仕様と用途の負荷で判断することが大切です。</p>
+  </section>
+
+<section id="s03">
+    <span class="sec-no">03 / 比較</span>
+    <h2 class="sec">ファンレスとファン付きの違い（比較表）</h2>
+    <p>ファンレスPCとファン付きPCは、放熱方式の違いにより、それぞれ異なる特徴を持っています。用途に応じて選ぶことで、性能と環境への適応性をバランスよく確保できます。以下に、音の発生、放熱能力、持続性能、可動部、設置環境といった観点で比較します。</p>
+    <div class="tablewrap">
+          <table>
+            <thead><tr><th>項目</th><th>ファンレス方式</th><th>ファン付き方式</th><th>根拠</th></tr></thead>
+            <tbody>
+              <tr><td><strong>音の発生</strong></td><td>ファン音が発生しない（冷却ファンがないため）</td><td>ファンの回転音が発生（負荷やファン制御に応じて大きくなる場合がある）</td><td>一般的な目安</td></tr>
+              <tr><td><strong>放熱能力</strong></td><td>ヒートシンクや筐体の伝導と自然対流でまかなう（放熱能力は筐体の規模や材質・形状、設置環境に左右される）</td><td>ファンによる強制空冷で放熱能力を高められる</td><td>一般的な目安</td></tr>
+              <tr><td><strong>持続性能の考え方</strong></td><td>放熱能力に応じて、電力や性能を制御して温度を維持する必要がある</td><td>高負荷でも比較的安定して性能を発揮できる</td><td>一般的な目安</td></tr>
+              <tr><td><strong>可動部の有無</strong></td><td>冷却ファンがなく、その分の機械的な故障リスクが少ない</td><td>ファンなどの可動部があるため、故障のリスクがやや高くなる</td><td>一般的な目安</td></tr>
+              <tr><td><strong>設置環境への要求</strong></td><td>筐体のまわりに空気が流れる空間が必要（密閉した棚、熱源の近く、直射日光は避ける）。ファンで塵を吸い込まず、冷却ファンという可動部もないため、粉塵や振動への耐性を持たせやすい（実際の耐環境性は機種の仕様による）</td><td>通気条件には比較的余裕があるが、吸排気口をふさぐと冷却性能が低下する。塵の多い環境ではファンやフィンの清掃が必要</td><td>一般的な目安</td></tr>
+            </tbody>
+          </table>
+        </div>
+    <p>ファンレス方式では、ヒートシンクや筐体の熱伝導と自然対流によって熱を逃がします。このため、ファン音が発生せず、静音性に優れますが、放熱はヒートシンクや筐体の規模に応じた範囲で行われます。一方で、ファン付き方式は強制空冷により放熱能力を高められるため、長時間の高負荷でも性能を維持しやすいですが、ファン音が発生します。</p>
+    <p>持続性能の面では、ファンレスPCは温度管理のために電力や性能を制御する必要があります。一方、ファン付きPCは性能を維持しやすいです。ただし、ファン付きPCは可動部があるため、ファンの故障が発生するリスクも考慮する必要があります。</p>
+    <p>設置環境の観点からは、ファンレスPCは、筐体のまわりに空気が流れる空間を確保できる場所が望ましく、密閉された収納や熱源の近くは避けます。一方、ファンで塵を吸い込まず、冷却ファンという可動部もないため、粉塵や振動のある環境にはファン付きより適応させやすい方式です。ファン付きPCはファンで空気を強制的に流すため、通気条件には比較的余裕がありますが、吸気・排気が妨げられる環境では冷却性能は低下します。また、ファン付きPCはファンのメンテナンスや清掃の必要性が生じるため、運用コストや手間が増える可能性があります。</p>
+    <p>このように、ファンレス方式とファン付き方式にはそれぞれ長所と短所があります。用途や設置環境に応じて、どちらの方式を選ぶかを慎重に検討することが重要です。静かさが求められる場面や、可動部の故障リスクを最小限に抑えたいケースではファンレス方式が向いており、長時間の高負荷処理が求められる場面ではファン付き方式が適していると言えるでしょう。</p>
+    <p>つまり、ファンレス方式は静音性に優れ、冷却ファンの摩耗・故障がなく、ファン付き方式は放熱能力と持続性能に長けているため、用途や設置環境に応じて選ぶのが適切です。</p>
+  </section>
+
+<section id="s04">
+    <span class="sec-no">04 / 用途</span>
+    <h2 class="sec">向く用途・向かない用途</h2>
+    <p>ファンレスPCは、ファンを備えない代わりにヒートシンクや筐体への熱伝導と自然対流による放熱を採用しており、静音性と可動部の少なさが大きな特徴です。一方で、放熱は自然放熱の範囲で行われるため、持続性能は熱設計に応じた形になります。このため、用途に応じた選択が重要です。</p>
+    <h3>静かさが求められる用途</h3>
+    <p>ファンレスPCは、ファンによる騒音が一切ない構造です。ファン音が発生しないため、静かな環境を重視する場面での導入が適しています。例えば、リビングや寝室の隣など、生活空間に設置するPCとして導入する場合、ファンレスPCは周囲への騒音の影響を最小限に抑えます。また、オフィスの受付や会議室など、静かな業務環境を維持したい場面でも有効です。さらに、デジタルサイネージ用途や、公共の場での表示システムにも適しており、バックグラウンドで静かに動作するPCが必要な場合に選択肢の一つとなります。</p>
+    <figure><img src="images/scene-ci675-meeting.jpg" alt="会議室の壁掛けディスプレイの下にファンレス小型PCを設置したイメージ" width="1600" height="900"><figcaption>画像はイメージです。</figcaption></figure>
+    <h3>長時間の高負荷処理では放熱が鍵になる</h3>
+    <p>一方で、長時間にわたる高負荷処理では、放熱が追い付くかどうかが持続性能を左右します。ファンレスPCは自然対流に頼るため、熱設計の枠は、同程度の筐体サイズで比べると、ファン付きの冷却方式より小さく設計されます。このため、連続的な高負荷運用での持続性能は、設計上の電力制限で決まる部分に加え、温度が所定の上限に近づいたときに保護のためクロックなどを下げるスロットリングの影響も受けます。特に、AI推論やビデオエンコード、3Dレンダリングといった処理は、長時間の持続性能が求められることが多く、こうした用途では冷却に余裕のあるファン付き構成が扱いやすくなります。</p>
+    <p>ZBOX CI655 nanoの実測では、1080p動画再生を2時間継続した際、開始30分以降はCPU電力6.3〜6.4W、CPUパッケージ温度60〜61℃、CPU負荷1.1〜1.2%でほぼ定常に推移しました（出典：<a class="xref" href="https://hub.zotac.co.jp/reviews/ci675-ci655-nano/">ZBOX CI675 nano／CI655 nano ベンチマークレビュー</a>）。これは、この機種・この条件では低負荷の連続動作で温度が安定していたことを示しています。温度は測定時の室温に左右されます。ただし、この結果は負荷が低い再生処理でのものであり、高負荷の連続処理では異なる挙動になる可能性があります。したがって、用途に応じてファンレスPCの放熱能力が十分かを評価することが重要です。</p>
+    <h3>運用の前提は用途で変わる ― 産業用途では「外付けファン併用」という選択肢</h3>
+    <p>ファンレスPCは「ファンを付けずに使うもの」と捉えられがちですが、その前提は用途によって変わります。</p>
+    <p>家庭やオフィスなどの民生用途では、ファンレスであること自体が目的に直結します。ファン音が発生しない静音性を得るためにファンレス機を選び、そのまま静かに運用することが前提です。</p>
+    <p>一方、産業用途では、ファンレス機の近くに外付けのファンを置いて筐体に風を当て、放熱に余裕を持たせて運用する考え方があります。この場合の狙いは静音ではなく、保守性と継続運用にあります。冷却を補うファンが本体の外にあるため、ファンが故障しても交換するのは外付けファンだけで済みます。ファン内蔵機で本体ごと修理に出す場合と比べて、停止時間を短く抑えやすい構成です。ただし、これは本体が外付けファンなしでも仕様の範囲で動作することを前提に、余裕を足す使い方です。外付けファンは本記事で紹介する製品の純正オプションではなく、冷却効果や適合は検証していません。動作温度範囲などの製品仕様は、外付けファンの有無で変わりません。</p>
+    <figure><img src="images/scene-s35w3-external-fan.jpg" alt="産業用ファンレスPCの近くに外付けファンを置いた運用のイメージ" width="1600" height="900"><figcaption>画像はイメージです。</figcaption></figure>
+    <p>つまり、ファンレスという設計は、民生用途では「静音のための割り切り」として、産業用途では「保守しやすい構成を組むための土台になりうる」ものとして、それぞれ異なる意味を持ちます。ファンレス機を検討する際は、どちらの前提で使うのかを先に決めることが、選定の出発点になります。</p>
+    <h3>ファンレスPCの選択ポイント</h3>
+    <p>ファンレスPCを選ぶ際には、用途に応じた性能と放熱能力のバランスを検討する必要があります。静音性が重要で、かつ長時間の高負荷処理が不要な場面であれば、ファンレスPCは優れた選択肢です。一方で、持続的な高性能運用が求められる用途であれば、ファン付きの冷却方式を備えたPCの選択を検討する必要があります。</p>
+    <p>このように、ファンレスPCは用途に応じて適切に選択することで、静音性と、ファンの摩耗・故障や清掃・交換がないという利点を活かすことができます。導入を検討する際には、用途に合った製品選定と、運用環境の評価が不可欠です。</p>
+  </section>
+
+<section id="s05">
+    <span class="sec-no">05 / 製品の位置づけ</span>
+    <h2 class="sec">製品の位置づけ ― ファンレス設計のZBOX</h2>
+    <p>ZOTACでは、ファンレス設計を採用したZBOXシリーズのPCを複数ラインナップしており、静音性とコンパクト設計を求めるユーザーの選択肢を広げています。代表的な製品として、デスクトップ向けのZBOX CI675 nano／CI655 nanoと、産業・組み込み向けのZBOX PRO S35W3が挙げられます。これらは、ファンレス設計の特徴を活かしつつ、それぞれの用途と設置環境に合わせた仕様としています。</p>
+    <h3>ZBOX CI675 nano／CI655 nano：デスクトップ向けのコンパクトファンレスPC</h3>
+    <p>ZBOX CI675 nano／CI655 nanoは、デスクトップ用途に適したファンレス設計の小型PCです。筐体は1.79Lと非常にコンパクトであり、デスクのスペースを取らずに設置が可能です。メモリは最大64GB（メーカー公表値）まで拡張可能で、業務用途や多用途なアプリケーションへの対応力を備えています。</p>
+    <p>特にZBOX CI655 nanoについては、1080p動画を2時間再生した実測では、開始30分以降、CPU電力6.3〜6.4W、CPUパッケージ温度60〜61℃、CPU負荷1.1〜1.2%でほぼ定常に推移しました。これは、この機種・この条件では低負荷の連続動作で温度が安定していたことを示す結果です。なお、この実測はCI655 nanoのもので、CI675 nanoの性能・温度は実測していません。</p>
+    <p>なお、静音性については、ファンが搭載されていないためファン音が発生しない構造となっていますが、具体的な騒音値（dB）については実測されていないため、数値は記載しません。</p>
+    <h3>ZBOX PRO S35W3：産業・組み込み向けのファンレスPC</h3>
+    <p><a class="txtlink" href="https://hub.zotac.co.jp/catalogs/embedded/s35w3/">ZBOX PRO S35W3</a>は、産業・組み込み用途向けのファンレスPCです。筐体そのものを放熱に使う金属筐体で、0.82L（164×110.8×45mm）の小型筐体にIntel Core 3 プロセッサー 304を搭載します。動作温度-20〜+45℃、DC 9〜36Vのワイドレンジ入力に対応し、HDMI 2.0を3系統、RS-232/422/485と8ビットGPIOの端子台、2.5GbEを備えます。メモリ・SSD・OSは未搭載のベアボーン構成で、長期供給にも対応しています。ただし、実際に使える温度範囲は、組み込むメモリやSSDなどの部品仕様にも左右されます。</p>
+    <h3>製品選択時のポイント</h3>
+    <p>ファンレス設計のZBOX製品を選ぶ際には、用途や使用環境に応じた選択が重要です。ZBOX CI675 nano／CI655 nanoはデスクトップ用途で活躍する一方、ZBOX PRO S35W3は、広い動作温度範囲やワイドレンジ電源、産業機器との接続が必要な組み込み用途の選択肢になります。また、ファンレス設計の持つ特性である「ファン音の発生がない」「冷却ファンがない」点は、静かさが求められる場面での利点になります。一方で、放熱は自然放熱でまかなう設計のため、長時間の高負荷が続く用途かどうかは、選定時に合わせて確認しておくポイントです。</p>
+    <p>ZOTACのファンレスPCのラインナップでは、用途と設置環境に合わせて選べるよう、デスクトップ向けと産業・組み込み向けで性格の異なるモデルを用意しています。</p>
+  </section>
+
+<section id="s06">
+    <span class="sec-no">06 / FAQ</span>
+    <h2 class="sec">FAQ</h2>
+    <details>
+          <summary>ファンレスは本当に無音ですか？</summary>
+          <div class="a">
+        <p>ファンレスPCは冷却ファンを持たないため、ファンの風切り音や回転に伴う振動音は発生しません。ただし完全な無音とは限りません。電源回路のコイルやコンデンサが負荷変動にともなって微かに鳴る、いわゆるコイル鳴きが、静かな部屋で聞こえることがあります。HDDを搭載した場合はその動作音も加わります。なお、ZOTAC製品の騒音値（dB）は実測していないため、数値での評価は行っていません。</p>
+    </div></details>
+    <details>
+          <summary>放熱性能は劣るのでしょうか？</summary>
+          <div class="a">
+        <p>ファンレスPCは自然対流で放熱するため、同程度の大きさの筐体で比べると、単位時間あたりに逃がせる熱の量はファン付きPCより小さくなります。そのため、高負荷が長時間続くと、温度を保つために電力や性能が自動的に抑えられること（スロットリング）があります。一方、負荷の低い用途では余裕を持って動作します。たとえばZBOX CI655 nanoでは、1080p動画の2時間連続再生で、開始30分以降はCPU電力6.3〜6.4W、CPUパッケージ温度60〜61℃、CPU負荷1.1〜1.2%でほぼ定常に推移した実測値があります。これはこの機種・この条件での結果ですが、動画再生のような低負荷の連続動作はファンレスPCが得意とする使い方です。</p>
+    </div></details>
+    <details>
+          <summary>どの用途に適しているのでしょうか？</summary>
+          <div class="a">
+        <p>ファンレスPCは、静かさが求められる場所や、可動部を減らしたい設置環境に適しています。例えば、オフィスの受付、リビング、デジタルサイネージ、組み込み機器などです。冷却ファンがないため、ファンの摩耗や故障という要因がなくなる点も、長期の常設運用ではメリットになります。一方で、長時間の高負荷処理（例：動画レンダリング、AI推論など）が中心の用途では、冷却に余裕のあるファン付きPCのほうが扱いやすくなります。ZOTACでは、筐体サイズや性能バランスに応じて複数のファンレスモデルをラインナップしています。</p>
+    </div></details>
+    <details>
+          <summary>ZBOXのファンレスモデルはどれですか？</summary>
+          <div class="a">
+        <p>ZOTACのファンレスモデルには、ZBOX CI675 nano／CI655 nano、ZBOX PRO S35W3などがあります。CI675 nano／CI655 nanoは筐体1.79L、メモリ最大64GB（メーカー公表値）のデスクトップ向けモデルです。S35W3はIntel Core 3 プロセッサー 304を搭載する0.82Lの産業・組み込み向けモデルで、動作温度-20〜+45℃（本体。組み込む部品の仕様にも左右されます）、DC 9〜36V入力に対応します。各機種の詳細な仕様や用途については、<a class="txtlink" href="https://hub.zotac.co.jp/catalogs/">製品カタログ</a>で確認できます。製品の選定に際しては、用途に応じた性能と設計のバランスを考慮することが重要です。</p>
+        <p>関連記事：<a class="txtlink" href="https://hub.zotac.co.jp/reviews/silent-fanless-mini-pc-guide/">「静音・ファンレス小型PCの選び方」</a></p>
+    </div></details>
+  </section>
+
+<section class="next-guide" id="next-guide">
+    <span class="ng-label">NEXT GUIDE — 次に読む</span>
+    <h2><a href="https://hub.zotac.co.jp/reviews/silent-fanless-mini-pc-guide/">静音・ファンレス小型PCの選び方</a></h2>
+    <p>仕組みが分かったら、次は製品の選び方です。選び方ガイドでは、静かさの考え方や放熱と性能のトレードオフ、設置場所と用途に応じた選び方を整理し、業務・産業向けの主力であるZBOX PRO S35W系と、家庭・小規模オフィス向けのCシリーズの位置づけを比較しています。</p>
+    <a class="ng-link" href="https://hub.zotac.co.jp/reviews/silent-fanless-mini-pc-guide/">選び方ガイドを読む →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>ファンレスPCとは ― 放熱の仕組みと向く用途</b></p>
+    <div class="meta">
+      実測値の出典: <a href="https://hub.zotac.co.jp/reviews/ci675-ci655-nano/">ZBOX CI675 nano／CI655 nano ベンチマークレビュー</a>（ZBOX CI655 nano実測）／ 測定時期: 2026年8月
+    </div>
+    <div class="disc">
+      ※ 本記事に掲載の実測値は、出典のレビュー記事のテスト構成・計測環境での値であり、構成や条件により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>

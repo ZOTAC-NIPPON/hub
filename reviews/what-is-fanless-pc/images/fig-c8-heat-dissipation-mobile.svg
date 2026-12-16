@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1180" width="640" height="1180" role="img" aria-label="ファンレスとファン付きの放熱の仕組み（概念図）">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2A2D2F"/></marker><marker id="arY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/></marker></defs>
+<rect width="640" height="1180" fill="#FFFFFF"/>
+<text x="24" y="46" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="27" fill="#2A2D2F" text-anchor="start" font-weight="700">放熱の仕組み（概念図）</text>
+<text x="24" y="74" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#6D6E71" text-anchor="start">ファンレスは「熱伝導＋自然対流」、ファン付きは「熱伝導＋ファンによる強制空冷」</text>
+<rect x="24" y="96" width="592" height="450" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="48" y="136" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="22" fill="#2A2D2F" text-anchor="start" font-weight="700">ファンレス</text>
+<path d="M200.0 274 q14 -26 0 -52" stroke="#E6BE00" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M193.0 228 L201.0 210 L209.0 228 z" fill="#B8860B"/>
+<path d="M320.0 274 q14 -26 0 -52" stroke="#E6BE00" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M313.0 228 L321.0 210 L329.0 228 z" fill="#B8860B"/>
+<path d="M440.0 274 q14 -26 0 -52" stroke="#E6BE00" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M433.0 228 L441.0 210 L449.0 228 z" fill="#B8860B"/>
+<text x="320.0" y="194" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#B8860B" text-anchor="middle" font-weight="700">自然対流（温まった空気が上昇し、冷たい空気が補充される）</text>
+<rect x="74" y="286" width="492" height="180" rx="6" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<path d="M195 414 V292 M220 414 V292 M245 414 V292 M270 414 V292 M295 414 V292 M320 414 V292 M345 414 V292 M370 414 V292 M395 414 V292 M420 414 V292 M445 414 V292" stroke="#2A2D2F" stroke-width="2" fill="none"/>
+<rect x="183.0" y="414" width="274.0" height="12" fill="#2A2D2F"/>
+<text x="82.0" y="444" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#6D6E71" text-anchor="start">ヒートシンク</text>
+<rect x="232.0" y="426" width="176" height="34" fill="#2A2D2F"/>
+<text x="320.0" y="449" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">発熱部品（CPU・GPU）</text>
+<line x1="44" y1="424" x2="94" y2="424" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="596" y1="424" x2="546" y2="424" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<text x="320.0" y="500" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#B8860B" text-anchor="middle" font-weight="700">熱はヒートシンクと筐体へ伝わる（熱伝導）</text>
+<text x="320" y="582" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#2A2D2F" text-anchor="middle">ファンがないため、ファン音は発生しません</text>
+<text x="320" y="606" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#6D6E71" text-anchor="middle">放熱能力は、筐体の大きさや材質・形状、設置環境に左右されます</text>
+<rect x="24" y="640" width="592" height="450" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<text x="48" y="680" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="22" fill="#2A2D2F" text-anchor="start" font-weight="700">ファン付き</text>
+<rect x="74" y="830" width="492" height="180" rx="6" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<path d="M195 958 V836 M220 958 V836 M245 958 V836 M270 958 V836 M295 958 V836 M320 958 V836 M345 958 V836 M370 958 V836 M395 958 V836 M420 958 V836 M445 958 V836" stroke="#2A2D2F" stroke-width="2" fill="none"/>
+<rect x="183.0" y="958" width="274.0" height="12" fill="#2A2D2F"/>
+<text x="82.0" y="988" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#6D6E71" text-anchor="start">ヒートシンク</text>
+<rect x="232.0" y="970" width="176" height="34" fill="#2A2D2F"/>
+<text x="320.0" y="993" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">発熱部品（CPU・GPU）</text>
+<circle cx="136" cy="918" r="40" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="2"/>
+<path d="M136 918 m0 -30 c11 5 11 16 0 21 c-11 -5 -11 -16 0 -21" fill="none" stroke="#2A2D2F" stroke-width="2" transform="rotate(0 136 918)"/>
+<path d="M136 918 m0 -30 c11 5 11 16 0 21 c-11 -5 -11 -16 0 -21" fill="none" stroke="#2A2D2F" stroke-width="2" transform="rotate(120 136 918)"/>
+<path d="M136 918 m0 -30 c11 5 11 16 0 21 c-11 -5 -11 -16 0 -21" fill="none" stroke="#2A2D2F" stroke-width="2" transform="rotate(240 136 918)"/>
+<circle cx="136" cy="918" r="6" fill="#2A2D2F"/>
+<text x="136" y="1044" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14" fill="#6D6E71" text-anchor="middle">冷却ファン</text>
+<line x1="44" y1="888" x2="90" y2="888" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="44" y1="950" x2="90" y2="950" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="190" y1="888" x2="544" y2="888" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="190" y1="950" x2="544" y2="950" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="190" y1="919" x2="600" y2="919" stroke="#E6BE00" stroke-width="4" marker-end="url(#ar)"/>
+<text x="560" y="814" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="15" fill="#B8860B" text-anchor="end" font-weight="700">空気を強制的に流す</text>
+<text x="320" y="1126" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#2A2D2F" text-anchor="middle">ファンによって放熱能力を高められます</text>
+<text x="320" y="1150" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="14.5" fill="#6D6E71" text-anchor="middle">ファンの回転音が発生し、可動部があります</text>
+</svg>
