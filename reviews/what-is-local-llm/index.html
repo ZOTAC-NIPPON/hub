@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ローカルLLMとは ― クラウドを使わず手元のPCで大規模言語モデルを動かすという選択肢 | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="ローカルLLMの定義、クラウド型との違い（データの置き場所・通信の要否・コスト・応答の安定性・カスタマイズ性）、できること、動かすために必要なメモリの考え方とよくある誤解を解説する用語解説記事です。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/what-is-local-llm/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ローカルLLMとは ― クラウドを使わず手元のPCで大規模言語モデルを動かすという選択肢">
+<meta property="og:description" content="ローカルLLMの定義とクラウド型との違い、必要なメモリの考え方を解説する用語解説。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/what-is-local-llm/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/what-is-local-llm/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/what-is-local-llm/#article",
+      "headline": "ローカルLLMとは ― クラウドを使わず手元のPCで大規模言語モデルを動かすという選択肢",
+      "description": "ローカルLLMの定義、クラウド型との違い（データの置き場所・通信の要否・コスト・応答の安定性・カスタマイズ性）、できること、動かすために必要なメモリの考え方とよくある誤解を解説する用語解説記事です。",
+      "image": "https://hub.zotac.co.jp/reviews/what-is-local-llm/ogp.jpg",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/what-is-local-llm/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ローカルLLM"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ローカルLLMとは"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ローカルLLMはどのくらいのPCで動かせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "動かせるモデルの規模は、主に使えるメモリ容量で決まります。軽量なモデルや量子化されたモデルであれば、ミドルクラスのGPUや統合GPUでも動作する場合があります。例えば、ZOTACの「EAMAX395C」は統合GPU「Radeon 8060S」を搭載し、公式仕様上、BIOS設定で最大96GBのメモリをグラフィックス用に割り当て可能であり、より大きなモデルを載せやすい構成です。一方、VRAM 16GBに収まるモデルを高速に動かしたい場合は、RTX 5070 TiやRTX 5080など、専用メモリ16GBのディスクリートGPUを搭載したモデルが候補です。実際の速度はモデルや実装によって変わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どのくらいのメモリが必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必要メモリはモデルのパラメータ数と量子化のビット数によって大きく異なります。目安として、100億パラメータ規模のモデルでは、重みの理想的な概算はFP32で約40GB、INT8で約10GB、4ビット量子化で約5GBです。これに推論中のKVキャッシュや作業スペースが加わり、その量は文脈長、モデル構造、実装によって変動します。統合メモリ型のPCでは、BIOS設定でシステムメモリの一部をグラフィックス用に割り当てられる場合もあり、OSなどが使う分も含めて全体の容量を確認する必要があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オフラインでも問題なく使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "モデル、推論ソフトウェア、必要なデータを事前に用意し、外部サービスを必要としない構成であれば、オフラインでも利用できます。モデル自体は推論時に外部と通信しませんが、Web検索連携や外部API呼び出し、認証など、組み合わせるアプリケーションの機能によっては通信が必要になります。完全なオフライン運用が要件の場合は、使用するソフトウェアの通信の有無も確認してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ZOTAC製品でおすすめの選択肢はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用途によって選び方が変わります。VRAM 16GBに収まるモデルを高速に動かしたい場合は、GeForce RTX 5080 16GBとCore Ultra 7 265を搭載した「MAGNUS ONE ULTRA EU275080C」が候補です。より大きなモデルを載せたい場合は、前述の統合メモリ機のようにグラフィックス用に大容量を割り当てられる構成を検討してください。設置場所が限られ、軽量なモデルが中心なら「ZBOX edge MI676」のような小型機も候補になりますが、具体的なメモリ構成と使用モデルの要件確認が必要です。LLMの実用速度はモデルや設定によって変わるため、容量、速度、設置条件を基準に比較してください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .gpuz-pair{display:flex;flex-direction:column;gap:22px;align-items:center}
+  .gpuz-shot{width:100%;max-width:560px}
+  .gpuz-shot img{width:100%;height:auto}
+  .gpuz-label{font-size:13px;font-weight:700;text-align:center;margin-top:6px}
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+  ul.bytes{margin:10px 0 10px 1.2em}
+  ul.bytes li{margin:6px 0}
+  ol.steps{margin:10px 0 10px 1.2em}
+  ol.steps li{margin:6px 0}
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+  .mcards{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0}
+  .mcard{border-top:1px solid var(--line);padding:6px 0 14px}
+  .mcard h3{margin-top:18px}
+  .next-guide{border:1px solid var(--line-strong);padding:24px 26px}
+  .next-guide .ng-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-mid);display:block;margin-bottom:10px}
+  .next-guide h2{font-weight:900;font-size:clamp(18px,2.8vw,21px);line-height:1.45;margin-bottom:6px}
+  .next-guide h2 a{text-decoration:none}
+  .next-guide h2 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px}
+  .next-guide p{font-size:14.5px;color:#3c3f41;margin:6px 0 14px}
+  .next-guide .ng-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--yellow)}
+  .next-guide .ng-link:hover{text-decoration-color:var(--ink)}
+  @media(max-width:640px){.next-guide{padding:20px}}
+</style>
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;border:none;background:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;background:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/what-is-local-llm/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="夜の書斎のデスクで、画面に抽象的な吹き出しを表示したモニターと小型PCを置いたイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Glossary — Local LLM</span>
+        <h1>ローカルLLMとは<span class="h1-sub">クラウドを使わず手元のPCで大規模言語モデルを動かすという選択肢</span></h1>
+      </div>
+    </div>
+
+    <p class="lead">LLMを手元のPCで動かそうとして「CUDA out of memory」のエラーに行き当たったり、同じモデルでも量子化の違いで必要なビデオメモリ（VRAM）が変わる理由が分からなかったりするケースは少なくありません。この記事では、ローカルLLMとは何か、クラウド型と何が違うのか、何ができるのか、そして動かすために必要なメモリの考え方とよくある誤解を順を追って解説します。</p>
+  </section>
+
+<section id="s01">
+    <span class="sec-no">01 / 定義と結論</span>
+    <h2 class="sec">ローカルLLMとは何か</h2>
+    <p>ローカルLLMとは、LLM（大規模言語モデル）を、クラウドサービスに依存せず、ユーザーが所有または管理するコンピュータやサーバー上で動かす運用形態を指します。</p>
+    <p>データを外部サービスに送らずに処理しやすいことや、条件を満たせばオフラインで利用できることが利点で、クラウド型LLMとは異なる用途で役立ちます。ただし実際の安全性は、端末のアクセス制御やログ、連携サービスの運用方法にも左右されます。構築する際には、モデルの規模や計算リソースといった要件を明確にすることが重要です。</p>
+  </section>
+
+<section id="s02">
+    <span class="sec-no">02 / クラウド型との違い</span>
+    <h2 class="sec">クラウド型との違い</h2>
+    <p>ローカルLLMとクラウド型LLM（クラウドベースのLLMサービス）には、用途や導入形態に応じてそれぞれの特徴があります。以下に、代表的な比較ポイントを5項目に絞って対比します。それぞれにメリット・デメリットがあるため、目的や運用環境に応じて最適な選択を行うことが重要です。</p>
+    <figure><picture><source media="(max-width:640px)" srcset="images/fig-cloud-local-mobile.jpg"><img src="images/fig-cloud-local.jpg" alt="クラウド型は送信先のクラウドで、ローカル型は自社管理のPCなどで処理する違い" width="1560" height="826" loading="lazy"></picture><figcaption>画像はイメージです。</figcaption></figure>
+    <div class="tablewrap">
+          <table>
+            <thead><tr><th>比較項目</th><th>クラウド型LLMサービス</th><th>ローカルLLM（自社PC/サーバーで運用）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>データの置き場所</strong></td><td>処理のためにデータがクラウドへ送信される（保管のされ方はサービスによる）</td><td>自社管理のPCやサーバーで処理できる。安全性はアクセス制御や運用方法にも左右される</td></tr>
+              <tr><td><strong>通信の要否</strong></td><td>原則としてインターネット接続が必要</td><td>必要なものを事前に用意し、外部サービスを使わない構成ならオフラインでも運用可能</td></tr>
+              <tr><td><strong>コストの考え方</strong></td><td>サブスクリプション型や利用量課金が一般的</td><td>機器の用意に加え、電力・保守・ライセンスなどがかかる。総費用は利用量や構成による</td></tr>
+              <tr><td><strong>応答の安定性</strong></td><td>回線状況やサービス側の混雑・利用制限によって応答が遅れることがある</td><td>手元の端末で推論すればクラウドとの通信遅延はない。自社サーバーを使う場合は端末との通信に影響され、生成速度はハードウェアなどによる</td></tr>
+              <tr><td><strong>カスタマイズ性</strong></td><td>利用可能なモデルや設定がサービス提供元に依存</td><td>モデルや設定を自社で管理しやすい（対応範囲はモデルやソフトウェアによる）</td></tr>
+            </tbody>
+          </table>
+        </div>
+    <p>クラウド型LLMサービスは、自社でインフラを用意せずに始めやすく、手元のPCには載せられない規模の最新モデルを利用できる点が強みです。特に、小規模な導入やすぐに使い始めたいケースでは有力な選択肢です。一方、データを外部に送りたくない用途や、オフライン運用が要件の環境では、ローカルLLMが候補になります。</p>
+    <p>コスト面では、クラウド型は初期費用を抑えやすい一方、利用量や契約内容によって費用が変わります。ローカル運用では機器の購入費に加え、電力、保守、管理の手間、ライセンスなどを含めて比較する必要があります。既存PCを利用できる場合もあり、総費用がクラウドより低くなるかは利用量や構成によって異なります。</p>
+    <p>応答時間については、クラウド型では回線状況やサービス側の混雑・利用制限の影響を受けます。手元の端末で推論するローカルLLMにはクラウドとの通信遅延がありませんが、自社サーバーを利用する場合は端末との間の通信状況に影響されます。通信が不安定な環境でも応答時間を見通しやすい点は利点ですが、生成速度そのものがクラウドより速いとは限りません。</p>
+    <p>カスタマイズ性については、クラウド型ではサービスが提供する範囲に限られます（ファインチューニング機能を備えるサービスもあります）。ローカルLLMでは、モデルや量子化、推論ソフトウェアの設定を自社で選びやすい一方、対応範囲はモデルやソフトウェアによって異なり、管理も自社で行う必要があります。</p>
+    <p>つまり、クラウド型とローカルLLMはデータの置き場所やコスト構造、通信への依存度などで異なります。次に、ローカルLLMをどのような業務に活用できるか見ていきます。</p>
+  </section>
+
+<section id="s03">
+    <span class="sec-no">03 / できること</span>
+    <h2 class="sec">ローカルLLMでできること</h2>
+    <p>ローカルLLMは、企業や研究機関、開発者などにとって実用的な選択肢となっています。データを外部サービスに送らずに処理しやすいことや、条件を満たせばオフラインで利用できることから、特定の業務や用途ではクラウド型LLMより適したケースがあります。</p>
+    <figure><picture><source media="(max-width:640px)" srcset="images/fig-local-llm-office-mobile.jpg"><img src="images/fig-local-llm-office.jpg" alt="社内検証室の小型PCで社内文書を要約する利用イメージ" width="1560" height="880" loading="lazy"></picture><figcaption>画像はイメージです。</figcaption></figure>
+    <h3>文書処理と情報検索</h3>
+    <p>企業の社内文書や技術文書、契約書、メールアーカイブなどを対象に、要約や情報抽出に使えます。文書検索そのものはLLM単体の機能ではないため、検索・索引付けの仕組みと組み合わせる構成（RAG：検索拡張生成）によって、関連文書を参照した回答を生成します。キーワードの一致に頼る従来の検索では拾いにくい、言い換えや文脈を踏まえた情報の引き出しも可能になります。ただし回答には誤りが含まれる場合があるため、元文書との照合が必要です。</p>
+    <h3>チャットボットの検証とカスタマイズ</h3>
+    <p>カスタマーサポートや社内向けのQAシステムなどに利用されるチャットボットの開発・検証においても、ローカルLLMは有用です。企業独自のデータや業務フローに合わせてモデルをカスタマイズし、特定の用途に最適化したチャットボットを構築することが可能です。外部サービスへの依存を減らせる一方、回答品質や運用の安定性はモデル、データ、システム構成によって変わるため、検証が必要です。</p>
+    <h3>コード生成と開発支援</h3>
+    <p>ソフトウェア開発においても、ローカルLLMはコード生成やデバッグ支援に使えます。コード生成向けのモデルは、求める機能に沿ったコードスニペットの生成やデバッグの補助ができますが、精度はモデルの規模などに依存し、生成コードのレビューとテストは欠かせません。ソースコードを社外のサービスに送信せずに使える点は、非公開のコードを扱う開発現場で特に利点になります。</p>
+    <h3>オフライン環境での運用</h3>
+    <p>モデル、推論ソフトウェア、必要なデータを事前に用意し、外部サービスを必要としない構成であれば、オフラインでも利用できます。例えば、外部接続が制限された工場や研究施設、持ち出しできないデータを扱う調査・分析業務、通信環境の整わない遠隔地での運用などが想定されます。</p>
+    <h3>導入のしやすさ</h3>
+    <p>導入においては、目的や利用シーンに応じて、モデルの選定やハードウェアの構成を検討する必要があります。軽量なモデルや量子化されたバージョンであれば、小型PCでも動作できる場合があります。一方で、大規模なモデルを動かすには、GPUやメモリなどのリソースを十分に確保したマシンが求められます。</p>
+    <p>つまり、ローカルLLMはデータを外部に送りたくない業務や、条件を満たしたオフライン運用で有力な選択肢になります。</p>
+  </section>
+
+<section id="s04">
+    <span class="sec-no">04 / 必要なもの</span>
+    <h2 class="sec">動かすために必要なもの ― メモリの考え方</h2>
+    <p>ローカルLLMを動かすには、モデルのパラメータ数と使用する量子化技術によって、必要なメモリ容量が大きく異なります。大規模言語モデルは数十億から数百億のパラメータを持つため、ビデオメモリ（VRAM）やシステムメモリ（RAM）を多く使います。必要な容量を確保できるかは重要ですが、容量が大きいほど速度が上がるとは限りません。速度はメモリ帯域幅、GPUの計算性能、モデルの配置や実装にも左右されます。</p>
+    <p>まず、<strong>パラメータ数</strong>がメモリ使用量を決定する基本要素です。パラメータ数が多いモデルはより複雑な処理に対応できる可能性がありますが、品質は学習データや学習方法などにも左右され、メモリも多く使います。たとえば、100億パラメータの全重みを32ビット浮動小数点（FP32）で保存すると仮定すると、重みだけで約40GB（100億×4バイト）です。公開モデルの多くは16ビットで配布されており、その場合は約20GBになります。いずれも理想化した概算です。</p>
+    <p>この課題を軽減するため、モデルの重みの表現をFP32からFP16などの16ビットに変えたり、INT8や4ビットなどに<strong>量子化</strong>したりします。たとえば、同じ100億パラメータのモデルでは、重みの理想的な概算はINT8で約10GB、4ビット量子化で約5GBです。実際の使用量は、量子化に付随する情報や形式、実装によって変わります。なお、これらはいずれもモデルの重みだけの容量です。実際の推論では、文脈を保持するKVキャッシュや計算用の作業スペースが別途必要になります。下の図は別の例として、140億パラメータ（14B）のモデルを4ビット量子化（Q4）で動かす場合に、VRAM 16GBがどう使われるかを示した概念図です。KVキャッシュ、作業スペース、空き容量は文脈長、モデル構造、実装によって変動します。</p>
+    <figure><img src="images/fig-vram-concept.svg" alt="14BモデルをQ4で動かす場合のVRAM 16GBの概念図。重みは理想的な概算で約7GB、KVキャッシュ・作業スペース・空き容量は条件により変動" width="800" height="620"><figcaption>（図：VRAMの使われ方。モデルの重み・KVキャッシュ・作業スペースの内訳を示す）</figcaption></figure>
+    <p>ただし、量子化は回答の精度に影響します。現在は学習済みモデルに後から適用する「学習後量子化」が主流で、精度を保つために再トレーニングを併用する方法もあります。ビット数を下げるほど精度は落ちやすく、モデルによっては顕著に低下することもあります。速度への影響もモデルや実装、ハードウェアによって異なります。そのため導入時には、使いたいモデルの量子化済みバージョンについて、公開されている評価結果や利用実績を確認することが重要です。</p>
+    <p>もう一つの重要な要素は、<strong>VRAMとシステムメモリの割り当て方法</strong>です。GPUでLLMを動かす場合、載せられるモデルの大きさは使えるVRAM容量に大きく左右されます。一部のプラットフォームには、システムメモリの一部をグラフィックス用に割り当てる仕組み（統合メモリ／ユニファイドメモリ）もあります。ZOTACの「EAMAX395C」は、公式仕様上、搭載するシステムメモリ128GBのうち、BIOS設定によって最大96GBをグラフィックス用に割り当て可能な構成です。これにより、ディスクリートGPU（独立GPU）のVRAMには収まらない大きさのモデルも載せられるようになります。</p>
+    <p>一般に、統合メモリは大きなモデルを載せやすい一方、同じモデルが収まるならディスクリートGPUのほうが高速な傾向があります。メモリは容量だけでなく帯域幅（データ転送の速さ）も推論速度に影響します。「載せたいモデルの大きさ」と「求める速度」のどちらを優先するかが、構成選びの分かれ目になります。</p>
+    <p>ローカルLLMは、クラウド型に比べて初期コストや運用の手間がかかります。その負担を左右するのが、ここまで見てきたメモリの見積もりです。動かしたいモデルと量子化の設定を先に決めておけば、過不足のないハードウェア構成を選びやすくなります。</p>
+    <p>導入を検討する際には、使用するモデルのパラメータ数や量子化設定、ハードウェアのメモリ構成など、導入環境に応じて最適な設定を検討することが必要です。ZOTACは、ディスクリートGPU搭載機から統合メモリ機まで構成の異なる製品をラインアップしており、用途に合わせて選べます。</p>
+    <p>つまり、まずモデルと量子化を決め、重み以外の容量も含めてメモリを見積もることが重要です。</p>
+  </section>
+
+<section id="s05">
+    <span class="sec-no">05 / よくある誤解</span>
+    <h2 class="sec">よくある誤解</h2>
+    <p>ローカルLLMに関する代表的な誤解を4つ取り上げ、それぞれについて正確な理解を示します。</p>
+    <h3>誤解1：ローカルLLMは「無料で無制限」？</h3>
+    <p>既存PCを利用できる場合もありますが、モデルに見合ったハードウェアと、電力、保守、アップデートなどの運用コストは避けられません。無償で公開されているモデルにも、商用利用の可否などを定めたライセンスがあり、用途によっては利用できない、あるいは別途契約が必要な場合があります。また、利用回数に上限がない点は確かですが、動かせるモデルの規模や応答速度、扱える文脈の長さは手元のハードウェアで決まるため、「無制限」でもありません。総費用がクラウドより低くなるかは、利用量や構成によって異なります。</p>
+    <h3>誤解2：小さなPCでは「何も動かない」？</h3>
+    <p>軽量なモデルや量子化されたモデルであれば、小型PCでもLLMを動かすことは可能です。ただし、動かせるモデルの規模と速度は、搭載するメモリとGPU、推論ソフトウェアによって変わります。ZOTACのZBOX edge MI676やZBOX CI675 nanoのような小型PCを候補にする場合も、具体的なメモリ構成と使用モデルの要件を確認してください。小型PCだからといって「何も動かない」と断定するのは誤りですが、大規模モデルを快適に動かせるわけでもありません。</p>
+    <h3>誤解3：クラウドより「常に高性能」？</h3>
+    <p>ローカルLLMがクラウド型より「常に高性能」であると考えることも誤りです。クラウド型LLMは、手元のPCには載らない規模のモデルを専用ハードウェアで動かしているため、回答の質や処理速度ではクラウド型が上回る場面が多くあります。一方、ネットワーク環境が不安定で、通信に左右されずに使えることが重要な場面や、データを外部に送りたくない場面では、ローカルLLMが適しています。回答の質、速度、通信条件を分けて比較することが重要です。</p>
+    <h3>誤解4：統合メモリの割り当てを変更すれば、メモリそのものを増設したことになる？</h3>
+    <p>統合メモリ型では、BIOSや設定ツールでグラフィックス用に割り当てられるメモリ量を調整できる場合があります。これは「割り当て量の変更」であり、システムメモリの総容量そのものを増やす「増設」とは根本的に異なります。一方、ディスクリートGPUのビデオメモリは基板に実装されており、後から物理的に増設する手段は原則ありません。統合メモリの柔軟性は設定レベルでの調整にとどまり、メモリの物理的拡張を代替するものではありません。システムメモリ自体を増設できるソケット式メモリ搭載機と、オンボードメモリで総量が固定された機種とでは前提が異なります。</p>
+    <figure><picture><source media="(max-width:640px)" srcset="images/fig-memory-allocation-mobile.svg"><img src="images/fig-memory-allocation.svg" alt="統合メモリの割り当て変更では総量は同じで、ソケット式メモリの増設では総量が増える模式図" width="780" height="462" loading="lazy"></picture></figure>
+    <p>これらの誤解を払拭し、ローカルLLMの実際の利点や制限を正しく把握することで、適切な導入や運用が可能になります。ローカルLLMは、クラウド型LLMとは異なるニーズに応える有力な選択肢です。導入を検討する際には、ハードウェアの仕様やソフトウェアの要件を確認し、自社の運用環境に合った構成を選んでください。</p>
+  </section>
+
+<section id="s06">
+    <span class="sec-no">06 / FAQと関連記事</span>
+    <h2 class="sec">FAQと関連記事</h2>
+    <details>
+          <summary>Q1：ローカルLLMはどのくらいのPCで動かせますか？</summary>
+          <div class="a">
+        <p>動かせるモデルの規模は、主に使えるメモリ容量で決まります。軽量なモデルや量子化されたモデルであれば、ミドルクラスのGPUや統合GPUでも動作する場合があります。例えば、ZOTACの「EAMAX395C」は統合GPU「Radeon 8060S」を搭載し、公式仕様上、BIOS設定で最大96GBのメモリをグラフィックス用に割り当て可能であり、より大きなモデルを載せやすい構成です。一方、VRAM 16GBに収まるモデルを高速に動かしたい場合は、RTX 5070 TiやRTX 5080など、専用メモリ16GBのディスクリートGPUを搭載したモデルが候補です。実際の速度はモデルや実装によって変わります。</p>
+    </div></details>
+    <details>
+          <summary>Q2：どのくらいのメモリが必要ですか？</summary>
+          <div class="a">
+        <p>必要メモリはモデルのパラメータ数と量子化のビット数によって大きく異なります。目安として、100億パラメータ規模のモデルでは、重みの理想的な概算はFP32で約40GB、INT8で約10GB、4ビット量子化で約5GBです。これに推論中のKVキャッシュや作業スペースが加わり、その量は文脈長、モデル構造、実装によって変動します。統合メモリ型のPCでは、BIOS設定でシステムメモリの一部をグラフィックス用に割り当てられる場合もあり、OSなどが使う分も含めて全体の容量を確認する必要があります。</p>
+    </div></details>
+    <details>
+          <summary>Q3：オフラインでも問題なく使えますか？</summary>
+          <div class="a">
+        <p>モデル、推論ソフトウェア、必要なデータを事前に用意し、外部サービスを必要としない構成であれば、オフラインでも利用できます。モデル自体は推論時に外部と通信しませんが、Web検索連携や外部API呼び出し、認証など、組み合わせるアプリケーションの機能によっては通信が必要になります。完全なオフライン運用が要件の場合は、使用するソフトウェアの通信の有無も確認してください。</p>
+    </div></details>
+    <details>
+          <summary>Q4：ZOTAC製品でおすすめの選択肢はありますか？</summary>
+          <div class="a">
+        <p>用途によって選び方が変わります。VRAM 16GBに収まるモデルを高速に動かしたい場合は、GeForce RTX 5080 16GBとCore Ultra 7 265を搭載した「MAGNUS ONE ULTRA EU275080C」が候補です。より大きなモデルを載せたい場合は、前述の統合メモリ機のようにグラフィックス用に大容量を割り当てられる構成を検討してください。設置場所が限られ、軽量なモデルが中心なら「ZBOX edge MI676」のような小型機も候補になりますが、具体的なメモリ構成と使用モデルの要件確認が必要です。LLMの実用速度はモデルや設定によって変わるため、容量、速度、設置条件を基準に比較してください。</p>
+    </div></details>
+    <h3>関連記事</h3>
+    <p>ローカルLLM運用に最適なPC選びについては、<a class="txtlink" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">「ローカルAI向けPCの選定ガイド」</a>で詳しく解説しています。製品の仕様の詳細は<a class="txtlink" href="https://hub.zotac.co.jp/catalogs/">カタログ</a>で確認できます。法人導入のご相談は<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/">問い合わせフォーム</a>から受け付けています。</p>
+  </section>
+
+<section class="next-guide" id="next-guide">
+    <span class="ng-label">NEXT GUIDE — 次に読む</span>
+    <h2><a href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">ローカルAI向けPCの選定ガイド</a></h2>
+    <p>ローカルLLMの考え方が分かったら、次はそれを動かすPCの選び方です。選定ガイドでは、VRAMの見積もり方やGPU性能・メモリ・ストレージのバランスの取り方を用途別に解説しています。</p>
+    <a class="ng-link" href="https://hub.zotac.co.jp/reviews/local-ai-pc-selection-guide/">選定ガイドを読む →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>ローカルLLMとは ― クラウドを使わず手元のPCで大規模言語モデルを動かすという選択肢</b></p>
+    <div class="meta">
+      製品仕様: ZOTAC公式仕様・製品カタログをご確認ください
+    </div>
+    <div class="disc">
+      ※ メモリ容量の試算は理想化した概算であり、実際の使用量はモデルや設定、実装により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>

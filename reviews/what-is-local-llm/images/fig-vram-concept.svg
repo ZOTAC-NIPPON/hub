@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" role="img" aria-label="VRAMの使われ方の概念図">
+  <style>
+    .title { font: bold 22px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .subtitle { font: 14px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #6D6E71; }
+    .legend-title { font: bold 14px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .legend-body { font: 13px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .note { font: 12px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #6D6E71; }
+    .seg-label-w { font: bold 19px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #ffffff; }
+    .seg-num-w { font: bold 22px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #ffffff; }
+    .seg-label-d { font: bold 17px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .seg-label-s { font: bold 10px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .seg-label-kv { font: bold 15px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #2A2D2F; }
+    .grow { font: bold 15px "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; fill: #8A6D00; }
+  </style>
+
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#E8E6DF"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#A8A294" stroke-width="3"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="38" class="title">VRAMの使われ方（概念図）</text>
+  <text x="40" y="64" class="subtitle">例：14BモデルをQ4（4ビット量子化）で動かす場合。VRAM 16GBの中身は、3つの使い道と空きに分かれます。</text>
+
+  <!-- VRAM全体の枠（16GB） -->
+  <rect x="40" y="84" width="720" height="168" rx="8" ry="8" fill="none" stroke="#2A2D2F" stroke-width="2"/>
+  <text x="52" y="106" class="legend-title">VRAM（ビデオメモリ）16GB</text>
+  <text x="368" y="106" class="grow">増える</text>
+
+  <!-- 模式的な内訳バー -->
+  <!-- 重み：約7GB＝約44% -->
+  <rect x="52" y="116" width="305" height="116" fill="#3A3D3F"/>
+  <!-- KVキャッシュ：条件により変動 -->
+  <rect x="357" y="116" width="87" height="116" fill="#FFE14D"/>
+  <!-- 作業スペース：条件により変動 -->
+  <rect x="444" y="116" width="44" height="116" fill="url(#hatch)" stroke="#A8A294" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- 空き（余裕）：条件により変動 -->
+  <rect x="488" y="116" width="260" height="116" fill="#F1EFE7" stroke="#A8A294" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- 重みアイコン（ケトルベル） -->
+  <g>
+    <path d="M76,164 a16,10 0 0 1 32,0" fill="none" stroke="#ffffff" stroke-width="6"/>
+    <circle cx="92" cy="184" r="19" fill="#ffffff"/>
+    <circle cx="92" cy="184" r="8" fill="#3A3D3F"/>
+  </g>
+  <text x="126" y="168" class="seg-label-w">モデルの重み</text>
+  <text x="126" y="200" class="seg-num-w">約7GB*</text>
+
+  <!-- KVキャッシュ：吹き出しが大きくなる -->
+  <path d="M366,148 L428,136" stroke="#B8860B" stroke-width="3" marker-end="url(#arrow)"/>
+  <g fill="#ffffff">
+    <rect x="364" y="188" width="14" height="12" rx="5"/>
+    <rect x="382" y="181" width="19" height="17" rx="6"/>
+    <rect x="405" y="172" width="26" height="24" rx="7"/>
+  </g>
+  <g fill="#B8860B">
+    <circle cx="371" cy="194" r="2.5"/>
+    <circle cx="391" cy="189" r="3"/>
+    <circle cx="418" cy="184" r="4"/>
+  </g>
+  <text x="400" y="208" text-anchor="middle" class="seg-label-kv">KV</text>
+  <text x="400" y="226" text-anchor="middle" class="seg-label-kv">キャッシュ</text>
+
+  <!-- 作業スペース -->
+  <text x="466" y="170" text-anchor="middle" class="seg-label-s">作業</text>
+  <text x="466" y="190" text-anchor="middle" class="seg-label-s">スペース</text>
+
+  <!-- 空き（余裕） -->
+  <text x="618" y="170" text-anchor="middle" class="seg-label-d">空き（余裕）</text>
+  <text x="618" y="200" text-anchor="middle" class="seg-label-d">条件により変動</text>
+
+  <text x="40" y="278" class="note">※ バーの幅は模式的です。KVキャッシュ・作業スペース・空き容量は条件により変動します。</text>
+
+  <!-- 凡例・説明 -->
+  <rect x="40" y="302" width="16" height="16" fill="#3A3D3F"/>
+  <text x="66" y="316" class="legend-title">モデルの重み</text>
+  <text x="66" y="338" class="legend-body">モデルのパラメータを保持する領域。大きさは「パラメータ数 × 1パラメータあたりのバイト数」で決まります。</text>
+  <text x="66" y="358" class="legend-body">* 140億 × 約0.5バイト（Q4）＝ 約7GBの理想的な概算。実際は付随情報などで増えます。</text>
+
+  <rect x="40" y="380" width="16" height="16" fill="#FFE14D"/>
+  <text x="66" y="394" class="legend-title">KVキャッシュ</text>
+  <text x="66" y="416" class="legend-body">推論中に生成されるキャッシュデータ。会話や入力を含む文脈（トークン数）が長くなるほど、使う容量が増えます。</text>
+
+  <rect x="40" y="438" width="16" height="16" fill="url(#hatch)" stroke="#A8A294" stroke-width="1"/>
+  <text x="66" y="452" class="legend-title">作業スペース</text>
+  <text x="66" y="474" class="legend-body">計算途中のデータなどを置く領域。重み分ぴったりでは足りず、余裕を見て確保します。</text>
+
+  <rect x="40" y="496" width="16" height="16" fill="#F1EFE7" stroke="#A8A294" stroke-width="1"/>
+  <text x="66" y="510" class="legend-title">空き（余裕）</text>
+  <text x="66" y="532" class="legend-body">まだ使われていない領域。その容量はKVキャッシュや作業スペースの大きさに応じて変わります。</text>
+
+  <text x="40" y="574" class="note">KVキャッシュと作業スペースは、文脈長、モデル構造、実装によって変動します。</text>
+  <text x="40" y="594" class="note">重みの数値は理想化した概算であり、使用量全体や空き容量を示すものではありません。</text>
+</svg>
