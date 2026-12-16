@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>GPU・NPU・CPUのAI推論性能の比べ方 ― TOPSだけでは決まらない理由 | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="GPU・NPU・CPUの役割の違い、TOPSの前提条件（演算精度・スパース性・合算範囲）、生成時間やトークン速度といった実測の物差しを整理し、AI推論性能の比べ方を解説します。実測コラムではSDXL生成時間の既存レビュー実測を紹介します。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="GPU・NPU・CPUのAI推論性能の比べ方 ― TOPSだけでは決まらない理由">
+<meta property="og:description" content="GPU・NPU・CPUの役割分担とTOPSの前提条件、実測の物差しを整理した、AI推論性能の比べ方ガイド。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/#article",
+      "headline": "GPU・NPU・CPUのAI推論性能の比べ方 ― TOPSだけでは決まらない理由",
+      "description": "GPU・NPU・CPUの役割の違い、TOPSの前提条件（演算精度・スパース性・合算範囲）、生成時間やトークン速度といった実測の物差しを整理し、AI推論性能の比べ方を解説します。実測コラムではSDXL生成時間の既存レビュー実測を紹介します。",
+      "image": "https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/ogp.jpg",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/gpu-npu-cpu-ai-performance/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "AI推論性能の比較"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GPU・NPU・CPUのAI推論性能の比べ方"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "TOPSが高いとLLM推論が速くなる？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TOPS（Tera Operations Per Second）は、1秒間に実行できる演算回数を兆単位で表す指標であり、処理装置の演算能力を簡潔に示すものとして使われます。しかし、TOPSが高いからといってLLM（大規模言語モデル）の推論が必ず速くなるとは限りません。公称されるTOPS値は理論上の最大値であり、実際の推論性能にはメモリ容量や帯域、ソフトウェアの最適化、モデルの構造や量子化レベルなど、多くの要因が影響を及ぼすためです。たとえば、利用できるメモリ容量が不足すると、演算能力が高くてもモデルを読み込めない場合があります。また、量子化による精度の変化も推論結果に影響を及ぼすことがあります。したがって、TOPSは比較の補助情報として扱い、実際の用途に合った性能を確認するには、実測や条件の明示されたベンチマークを併せて確認することが重要です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NPUだけでLLMは動く？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "条件付きで動く場合があります。ただし、前処理や制御はCPUが担うため、NPU単独で完結するわけではありません。LLMの推論処理のどこまでをNPUが担当できるかは、NPUの製品仕様、モデルの規模や量子化形式、ソフトウェアの対応状況によって異なります。NPUは推論を主な用途として設計されており、電力効率に優れていますが、LLMを実用的な速度で実行するには、メモリ容量や帯域、モデルの最適化も重要です。動作可能かどうかは製品仕様とソフトウェア環境を確認し、速度や品質については対象製品とモデルを組み合わせた実測で確認する必要があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "統合GPUの位置づけは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "統合GPUは、CPUと統合GPUがシステムメモリを共有し、専用のビデオメモリ（VRAM）を持たない構成が一般的です。NPUを搭載する構成では、NPUも同じシステムメモリを共有する場合があります。メモリの共有によりデータ転送のオーバーヘッドが減る場合がある一方、メモリ帯域や容量を分け合うため、専用VRAMを持つディスクリートGPUと比べて、性能や拡張性に制約が生じる場合があります。統合GPUは、軽量なAI推論やエッジ用途、動画再生などの用途に適しており、用途に応じて十分な性能を発揮する場合もあります。ただし、画像生成や大規模LLMなどでは、共有するメモリ帯域や演算性能が制約になる場合があります。なお、使えるメモリ容量は構成や割り当てにより大きく異なるため、製品ごとの仕様と実測を確認してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "検証機選定で優先順位をつけるべきポイントは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "検証機を選定する際には、まず対象とする用途やモデルを明確にします。LLM推論や画像生成では、必要なメモリ容量や帯域、対応する演算精度、ソフトウェア環境を確認します。GPU・統合GPU・NPUといった処理装置の選定も、用途に応じて行います。たとえば、画像生成や深層学習にはGPUが、低消費電力が求められるエッジでの推論にはNPUが向く場合があります。また、持続性能や発熱管理も考慮する必要があります。特にファンレス設計のデバイスでは、放熱能力の範囲でしか性能を維持できないため、長時間高負荷動作の用途には向かない場合があります。実測値が存在しない場合は、公式仕様の前提条件を確認したうえで、評価機などで自社の用途に近い条件で実測するのが確実です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:none;scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .hl{background:none}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono);text-align:center}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#fff;padding:6px 11px;border-radius:5px;letter-spacing:.02em}
+  .chip b{color:var(--yellow)}
+
+  .tldr{background:var(--bg-subtle);padding:22px 24px;margin:8px 0}
+  .tldr h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);font-family:var(--mono);margin-bottom:12px}
+  .tldr ul{list-style:none}
+  .tldr li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+  .tldr li:first-child{border-top:none}
+  .tldr li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:var(--yellow);border-radius:2px;transform:rotate(45deg)}
+  .num{font-family:var(--mono);font-weight:700}
+
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--ink-mid);font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  strong.key{background:none;padding:0;font-weight:700}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+  .buyrow{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:14px 0 2px}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{background:#f2c800}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#fff;color:var(--ink);font-size:12.5px;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+
+  .tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  .tablewrap table{margin:0;min-width:560px}
+
+  .note{background:var(--bg-subtle);padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+  .note p{margin:8px 0}
+  .note p:first-of-type{margin-top:0}
+  .note p:last-child{margin-bottom:0}
+
+  .column-box{background:var(--bg-subtle);padding:6px 24px 10px;margin:8px 0}
+  .column-box section{border-top:none;padding:30px 0 26px}
+
+  details{border-top:1px solid var(--line);margin:10px 0;background:#fff}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--ink-mid);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+
+
+  .vs-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+  .vs-col{min-width:0}
+  .vs-compare figure{margin:10px 0 0}
+  .vs-compare img{width:100%;height:auto}
+  .vs-title{font-size:19px;margin:0 0 4px}
+  .vs-sub{color:var(--ink-sub,#6D6E71);font-size:13.5px;margin:0}
+  @media(max-width:640px){.vs-compare{grid-template-columns:1fr}}
+  figure{margin:30px 0}
+  figure img{border:none;border-radius:0;box-shadow:none}
+  .wide{width:min(1060px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%)}
+  .wide img{width:100%}
+  .fig-mob{display:none}
+  @media(max-width:640px){.fig-pc{display:none}.fig-mob{display:block}}
+  .fig-center{max-width:440px;margin-left:auto;margin-right:auto}
+  .axis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:30px 0 6px}
+  .axis .ax h3{font-size:16px;margin:10px 0 6px}
+  .axis .ax p{font-size:13.5px;color:#3c3f41;margin:0;line-height:1.7}
+  .axis .ax svg{display:block}
+  @media(max-width:640px){.axis{grid-template-columns:1fr;gap:18px}}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:26px 0}
+  .tile .v{font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.2}
+  .tile .v small{font-size:14px}
+  .tile .c{font-size:12px;color:var(--ink-mid);margin-top:5px;line-height:1.55}
+  .tile{border-top:2px solid var(--ink);padding-top:10px}
+  .condlist{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:14px;margin:20px 0}
+  .condlist dt{font-weight:700}
+  .condlist dd{margin:0;color:#3c3f41}
+  .pcards{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:22px 0}
+  @media(max-width:640px){.pcards{grid-template-columns:1fr}}
+  .pcard .req{font-size:13px;color:var(--ink-mid);margin:12px 0 4px}
+  .pcard .name{font-weight:700;font-size:16.5px;margin:0 0 6px}
+  .pcard .basis{font-size:14px;color:#3c3f41;margin:0;line-height:1.75}
+
+  .hero-visual{position:relative}
+  .hero-visual img{width:100%}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 42px;background:linear-gradient(to top,rgba(18,20,21,.68) 0%,rgba(18,20,21,.30) 52%,rgba(18,20,21,.14) 100%)}
+  .hero-overlay .eyebrow{color:#ececec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero-overlay h1{color:#fff;margin:12px 0 2px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .hero-overlay h1 .h1-sub{color:#f2f2f1}
+  @media(max-width:640px){
+    .hero-visual{min-height:300px}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-overlay{padding:22px 18px}
+    .hero-overlay h1{font-size:26px;word-break:normal}
+    .hero-overlay .eyebrow{font-size:11px}
+  }
+
+
+  .cta-block{background:var(--bg-subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 30px}
+  .cta-block h2{font-weight:900;font-size:clamp(19px,3vw,23px);line-height:1.4;margin-bottom:8px}
+  .cta-block p{font-size:14.5px;color:#3c3f41;margin:8px 0 2px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+  .cta-sub{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;border:1px solid var(--line-strong);letter-spacing:.02em}
+  .cta-sub:hover{border-color:var(--ink)}
+  @media(max-width:640px){.cta-block{padding:26px 20px}}
+</style>
+<style data-chart-css="1">
+
+.chart{margin:20px 0 8px}
+.chart .ttl{font-weight:700;font-size:15px;margin-bottom:3px}
+.chart .unit{font-family:var(--mono);font-size:11.5px;color:var(--ink-mid);margin-bottom:12px}
+.row{display:grid;grid-template-columns:var(--chart-label,176px) 1fr;align-items:center;gap:10px;margin:7px 0}
+.row .lab{font-size:12.5px;text-align:right;color:#3c3f41;line-height:1.25}
+.row .lab small{display:block;color:var(--ink-light);font-size:10px;font-family:var(--mono);margin-top:1px}
+.track{background:var(--bg-soft);border-radius:4px;overflow:hidden;height:32px;position:relative}
+.fill{height:100%;background:linear-gradient(90deg,#3a3e40,#55595b);border-radius:4px;display:flex;align-items:center;justify-content:flex-end;min-width:46px}
+.fill .v{font-family:var(--mono);font-weight:700;font-size:12.5px;color:#fff;padding:0 9px;white-space:nowrap}
+.row.me .fill{background:linear-gradient(90deg,#E6BE00,var(--yellow))}
+.row.me .fill .v{color:var(--dark)}
+.row.me .lab{font-weight:700;color:var(--ink)}
+.fill.fail{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#e3e3e3 6px,#e3e3e3 12px);min-width:0;width:100%!important}
+.fill.fail .v{color:var(--ink-light)}
+
+.row.short .fill{min-width:0;position:relative}
+
+.chart.guide{border:1px solid var(--line);border-radius:8px;padding:30px 34px 26px;background:#fff}
+.chart.guide .ttl{font-size:19px;line-height:1.45;border-left:6px solid var(--yellow);padding-left:12px;margin:0}
+.chart.guide .cond{font-size:13.5px;line-height:1.75;color:#4A4D4F;margin-top:16px}
+.chart.guide .unit{margin:7px 0 26px}
+.chart.guide .row{display:block;margin:0 0 24px}
+.chart.guide .lab{text-align:left;font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.chart.guide .lab small{display:inline;font-size:11.5px;font-weight:400;color:var(--ink-mid);margin:0 0 0 10px}
+.chart.guide .track{height:22px;margin:8px 86px 0 0;overflow:visible}
+.chart.guide .fill{min-width:0;position:relative}
+.chart.guide .fill .v{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);color:var(--ink);font-size:15px;padding:0}
+.chart.guide .src{font-size:12.5px;line-height:1.9;color:var(--ink-mid);margin-top:26px;text-wrap:pretty}
+
+.chart.neutral .fill{background:#2A2D2F}
+
+.chart.guide.compact{padding:24px 28px}
+.chart.guide.compact .ttl{font-size:16px}
+.chart.guide.compact .cond{margin-top:13px}
+.chart.guide.compact .unit{margin-bottom:22px}
+.chart.guide.compact .row{margin-bottom:18px}
+.chart.guide.compact .track{height:18px;margin-top:7px}
+
+@media(max-width:560px){
+  .row{grid-template-columns:var(--chart-label-mobile,126px) 1fr}
+  .row.short .fill .v{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);color:var(--ink);padding:0}
+  .chart.guide{padding:24px 20px}
+  .chart.guide .lab small{display:block;margin:3px 0 0}
+  .chart.guide.compact{padding:22px 20px}
+}
+</style>
+</head>
+<body>
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;border:none;background:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;background:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?from=/reviews/gpu-npu-cpu-ai-performance/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<!-- @partial:header -->
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-visual wide">
+      <img src="images/hero.jpg" alt="AI開発ワークステーションのデスク風景を背景に、MAGNUS ONE ULTRA EU275080C を置いたイメージ" width="1920" height="800">
+      <div class="hero-overlay">
+        <span class="eyebrow">Performance Guide — GPU / NPU / CPU</span>
+        <h1>GPU・NPU・CPUのAI推論性能の比べ方<span class="h1-sub">TOPSだけでは決まらない理由</span></h1>
+      </div>
+    </div>
+
+  </section>
+
+<section id="s01">
+    <span class="sec-no">01 / 結論と定義</span>
+    <h2 class="sec">結論サマリーと定義</h2>
+    <p>AI推論性能を正しく比べるためには、単に数値や仕様を並べるだけでは不十分です。性能の差は、処理装置の特性や、指標の前提条件、用途に応じた実測の結果によって大きく左右されます。特に、GPU・NPU・CPUといった処理装置ごとの役割の違いや、TOPSなどの理論値に含まれる前提条件を理解することが不可欠です。</p>
+    <p>まず、処理装置の役割について整理すると、GPUは並列計算を得意とする大規模演算装置であり、画像生成や大規模言語モデル（LLM）など、計算量の多いタスクに適しています。NPUはAI推論を主な用途として設計されたプロセッサで、電力効率に優れ、対応するモデルや演算ではエッジAIなどの用途に適する場合があります。一方、CPUは汎用性に富み、データの前処理や軽量なLLM推論など、柔軟な制御が求められる場面で活躍します。このように、それぞれの特性に応じて、AI推論における役割が分担されています。</p>
+    <p>次に、指標の条件についても注意が必要です。TOPS（Tera Operations Per Second）は、1秒間に実行可能な演算回数を兆単位で表す指標ですが、精度（INT8／FP16など）やスパース性（重みやデータにゼロが多い性質）、対象とする処理装置の範囲によって数値が変動します。そのため、条件の異なるTOPS値をそのまま比較することは誤解を招くおそれがあります。また、公称されるTOPS値は理論上の最大値であり、実際のアプリケーション性能と一致するとは限りません。したがって、TOPSは比較の補助として用いるべきであり、用途に応じた実測値を併せて検討することが重要です。</p>
+    <p>さらに、実測での性能比較には、用途に応じた物差しが必要です。画像生成であれば生成時間やビデオメモリ（VRAM）の使用量を、LLM推論であればトークン生成速度を比較します。その際は、モデルの規模や量子化形式などの測定条件も確認します。また、メモリの容量や帯域も性能に強く関与しており、特にCPU・統合GPU・NPUがシステムメモリを共有する構成では、その設計に注意が必要です。こうした条件を明確にし、実測値を基に性能を検証することで、信頼性の高い比較が可能になります。</p>
+    <p>総じて、AI推論性能の比較では、処理装置の特性、指標の前提条件、および用途に応じた実測値を総合的に検討することが不可欠です。単なる数値や仕様ではなく、実際の利用シーンでの挙動や持続性能を踏まえた評価が、適切な選定や活用につながります。</p>
+  </section>
+
+<section id="s02">
+    <span class="sec-no">02 / 処理装置の違い</span>
+    <h2 class="sec">3つの処理装置は何が違うか ― 得意な処理と役割分担</h2>
+    <p>AI推論性能を比較するには、まず処理装置の種類とその特性を理解する必要があります。一般的に使われる処理装置は、<strong>GPU（Graphics Processing Unit）</strong>、<strong>NPU（Neural Processing Unit）</strong>、および<strong>CPU（Central Processing Unit）</strong>の3種類に分けられます。これらは、それぞれ設計思想や得意とする処理が異なります。</p>
+    <h3>GPU：並列計算と大規模処理の専門家</h3>
+    <figure><img src="images/fig-gpu-parallel-tiles.webp" alt="GPUの構成イメージ。単体の大きなチップの大半に、同じ形の演算ユニットが規則正しく多数並んでいる" width="1920" height="1280" loading="lazy"><figcaption>画像はイメージです。</figcaption></figure>
+    <p>GPUはもともと画像処理や3Dレンダリングのために開発された装置です。NVIDIAは2006年にCUDAを発表し、GPUをグラフィックス以外の汎用計算にも使いやすくしました。その後、2012年のAlexNetを転機として、深層学習の研究者がGPUを学習に用いて大きな効果を上げたことで、GPUの並列計算がAI処理に適していることが広く実証され、深層学習や画像生成などに広く利用されるようになりました。これを受けて、NVIDIA自身もTensor CoreなどAI向けの機能をハードウェアに組み込み、AI処理への最適化を強めていきました。GPUは多数（製品により数千〜1万以上）のコアを備え、多くの演算を同時に実行できるため、<strong>並列計算</strong>に強く、<strong>大規模なデータ処理</strong>に適しています。</p>
+    <p>AIにおけるGPUの主な用途は、<strong>LLM（大規模言語モデル）の推論・トレーニング、画像生成、動画処理</strong>などです。特に、これらの処理は多くのパラメータとデータを扱うため、GPUの並列性が活かされる傾向があります。ただし、GPUは電力消費が比較的多く、高い性能を発揮するには専用の冷却機構が必要な場合があります。</p>
+    <h3>NPU：推論処理と電力効率</h3>
+    <figure><img src="images/fig-npu-soc-highlight.webp" alt="NPUの構成イメージ。CPUコアや統合GPUと同じチップの中で、推論用の行列演算アレイの領域だけが明るく示されている" width="1920" height="1280" loading="lazy"><figcaption>画像はイメージです。</figcaption></figure>
+    <p>NPUは、<strong>AI推論を主な用途として、電力効率を重視して設計されたプロセッサ</strong>です。対応するモデルや演算では効率よく推論を実行できる場合があり、モバイル端末や組み込み機器など、<strong>低消費電力</strong>が求められる環境で活躍します。リアルタイム推論への適性は、対象モデルやソフトウェアの対応状況、実際の処理速度を確認して判断します。</p>
+    <p>NPUは推論向けのハードウェア構造を持つため、対応するAI演算ではCPUやGPUより高い効率を発揮しやすい設計です（実際の効率はモデルやソフトウェアの対応状況により変わります）。決まった処理を効率よく実行できる一方、応答時間は対象モデルや実行環境によって変わります。</p>
+    <p>ただし、ここで扱うPC・エッジ向けNPUは<strong>トレーニングには不向き</strong>であり、<strong>汎用性が低い</strong>という点が制約になります。そのため、扱うAIモデルがあらかじめ決まっている用途や、学習はクラウド側、推論はエッジ側という役割分担をとる用途に適しています。</p>
+    <h3>CPU：汎用性と制御の担い手</h3>
+    <figure><img src="images/fig-cpu-soc-highlight.webp" alt="CPUの構成イメージ。統合GPUやNPUと同じチップの中で、少数の大きな汎用コアの領域が明るく示されている" width="1920" height="1280" loading="lazy"><figcaption>画像はイメージです。</figcaption></figure>
+    <p>CPUは、コンピュータの中心的な演算装置で、<strong>汎用性</strong>が高く、<strong>制御処理</strong>に優れています。CPUは、<strong>単一のタスクを高速に処理</strong>するという特性を持ち、複数のタスクを切り替えて実行する<strong>マルチタスク処理</strong>にも適しています。このため、OSの動作やアプリケーションの起動、データの前処理など、AI処理の「前段」や「後段」に位置する処理に多く使われます。</p>
+    <p>AIにおけるCPUの役割としては、<strong>軽量なLLMの推論、データの前処理・後処理、モデルのロード・保存、制御処理</strong>などが挙げられます。特に、CPUはモデルの読み込みやメモリへの展開といった、処理の前後にある管理面の作業を担います。なお、CPUで推論する場合はシステムメモリを使うため、搭載メモリの構成に応じて扱えるモデルの大きさが変わります。</p>
+    <p>ただし、CPUはGPUに比べて同時に実行できる演算の数が少ないため、大規模な並列演算を伴うAI処理では、GPUなどを組み合わせた構成が適している場合があります。また、推論向け回路に比べると、同じAI演算での電力効率では不利になる場合があります。CPU単体での推論も可能なため、対象モデルや必要な処理速度に応じて判断します。</p>
+    <h3>まとめ：役割分担を理解する</h3>
+    <div class="tablewrap">
+          <table>
+            <thead><tr><th>装置</th><th>得意な処理</th><th>向く用途</th></tr></thead>
+            <tbody>
+              <tr><td>GPU</td><td>並列計算・大規模演算</td><td>画像生成、LLM、深層学習</td></tr>
+              <tr><td>NPU</td><td>対応する推論処理・電力効率</td><td>エッジAI、リアルタイム推論</td></tr>
+              <tr><td>CPU</td><td>汎用演算・制御</td><td>データ前処理、軽量LLM</td></tr>
+            </tbody>
+          </table>
+        </div>
+    <p>このように、GPU、NPU、CPUはそれぞれ異なる役割を持ちます。AI処理では、用途やソフトウェアの対応状況に応じて、処理装置を単独で使用したり、複数の装置で役割を分担したりします。例えば、画像生成ではGPUが主役となり、軽量なLLM推論ではCPUやNPUが活躍し、データの前処理はCPUが担うなど、用途に応じて最適な装置が選ばれます。</p>
+    <p>したがって、AI推論性能を比較する際には、単に「TOPSがどれだけあるか」だけでなく、<strong>処理装置の役割や特徴、用途との適合性</strong>も考慮することが重要です。次節では、TOPSという指標について詳しく説明します。</p>
+  </section>
+
+<section id="s03">
+    <span class="sec-no">03 / TOPSの前提条件</span>
+    <h2 class="sec">TOPSとは何か、そしてTOPSだけで比べられない理由</h2>
+    <p>TOPS（Tera Operations Per Second）は、AI推論や深層学習などに用いられる処理装置の性能を測るための指標の一つです。文字通り、「1秒間に実行できる演算回数を兆単位で表す」という意味を持ち、1TOPSは1兆回の演算を1秒間で実行できる能力を表します。この指標は、処理装置の並列演算能力を簡潔に示すため、多くの製品仕様や比較資料で採用されています。</p>
+    <p>しかし、TOPSという値をもとに装置の性能を判断する際には、いくつかの重要な条件を理解しておく必要があります。なぜなら、TOPSの数値は、その計算がどのような前提で行われたかによって大きく変動するからです。単純に「TOPSが高い＝性能が良い」として比較を行うと、誤った結論に至る可能性があります。</p>
+    <p>まず、TOPSの計算には「演算精度」という要素が大きく影響します。AI推論では、FP16（半精度浮動小数点）やINT8（8ビット整数）など、異なる数値形式が用いられます。処理装置の理論演算性能は、こうした数値形式によって異なる場合があります。そのため、演算精度の条件が異なる公称値をそのまま比較することはできません。</p>
+    <p>次に、TOPSの計算には「スパース性」の扱いが含まれる場合があります。スパース性とは、モデルの重みやデータにゼロが多い性質を指します。対応するハードウェアでは、所定の条件を満たすデータについて、ゼロに関わる演算を省略できる場合があります（例えばNVIDIAの2:4構造化スパース性では、所定の条件下で、密な演算に対して理論上最大2倍のスループットが示されています）。メーカーがこうした条件を前提としたTOPS値を公称することもあるため、比較の際は、スパース性を前提とした値かどうかを確認する必要があります。</p>
+    <p>また、TOPSの数値がどの処理装置を対象にしているかも製品によって異なります。単体のGPUだけの値もあれば、CPUやNPUまで合算したプラットフォーム全体の値もあり、合算の範囲が違えば数値の意味も変わります。</p>
+    <p>たとえば、EAMAX395Cが搭載するAMD Ryzen AI Max+ 395は、AMDの公称値で、CPU・統合GPU・NPUを含むプラットフォーム全体で最大126 TOPS、NPU単体で最大50 TOPSとされています。同じプロセッサでも、どこまでを合算するかで数値が大きく変わる例です。いずれも理論値であり、比較の際は算出の精度条件も確認する必要があります。</p>
+    <p>さらに、実際の処理性能はメモリ帯域やメモリ容量にも影響を受けるため、TOPSだけでは全体の処理性能を正確に示すことはできません。製品仕様に理論上の最大演算性能として掲載されるTOPS値は、実際のアプリケーションの処理速度を直接示すものではありません。実際の処理ではメモリアクセスの遅延やソフトウェアの効率、データの前処理・後処理のオーバーヘッドなど、多くの要因が性能に影響を及ぼします。そのため、TOPSが高いからといって、アプリケーションの実測性能が良いとは限りません。</p>
+    <p>これらの理由から、TOPSはあくまで「性能の目安」として用いられるべき指標であり、他の要素と合わせて総合的に評価する必要があります。例えば、メモリ帯域や容量、ソフトウェアの最適化、用途別の実測値なども同様に重要です。特に、LLM（大規模言語モデル）の推論では、モデルのサイズや量子化の影響が大きく、TOPS値だけでは性能を正確に把握することは困難です。</p>
+    <p>したがって、AI処理装置の性能比較を行う際には、TOPSの数値に加え、その数値がどのような条件で算出されたのかを確認し、用途に応じた実測値やメモリ設計、ソフトウェア環境などを総合的に評価する必要があります。TOPSは比較の補助として用いられ、最終的な選択には実測に基づいた判断が不可欠です。</p>
+  </section>
+
+<section id="s04">
+    <span class="sec-no">04 / 実測の物差し</span>
+    <h2 class="sec">実測で比べるとはどういうことか ― 生成時間・トークン速度という物差し</h2>
+    <p>AI推論性能の比較に際しては、理論値に加えて、実際のアプリケーションでの動作を反映した「実測値」の重要性が高まっています。これは、AIが扱うタスクが多様であり、単一の指標で性能を測定することが難しいからです。実測では、画像生成の「生成時間」、LLM（大規模言語モデル）の「トークン生成速度」、メモリ使用量（VRAMや統合メモリ）、温度・持続性能といった指標が主に用いられます。それぞれの物差しの読み方と、比較に際しての注意点について解説します。</p>
+    <h3>画像生成の「生成時間」で比較する</h3>
+    <p>画像生成における性能比較では、「生成時間（秒/枚）」が代表的な指標です。これは、あるAIモデル（たとえばStable Diffusion XLなど）が1枚の画像を生成するのにかかった時間を測定し、処理速度を数値化する方法です。生成時間は、GPUの演算性能やメモリ帯域、ソフトウェアの最適化状況などに強く依存します。</p>
+    <p>ただし、生成時間の比較には注意点があります。たとえば、同一のモデルでも量子化の有無やビット数によって、生成に必要なメモリ量や計算精度が変化し、処理時間に影響を及ぼします。また、ハードウェアの冷却や電源の設計によっては、長時間の連続使用での性能低下（スロットリング）が生じる可能性があります。したがって、比較に用いる際は、モデルの種類、解像度、ステップ数、量子化条件、連続生成時の持続性能などを明確にすることが重要です。</p>
+    <h3>LLMの「トークン速度」で比較する</h3>
+    <p>LLMを用いた推論性能の比較では、「トークン生成速度（トークン/秒）」が一般的な指標です。これは、モデルが1秒間に生成できるトークン数を示し、出力の生成速度を比較するための目安となります。トークン生成速度は、モデルのパラメータ数、量子化レベル、ハードウェアの演算精度（FP16／INT8など）、メモリ帯域に強く依存します。なお、モデルの重みを4ビットに量子化していても、実際の演算がすべて4ビットで行われるとは限りません。モデルの量子化形式と、ハードウェアやソフトウェアが対応する演算形式を区別して確認する必要があります。</p>
+    <p>LLMの推論は、特にメモリの扱いにおいて注意が必要です。たとえば、7Bパラメータのモデルでは、重みの容量はFP16で約14GB、Q4量子化では形式によって約4〜5GBが目安です。実際に推論を動かす際は、この重みに加えて、推論中の作業用メモリも必要になります。なお、量子化を進めるほど出力の品質に影響が出る可能性があるため、速度と精度のトレードオフが生じます。また、CPU・統合GPU・NPUがシステムメモリを共有する構成では、メモリ帯域の設計が性能に大きく影響します。</p>
+    <h3>VRAM使用量と帯域の重要性</h3>
+    <p>画像生成やLLM推論では、VRAM（ビデオメモリ）や統合メモリの使用量と帯域が処理性能に直接影響します。VRAMは、GPUがモデルの重みや演算中のデータを置くためのメモリです。VRAM容量が不足すると、実行環境によっては処理速度が低下したり、メモリ不足で処理を続けられなくなったりする場合があります。特にLLMでは、モデルの規模によって、量子化やモデル分割を検討する必要があります。</p>
+    <p>統合メモリ型の構成では、CPUや統合GPU、NPUがシステムメモリを共有する場合があります。こうした構成では、各処理装置が利用できるメモリ容量や、共有するメモリ帯域が推論性能に影響します。一方で、メモリを共有することでデータ転送のオーバーヘッドが減る場合があります。このため、統合メモリの容量と帯域を確認することは、性能評価において不可欠です。</p>
+    <figure><img src="images/fig1-unified-vs-discrete.svg" alt="CPU・統合GPU・NPUがシステムメモリを共有する構成と、ディスクリートGPUが専用VRAMを持つ構成の比較図" width="1240" height="700"><figcaption>メモリの持ち方の違い（概念図）。ディスクリートGPUは専用のVRAMを持ち、図の統合メモリ型ではCPU・統合GPU・NPUがシステムメモリを共有します</figcaption></figure>
+    <h3>温度と持続性能の影響</h3>
+    <p>AI推論は、長時間の連続使用が求められるケースが多く、温度や持続性能の比較も重要です。GPUやNPUは、演算負荷が高いと温度が上昇し、熱設計に応じて性能が低下（スロットリング）する可能性があります。ファンレス設計のデバイスでは特に、放熱能力の限界が持続性能に影響します。</p>
+    <p>また、持続性能は電源設計や冷却方式にも影響を受けます。同じGPUでも、冷却方式や電源供給の設計が異なると、長時間の連続使用時の性能に差が生じます。したがって、推論性能を比較する際には、温度特性や持続性能も含めて総合的に評価することが求められます。</p>
+    <h3>結論：実測比較は条件を明確にすることが鍵</h3>
+    <p>実測を用いたAI推論性能の比較では、単に数値を並べるのではなく、その背景となる条件（モデルの種類、量子化レベル、メモリ容量、持続性能など）を明確にすることが重要です。特にLLMの推論は、条件によって性能が大きく変化するため、実測値を比較する際は、同じ条件で測定されたデータを用いる必要があります。実測値は用途に合った性能評価の軸であり、理論値はその補助として併せて見るべきものです。</p>
+  </section>
+
+<section id="s05">
+    <span class="sec-no">05 / チェックリスト</span>
+    <h2 class="sec">比べ方の実務チェックリストと、関連レビューへの案内</h2>
+    <p>AI推論性能を正確に比較するには、単にTOPSや仕様表の数値を並べるだけでは不十分です。それぞれの指標がどういった条件下で意味を持ち、どの用途で適しているかを理解した上で、実測値との整合性を確認することが重要です。以下に、実務的な比較で押さえておくべきポイントを整理します。</p>
+    <h3>TOPSの算出条件を確認する</h3>
+    <p>公称TOPS値を比較する際は、演算精度は何か、スパース性を前提とした値か、単体の処理装置の値か複数の処理装置を合算した値かを確認します。これらの条件が異なる場合、公称TOPS値をそのまま比較することはできません。同じ処理装置でも、FP16やINT8などの演算精度によって、公称される理論演算性能が異なる場合があります。ただし、これは装置側の演算精度ごとの理論値の違いであり、モデルを4bitに量子化すれば自動的に速くなるという意味ではありません。実際の推論性能や出力品質への影響も考慮する必要があります。</p>
+    <p>したがって、算出条件を確認せず比較すると、誤った結論に至る可能性があります。</p>
+    <h3>メモリ容量と帯域を確認する</h3>
+    <p>AI推論では、メモリに展開したモデルパラメータへのアクセス速度が性能に影響します。ディスクリートGPUではVRAMが専用に確保されていますが、CPU・統合GPU・NPUがシステムメモリを共有する構成では、メモリ容量や帯域の設計が性能に大きな影響を与えます。</p>
+    <p>特にLLMでは、モデルサイズと量子化レベルによって必要なメモリが大きく変化します。04節で挙げた例のとおり、7Bモデルの重みはFP16で約14GB、Q4では形式によって約4〜5GBが目安ですが、量子化を進めると出力品質に影響が出る場合もあります。</p>
+    <h3>実測値の有無と測定条件を確認する</h3>
+    <p>公称されるTOPS値はあくまで設計上の最大値であり、実際のアプリケーション性能とは一致しない場合があります。そのため、実際にどの用途でどれだけの性能が出ているかを確認するため、実測値の有無と測定条件をチェックすることが重要です。</p>
+    <p>実測値の測定条件が明確に記載されていない場合は、比較の信頼性が下がります。たとえば、LLM推論では「モデルの種類」「量子化レベル」「トークン数」などの条件が、性能に大きな影響を与えます。</p>
+    <h3>モデルや用途に合った指標を選ぶ</h3>
+    <p>用途によって、性能を評価する指標も異なります。画像生成では生成時間やVRAM使用量が重要です。動画処理では持続性能や消費電力が焦点となるなど、目的に応じた指標の選定が不可欠です。</p>
+    <p>また、エッジAIでは「リアルタイム推論」「低電力」「連続動作の安定性」が重視されるため、単にTOPSが高いだけでは評価が不十分です。</p>
+    <h3>用途別の優先順位の考え方</h3>
+    <ul>
+          <li><strong>LLM推論</strong>：メモリ容量・帯域、量子化の選択肢、ソフトウェアの対応、トークン生成速度</li>
+          <li><strong>画像生成</strong>：GPU性能、VRAM使用量、生成時間</li>
+          <li><strong>動画処理</strong>：持続性能、電力消費、連続動作の安定性</li>
+          <li><strong>エッジAI</strong>：電力効率、リアルタイム性、メモリ管理の柔軟性</li>
+        </ul>
+    <h3>関連レビュー記事のご案内</h3>
+    <p>上記のような比べ方で執筆された実測レビュー記事は、MAGNUSシリーズ（<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-one-ultra-rtx-5080/">EU275080C</a>／<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-one-rtx-5070-ti/">EU27507TC</a>／<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-en-rtx-5060-ti/">EN275060TC</a>）、<a class="txtlink" href="https://hub.zotac.co.jp/reviews/magnus-eamax-ryzen-ai-max-395/">EAMAX395C</a>、<a class="txtlink" href="https://hub.zotac.co.jp/reviews/edge-mi676-mi656/">ZBOX edge MI676</a>などの製品レビューで確認できます。用途に応じた性能比較を検討する際には、ぜひご参照ください。</p>
+    <p>なお、法人で導入前に実機を試したい場合は、<a class="txtlink" href="https://zotac.co.jp/product-biz-inquiry/">評価機貸出</a>をご利用いただけます。</p>
+  </section>
+
+<section id="s06">
+    <span class="sec-no">06 / FAQ</span>
+    <h2 class="sec">FAQ</h2>
+    <details>
+          <summary>Q1：TOPSが高いとLLM推論が速くなる？</summary>
+          <div class="a">
+        <p>TOPS（Tera Operations Per Second）は、1秒間に実行できる演算回数を兆単位で表す指標であり、処理装置の演算能力を簡潔に示すものとして使われます。しかし、TOPSが高いからといってLLM（大規模言語モデル）の推論が必ず速くなるとは限りません。公称されるTOPS値は理論上の最大値であり、実際の推論性能にはメモリ容量や帯域、ソフトウェアの最適化、モデルの構造や量子化レベルなど、多くの要因が影響を及ぼすためです。たとえば、利用できるメモリ容量が不足すると、演算能力が高くてもモデルを読み込めない場合があります。また、量子化による精度の変化も推論結果に影響を及ぼすことがあります。したがって、TOPSは比較の補助情報として扱い、実際の用途に合った性能を確認するには、実測や条件の明示されたベンチマークを併せて確認することが重要です。</p>
+    </div></details>
+    <details>
+          <summary>Q2：NPUだけでLLMは動く？</summary>
+          <div class="a">
+        <p>条件付きで動く場合があります。ただし、前処理や制御はCPUが担うため、NPU単独で完結するわけではありません。LLMの推論処理のどこまでをNPUが担当できるかは、NPUの製品仕様、モデルの規模や量子化形式、ソフトウェアの対応状況によって異なります。NPUは推論を主な用途として設計されており、電力効率に優れていますが、LLMを実用的な速度で実行するには、メモリ容量や帯域、モデルの最適化も重要です。動作可能かどうかは製品仕様とソフトウェア環境を確認し、速度や品質については対象製品とモデルを組み合わせた実測で確認する必要があります。</p>
+    </div></details>
+    <details>
+          <summary>Q3：統合GPUの位置づけは？</summary>
+          <div class="a">
+        <p>統合GPUは、CPUと統合GPUがシステムメモリを共有し、専用のビデオメモリ（VRAM）を持たない構成が一般的です。NPUを搭載する構成では、NPUも同じシステムメモリを共有する場合があります。メモリの共有によりデータ転送のオーバーヘッドが減る場合がある一方、メモリ帯域や容量を分け合うため、専用VRAMを持つディスクリートGPUと比べて、性能や拡張性に制約が生じる場合があります。統合GPUは、軽量なAI推論やエッジ用途、動画再生などの用途に適しており、用途に応じて十分な性能を発揮する場合もあります。ただし、画像生成や大規模LLMなどでは、共有するメモリ帯域や演算性能が制約になる場合があります。なお、使えるメモリ容量は構成や割り当てにより大きく異なるため、製品ごとの仕様と実測を確認してください。</p>
+    </div></details>
+    <details>
+          <summary>Q4：検証機選定で優先順位をつけるべきポイントは？</summary>
+          <div class="a">
+        <p>検証機を選定する際には、まず対象とする用途やモデルを明確にします。LLM推論や画像生成では、必要なメモリ容量や帯域、対応する演算精度、ソフトウェア環境を確認します。GPU・統合GPU・NPUといった処理装置の選定も、用途に応じて行います。たとえば、画像生成や深層学習にはGPUが、低消費電力が求められるエッジでの推論にはNPUが向く場合があります。また、持続性能や発熱管理も考慮する必要があります。特にファンレス設計のデバイスでは、放熱能力の範囲でしか性能を維持できないため、長時間高負荷動作の用途には向かない場合があります。実測値が存在しない場合は、公式仕様の前提条件を確認したうえで、評価機などで自社の用途に近い条件で実測するのが確実です。</p>
+    </div></details>
+  </section>
+
+<section id="s07">
+    <span class="sec-no">07 / コラム</span>
+    <h2 class="sec">コラム：既存レビューのSDXL生成時間をどう読むか</h2>
+    <p>このコラムの実測は、ZOTAC NIPPON HUBの既存レビュー記事での測定（2026年6〜7月時点）に基づく参考値です。測定条件の詳細は各レビュー記事を参照してください。</p>
+    <p>画像生成では、1枚の画像を生成するのにかかった時間が、実際の処理速度を確認するための指標になります。ここでは、既存レビューで測定したSDXL（Stable Diffusion XL）の生成時間を例に、製品ごとの実測値と測定条件の読み方を紹介します。生成時間には、GPU以外の構成やソフトウェア環境も影響するため、モデルのバージョン、解像度、ステップ数など、条件を併せて確認する必要があります。</p>
+    <p>ZOTAC製品の一部で測定されたSDXL生成時間を見てみましょう。</p>
+    <div class="chart guide neutral" data-chart-id="a3-sdxl" data-metric="comfyui_sdxl">
+      <div class="ttl">SDXL生成時間</div>
+      <div class="cond">既存レビューの実測／ComfyUI・1024×1024・30ステップ／3機種ともVRAM 16GB</div>
+      <div class="unit">1枚の生成時間（秒）／ 棒が短いほど速い</div>
+      <div class="row" data-machine-id="zbox-rtx5080-265"><div class="lab">MAGNUS ONE ULTRA EU275080C<small>GeForce RTX 5080</small></div><div class="track"><div class="fill" style="width:50.0%"><span class="v">6.04秒</span></div></div></div>
+      <div class="row" data-machine-id="zbox-rtx5070ti-265"><div class="lab">MAGNUS ONE EU27507TC<small>GeForce RTX 5070 Ti</small></div><div class="track"><div class="fill" style="width:58.5%"><span class="v">7.07秒</span></div></div></div>
+      <div class="row" data-machine-id="zbox-rtx5060ti-255hx"><div class="lab">MAGNUS EN275060TC<small>GeForce RTX 5060 Ti</small></div><div class="track"><div class="fill" style="width:100%"><span class="v">12.08秒</span></div></div></div>
+      <div class="src">各既存レビュー環境での参考値です。ソフトウェアの版数など、全条件をそろえた比較実験ではありません。</div>
+    </div>
+    <p>MAGNUS ONE ULTRA EU275080Cは、GeForce RTX 5080（VRAM 16GB）搭載モデルで、ComfyUIによるSDXL画像（1024×1024、30ステップ）の生成に6.04秒を要しました。別の測定であるVRAM使用量は、Hires.Fix（1024→1536）の連続生成中にピーク時13.2GBに達しました。</p>
+    <p>RTX 5070 Ti（VRAM 16GB）搭載のMAGNUS ONE EU27507TCでは、ComfyUIによるSDXL生成（1024×1024、30ステップ）に7.07秒を要しました。別の測定であるVRAM使用量は、高解像度生成の連続実行中で約13.8GBでした（測定条件がEU275080CのHires.Fixピークと同一とは限らないため、直接の比較はできません）。</p>
+    <p>RTX 5060 Ti（VRAM 16GB）を搭載するMAGNUS EN275060TCでは、ComfyUIによるSDXL生成（1024×1024、30ステップ）に12.08秒を要しました。</p>
+    <p>3機種はいずれもVRAM 16GBですが、上記のSDXL生成時間には機種ごとに差がありました。ただし、ソフトウェアの版数など、すべての条件をそろえた比較実験ではありません。測定されるのはあくまでその時点での画像生成性能であり、この結果からGPU単体の演算性能、NPUやLLMの性能、TOPSとの相関までを判断することはできません。</p>
+    <p>今回の生成時間は、各レビューの測定環境における画像生成性能の参考値です。画像生成用途で製品を選ぶ際は、生成時間に加えて、メモリ使用量やGPU温度、連続生成時の安定性も確認してください。</p>
+  </section>
+
+<section class="cta-block" id="cta-biz">
+    <h2>法人導入のご相談</h2>
+    <p>AI推論性能の比べ方や検証機の選定についてのご相談は、法人向けのお問い合わせ窓口で受け付けています。導入前に実機で使用感を確認したい場合は、評価機の貸出もご利用いただけます。各製品の詳しい仕様は、製品カタログでご確認ください。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://zotac.co.jp/product-biz-inquiry/">お問い合わせフォーム</a>
+      <a class="cta-sub" href="/catalogs/">製品カタログ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><b>GPU・NPU・CPUのAI推論性能の比べ方 ― TOPSだけでは決まらない理由</b></p>
+    <div class="meta">
+      実測コラムの数値出典: hub既存レビュー記事（EU275080C／EU27507TC／EN275060TC）／ 測定時期: 2026年6〜7月時点 ／ 126 TOPS: AMD公式製品ページ（Ryzen AI Max+ 395）
+    </div>
+    <div class="disc">
+      ※ 実測コラムに掲載の数値は、出典のレビュー記事のテスト構成・計測環境での実測値であり、構成や条件により変動します。
+      製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<!-- @partial:analytics（publish が ③ 側で挿入する。draft には計測タグを書かない） -->
+</body>
+</html>

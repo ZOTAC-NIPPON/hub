@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" role="img" aria-label="統合メモリ型とディスクリートGPU型の概念図">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2A2D2F"/></marker><marker id="arY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/></marker></defs>
+<rect width="1240" height="700" fill="#FFFFFF"/>
+<text x="40" y="48" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="24" fill="#2A2D2F" font-weight="700" text-anchor="start">メモリの持ち方の違い（概念図）</text>
+<text x="40" y="76" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="14" fill="#6D6E71" text-anchor="start">統合メモリ型は「1つのメモリを分け合う」、ディスクリート型は「GPU専用のメモリを持つ」</text>
+<rect x="40" y="104" width="560" height="452" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="40" y="104" width="560" height="46" rx="10" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<rect x="40" y="127" width="560" height="23" rx="0" fill="#2A2D2F" stroke="none" stroke-width="1"/>
+<text x="64" y="134" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">統合メモリ型（ユニファイドメモリ）</text>
+<text x="576" y="134" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13" fill="#FFD400" font-weight="700" text-anchor="end">SoC</text>
+<rect x="68" y="174" width="504" height="196" rx="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="1.5"/>
+<text x="84" y="200" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12.5" fill="#6D6E71" font-weight="700" text-anchor="start">1つのチップ（SoC）</text>
+<rect x="76.0" y="218" width="152" height="84" rx="6" fill="#F4F4F3" stroke="#3A3D3F" stroke-width="1.5"/>
+<rect x="76.0" y="218" width="152" height="8" rx="4" fill="#3A3D3F" stroke="none" stroke-width="1"/>
+<text x="152.0" y="256" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="19" fill="#2A2D2F" font-weight="700" text-anchor="middle">CPU</text>
+<text x="152.0" y="280" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">汎用計算</text>
+<rect x="244.0" y="218" width="152" height="84" rx="6" fill="#F4F4F3" stroke="#8A6D00" stroke-width="1.5"/>
+<rect x="244.0" y="218" width="152" height="8" rx="4" fill="#8A6D00" stroke="none" stroke-width="1"/>
+<text x="320.0" y="256" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="19" fill="#2A2D2F" font-weight="700" text-anchor="middle">統合GPU</text>
+<text x="320.0" y="280" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">グラフィックス／AI計算</text>
+<rect x="412.0" y="218" width="152" height="84" rx="6" fill="#F4F4F3" stroke="#6D6E71" stroke-width="1.5"/>
+<rect x="412.0" y="218" width="152" height="8" rx="4" fill="#6D6E71" stroke="none" stroke-width="1"/>
+<text x="488.0" y="256" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="19" fill="#2A2D2F" font-weight="700" text-anchor="middle">NPU</text>
+<text x="488.0" y="280" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">AI推論向け</text>
+<line x1="152.0" y1="302" x2="152.0" y2="422" stroke="#2A2D2F" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="320.0" y1="302" x2="320.0" y2="422" stroke="#2A2D2F" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="488.0" y1="302" x2="488.0" y2="422" stroke="#2A2D2F" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<rect x="68" y="422" width="504" height="74" rx="8" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="320.0" y="454" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#2A2D2F" font-weight="700" text-anchor="middle">共有メモリ（システムメモリ）</text>
+<text x="320.0" y="478" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12.5" fill="#5c4a00" text-anchor="middle">CPU・統合GPU・NPUが、同じメモリを共有する</text>
+<circle cx="50" cy="585" r="6" fill="#FFD400"/>
+<text x="68" y="590" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13.5" fill="#2A2D2F" text-anchor="start">データのコピーを減らせる場合がある</text>
+<text x="68" y="616" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13.5" fill="#6D6E71" text-anchor="start">△ 帯域を共有するため、同時使用時に競合する場合がある</text>
+<text x="68" y="642" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13.5" fill="#6D6E71" text-anchor="start">△ グラフィックス用に使える量は、全体からの割り当てで決まる</text>
+<rect x="640" y="104" width="560" height="452" rx="10" fill="#FAFAF8" stroke="#C9CACB" stroke-width="1.5"/>
+<rect x="640" y="104" width="560" height="46" rx="10" fill="#FFFFFF" stroke="#C9CACB" stroke-width="0"/>
+<rect x="640" y="104" width="560" height="46" rx="10" fill="none" stroke="#2A2D2F" stroke-width="1.5"/>
+<rect x="640" y="127" width="560" height="23" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="640" y1="150" x2="1200" y2="150" stroke="#2A2D2F" stroke-width="1.5"/>
+<text x="664" y="134" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#2A2D2F" font-weight="700" text-anchor="start">ディスクリートGPU型</text>
+<text x="1176" y="134" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13" fill="#6D6E71" font-weight="700" text-anchor="end">CPU ＋ ディスクリートGPU</text>
+<rect x="668" y="174" width="218" height="196" rx="8" fill="#FFFFFF" stroke="#2A2D2F" stroke-width="1.5"/>
+<text x="684" y="200" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12.5" fill="#6D6E71" font-weight="700" text-anchor="start">CPU側</text>
+<rect x="686" y="214" width="182" height="56" rx="6" fill="#F4F4F3" stroke="#3A3D3F" stroke-width="1.5"/>
+<text x="777.0" y="240" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#2A2D2F" font-weight="700" text-anchor="middle">CPU</text>
+<text x="777.0" y="260" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">汎用計算</text>
+<rect x="686" y="284" width="182" height="62" rx="6" fill="#EDEEF0" stroke="#6D6E71" stroke-width="1.5"/>
+<text x="777.0" y="311" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="14.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">システムメモリ</text>
+<text x="777.0" y="332" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">OSやアプリの作業場所</text>
+<rect x="954" y="174" width="218" height="196" rx="8" fill="#FFFFFF" stroke="#8A6D00" stroke-width="1.5"/>
+<text x="970" y="200" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12.5" fill="#8A6D00" font-weight="700" text-anchor="start">ディスクリートGPU</text>
+<rect x="972" y="214" width="182" height="56" rx="6" fill="#FFF6CC" stroke="#8A6D00" stroke-width="1.5"/>
+<text x="1063.0" y="240" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#2A2D2F" font-weight="700" text-anchor="middle">GPU</text>
+<text x="1063.0" y="260" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#6D6E71" text-anchor="middle">グラフィックス／AI計算</text>
+<rect x="972" y="284" width="182" height="62" rx="6" fill="#FFE14D" stroke="#B8860B" stroke-width="1.5"/>
+<text x="1063.0" y="311" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="14.5" fill="#2A2D2F" font-weight="700" text-anchor="middle">VRAM（ビデオメモリ）</text>
+<text x="1063.0" y="332" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="11.5" fill="#5c4a00" text-anchor="middle">主にGPUが使うメモリ</text>
+<line x1="1063.0" y1="270" x2="1063.0" y2="284" stroke="#8A6D00" stroke-width="5"/>
+<line x1="894" y1="302" x2="946" y2="302" stroke="#B8860B" stroke-width="2.5" marker-end="url(#arY)"/>
+<line x1="946" y1="328" x2="894" y2="328" stroke="#B8860B" stroke-width="2.5" marker-end="url(#arY)"/>
+<text x="920.0" y="242" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12" fill="#8A6D00" font-weight="700" text-anchor="middle">データを</text>
+<text x="920.0" y="260" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12" fill="#8A6D00" font-weight="700" text-anchor="middle">コピーして</text>
+<text x="920.0" y="278" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12" fill="#8A6D00" font-weight="700" text-anchor="middle">転送</text>
+<rect x="668" y="422" width="504" height="74" rx="8" fill="#EDEEF0" stroke="#6D6E71" stroke-width="1.5"/>
+<text x="920.0" y="454" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="17" fill="#2A2D2F" font-weight="700" text-anchor="middle">メモリは2か所に分かれる</text>
+<text x="920.0" y="478" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12.5" fill="#55585A" text-anchor="middle">システムメモリとVRAMは別々で、使うデータはVRAM側に置く</text>
+<circle cx="650" cy="585" r="6" fill="#FFD400"/>
+<text x="668" y="590" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13.5" fill="#2A2D2F" text-anchor="start">GPUはシステムメモリとは別に専用VRAMの帯域を利用</text>
+<text x="668" y="616" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="13.5" fill="#6D6E71" text-anchor="start">△ VRAMへのデータ転送が必要になる場合がある</text>
+<text x="40" y="682" font-family='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif' font-size="12" fill="#9A9C9E" text-anchor="start">※ 概念図です。実際の接続や割り当ての仕組みは製品によって異なります。</text>
+</svg>
