@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<title>ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方 | ZOTAC NIPPON</title>
+<title>ビデオメモリ（VRAM）とは ― RAMとの違い、不足するとどうなるか、容量の目安 | ZOTAC NIPPON</title>
 <!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
 <script>
@@ -22,12 +22,12 @@
   })(window, document, "clarity", "script", "wk7j63hn3o");
 </script>
 <!-- @partial:analytics END -->
-<meta name="description" content="ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、LLM・画像生成で必要な容量をどう見積もるかを整理します。モデルの重み、KVキャッシュ、量子化の考え方と、よくある誤解、FAQまで。">
+<meta name="description" content="ビデオメモリ（VRAM）とは、GPU専用のメモリです。RAM（システムメモリ）との違い、不足すると起きること、8GBと16GBの違いや用途別の容量の目安、後から増設できるのかまでを整理します。LLM・画像生成で必要な容量を見積もる考え方も扱います。">
 <link rel="canonical" href="https://hub.zotac.co.jp/reviews/what-is-vram/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
-<meta property="og:title" content="ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方">
-<meta property="og:description" content="ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、必要な容量をどう見積もるかを整理します。">
+<meta property="og:title" content="ビデオメモリ（VRAM）とは ― RAMとの違い、不足するとどうなるか、容量の目安">
+<meta property="og:description" content="ビデオメモリ（VRAM）とは、GPU専用のメモリです。RAM（システムメモリ）との違い、不足すると起きること、8GBと16GBの違いや用途別の容量の目安、後から増設できるのかまでを整理します。LLM・画像生成で必要な容量を見積もる考え方も扱います。">
 <meta property="og:image" content="https://hub.zotac.co.jp/reviews/what-is-vram/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -65,11 +65,11 @@
     {
       "@type": ["Article", "TechArticle"],
       "@id": "https://hub.zotac.co.jp/reviews/what-is-vram/#article",
-      "headline": "ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方",
-      "description": "ビデオメモリ（VRAM）とは何か、何にどれだけ使われるのか、LLM・画像生成で必要な容量をどう見積もるかを整理します。",
+      "headline": "ビデオメモリ（VRAM）とは ― RAMとの違い、不足するとどうなるか、容量の目安",
+      "description": "ビデオメモリ（VRAM）とは、GPU専用のメモリです。RAM（システムメモリ）との違い、不足すると起きること、8GBと16GBの違いや用途別の容量の目安、後から増設できるのかまでを整理します。LLM・画像生成で必要な容量を見積もる考え方も扱います。",
       "image": "https://hub.zotac.co.jp/reviews/what-is-vram/ogp.jpg",
       "datePublished": "2026-12-03",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-21",
       "author": {"@id": "https://zotac.co.jp/#organization"},
       "publisher": {"@id": "https://zotac.co.jp/#organization"},
       "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hub.zotac.co.jp/reviews/what-is-vram/"},
@@ -323,7 +323,7 @@
       <img src="images/hero.jpg" alt="デスク上のPCとモニターにAI実行画面の雰囲気を表示したイメージ（製品カットなし）" width="1920" height="800">
       <div class="hero-overlay">
         <span class="eyebrow">Glossary — VRAM</span>
-        <h1>ビデオメモリ（VRAM）とは<span class="h1-sub">LLM・画像生成で必要な容量の考え方</span></h1>
+        <h1>ビデオメモリ（VRAM）とは<span class="h1-sub">RAMとの違い、不足するとどうなるか、容量の目安</span></h1>
       </div>
     </div>
     <p class="lead">「7Bのモデルを読み込んだら、メモリ不足で止まった」「VRAM 8GBでは、どこまで動くのか」――ローカルAIを始めた人が最初にぶつかりやすいのが、このビデオメモリ（VRAM）の容量の問題です。この記事では、VRAMとは何か、何にどれだけ使われるのか、自分の用途に必要な容量をどう見積もるかを順に整理します。</p>
@@ -500,7 +500,7 @@
 
 <footer>
   <div class="inner">
-    <p><b>ビデオメモリ（VRAM）とは ― LLM・画像生成で必要な容量の考え方</b></p>
+    <p><b>ビデオメモリ（VRAM）とは ― RAMとの違い、不足するとどうなるか、容量の目安</b></p>
     <div class="disc">
       ※ 本記事の容量の目安は計算式に基づく概算であり、モデルや使い方により変動します。
       製品仕様は予告なく変更される場合があります。最新の仕様は製品カタログ・公式製品ページをご確認ください。
