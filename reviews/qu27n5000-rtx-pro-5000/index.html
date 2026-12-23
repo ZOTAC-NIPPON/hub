@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZOTAC ZBOX Q QU27N5000 ミニPCレビュー｜RTX PRO 5000 24GB / Core Ultra 7 255HX 実測ベンチマーク | ZOTAC NIPPON</title>
+<!-- @partial:analytics START — 編集は _partials/analytics.html、反映は python _partials/inject.py -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5X4CC48YH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5X4CC48YH', { 'anonymize_ip': true });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wk7j63hn3o");
+</script>
+<!-- @partial:analytics END -->
+<meta name="description" content="NVIDIA RTX PRO 5000 Embedded（VRAM 24GB）と Core Ultra 7 255HX を約3.02L 筐体に収めたワークステーション向けミニPC「ZBOX Q QU27N5000」を実測。3DMark・Cinebench・Blender・Procyon・ComfyUI のベンチマークから、同じ2026年12月の計測世代で測り直した RTX 5080 機 EU275080C・RTX 5060 Ti 機 EN275060TC との差、24GB VRAM が効く画像生成・レンダリング、そして約150W の電力枠での温度を中立に検証します。">
+<link rel="canonical" href="https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:title" content="ZOTAC ZBOX Q QU27N5000 ベンチマークレビュー（RTX PRO 5000 24GB / Core Ultra 7 255HX）">
+<meta property="og:description" content="実測ベンチで見る、RTX PRO 5000 24GB×Core Ultra 7 255HX の約3.02L ワークステーション。レンダリングと画像生成で RTX 5080 機に肉薄する実力を検証。">
+<meta property="og:image" content="https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/ogp.jpg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/">
+<meta property="og:site_name" content="ZOTAC NIPPON">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zotac.co.jp/#organization",
+      "name": "ZOTAC NIPPON",
+      "alternateName": [
+        "株式会社ゾタック日本",
+        "ZOTAC Japan"
+      ],
+      "legalName": "ZOTAC Nippon Co., Ltd.",
+      "url": "https://zotac.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hub.zotac.co.jp/assets/zotac_logo.svg",
+        "width": 600,
+        "height": 60
+      },
+      "sameAs": [
+        "https://www.zotac.com/jp/",
+        "https://x.com/ZOTAC_JAPAN",
+        "https://www.youtube.com/@ZOTACJAPAN"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hub.zotac.co.jp/#website",
+      "url": "https://hub.zotac.co.jp/",
+      "name": "ZOTAC NIPPON HUB",
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/#article",
+      "headline": "ZOTAC ZBOX Q QU27N5000 ベンチマークレビュー（RTX PRO 5000 24GB / Core Ultra 7 255HX）",
+      "alternativeHeadline": "約3.02L で VRAM 24GB。レンダリングと画像生成で RTX 5080 機に肉薄するワークステーションの実測",
+      "description": "NVIDIA RTX PRO 5000 Embedded（VRAM 24GB）と Core Ultra 7 255HX を約3.02L 筐体に収めたワークステーション向けミニPC「ZBOX Q QU27N5000」を実測。3DMark・Cinebench・Blender・Procyon・ComfyUI のベンチマークから、同じ2026年12月の計測世代で測り直した RTX 5080 機 EU275080C・RTX 5060 Ti 機 EN275060TC との差、24GB VRAM が効く画像生成・レンダリング、そして約150W の電力枠での温度を中立に検証します。",
+      "image": "https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/ogp.jpg",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://zotac.co.jp/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hub.zotac.co.jp/reviews/qu27n5000-rtx-pro-5000/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "ZOTAC ZBOX Q QU27N5000",
+        "url": "https://hub.zotac.co.jp/catalogs/zbox/qu27n5000/"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://hub.zotac.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reviews",
+          "item": "https://hub.zotac.co.jp/reviews/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ZBOX Q QU27N5000 ベンチマークレビュー"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "QU27N5000 の 3DMark 性能はどのくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3DMark Time Spy Extreme 10,719 / Speed Way 5,992 / Steel Nomad 5,400（3回計測の中央値）。RTX 5080 搭載の EU275080C と RTX 5060 Ti 搭載の EN275060TC の中間に位置します。なお本レビューでは市販ゲームタイトルのフレームレートは計測していないため、これらはゲーム内の実効フレームレートを示す数値ではありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RTX 5080 機（EU275080C）・RTX 5060 Ti 機（EN275060TC）とどのくらい差がある？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "項目によって差の出方が異なります。3DMark は RTX 5080 機比で −27.4〜−37.5%、レンダリング系は Cinebench GPU −2.8%・Blender GPU −10.7% と差が縮まり、ComfyUI SDXL の生成時間は同等でした。RTX 5060 Ti 機に対しては 3DMark で +42.3〜+52.6%、Blender GPU で +90.9% です。比較はすべて2026年12月に同一バージョンで計測した値どうしです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ローカルの画像生成AI（Stable Diffusion）に使える？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComfyUI で実測すると、SDXL（1024×1024 / 30ステップ）で 6.06 秒/枚、Hires.Fix（1024→1536）で 20.17 秒/枚でした。VRAM は 24GB で、使用量のピークは SDXL 10.5GB・Hires.Fix 14.0GB。16GB の機種では収まりにくい大きな処理でも余裕があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ローカルLLM（大規模言語モデル）の推論に使える？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VRAM 24GB と最大96GB のシステムメモリは、モデルを載せる容量の目安にはなります。ただしLLM の推論速度は本レビューでは計測していません。LLM 用途が主目的の場合は、実測値がない点を前提に選定してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小型筐体で発熱や消費電力は大丈夫？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最大負荷（ComfyUI 連続生成）でも GPU 温度は最高70°C、GPU 消費電力は約150W の枠内（ピーク 148.9W）で安定しました。アイドル時は 35°C・8.6W です。なおファン速度は本機では取得できず、騒音（dB）は計測していません。温度は本個体のセンサー値で、室温・設置条件により変動します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メモリは 96GB まで増やせる？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "メモリスロットは2基で、DDR5-6400 CSODIMM / DDR5-5600 SODIMM に対応し、最大96GB まで搭載できます。本レビューの計測は 32GB 構成で行っており、96GB 構成でのベンチマーク値は計測していません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "OS やメモリ、SSD は付属する？価格は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本機はベアボーン構成で、メモリ・ストレージ・OS は導入側で選定します（構成済みの販売形態がある場合は販売店・窓口でご確認ください）。価格は構成や時期によって変わるため本レビューには記載していません。法人向けの見積りは国内窓口で承ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4画面出力はできる？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DisplayPort 2.1 ×3 と HDMI ×1 を備え、最大4画面の同時出力に対応します。前面には Thunderbolt 4 が2基あり、ドックや高速ストレージの接続にも使えます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --yellow:#FFD400;
+    --yellow-soft:rgba(255,212,0,.14);
+    --dark:#2A2D2F;
+    --ink:#2A2D2F;
+    --ink-mid:#6D6E71;
+    --ink-light:#9A9C9E;
+    --bg:#FFFFFF;
+    --bg-subtle:#FAFAFA;
+    --bg-soft:#F4F4F3;
+    --line:#E6E6E4;
+    --line-strong:#C9CACB;
+    --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --max:780px;
+    --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:46px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+  section:first-of-type{border-top:none}
+
+  .hero{padding:40px 0 30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--yellow);display:inline-block}
+  h1{font-weight:900;font-size:clamp(27px,5vw,42px);line-height:1.28;margin:16px 0 14px;letter-spacing:.01em;word-break:keep-all}
+  h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+  h1 .h1-sub{display:block;margin-top:12px;font-size:.56em;font-weight:700;line-height:1.55;color:#3c3f41;letter-spacing:.01em}
+  .lead{font-size:17px;color:#3c3f41;margin-bottom:22px}
+  .hero-fig{margin:24px 0 6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .hero-fig img{width:100%}
+  figure{margin:22px 0}
+  figcaption{font-size:12.5px;color:var(--ink-mid);margin-top:8px;font-family:var(--mono)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#fff;padding:6px 11px;border-radius:5px;letter-spacing:.02em}
+  .chip b{color:var(--yellow)}
+
+  .tldr{background:var(--bg-subtle);border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:6px;padding:22px 24px;margin:8px 0}
+  .tldr h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);font-family:var(--mono);margin-bottom:12px}
+  .tldr ul{list-style:none}
+  .tldr li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+  .tldr li:first-child{border-top:none}
+  .tldr li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;background:var(--yellow);border-radius:2px;transform:rotate(45deg)}
+  .num{font-family:var(--mono);font-weight:700}
+
+  h2.sec{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+  .sec-no{font-family:var(--mono);font-size:12px;color:var(--yellow);font-weight:700;letter-spacing:.14em;background:var(--dark);padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:14px}
+  h3{font-weight:700;font-size:18px;margin:30px 0 10px}
+  p{margin:13px 0}
+  .muted{color:var(--ink-mid)}
+  strong.key{background:var(--yellow-soft);padding:1px 4px;border-radius:3px;font-weight:700}
+  a.xref{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;white-space:nowrap}
+  a.xref:hover{text-decoration-color:var(--yellow)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--dark);color:#fff;font-size:12.5px;letter-spacing:.04em;border-bottom:none}
+  .spec th{width:34%;background:var(--bg-soft);font-weight:700;color:#3c3f41}
+  td.mono,th.mono{font-family:var(--mono)}
+  tbody tr:hover{background:var(--bg-subtle)}
+  .cmp td{font-size:13.5px}
+  .cmp td.mono{font-family:var(--mono);font-size:13px}
+  .cmp tr.me-row td{background:var(--yellow-soft)}
+  .cmp tr.me-row td:first-child{border-left:3px solid var(--yellow);font-weight:700}
+  .data td{font-family:var(--mono);font-size:13.5px}
+  .data td:first-child{font-family:var(--font);font-weight:500}
+  .data .me{background:var(--yellow-soft);font-weight:700}
+  .data tr.me-row td:first-child{border-left:3px solid var(--yellow)}
+  .na{color:var(--ink-light)}
+
+  .datawrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .datawrap table{margin:0}
+  @media(max-width:620px){
+    .datawrap table.data{min-width:460px}
+    .datawrap table.data.wide{min-width:520px}
+  }
+
+  .tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+  .results{width:100%;min-width:780px;border-collapse:collapse;font-size:13px;margin:0}
+  .results th,.results td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  .results thead th{background:var(--dark);color:#fff;vertical-align:bottom;font-size:12px;line-height:1.3;font-weight:700}
+  .results thead th .s{display:block;font-family:var(--mono);font-size:10px;font-weight:400;color:#c9cacb}
+  .results thead th.me{background:#34383a;border-bottom:3px solid var(--yellow)}
+  .results thead th.me .s{color:var(--yellow)}
+  .results th.test{text-align:left;background:var(--dark)}
+  .results tbody th{text-align:left;background:var(--bg-soft);font-weight:600;font-family:var(--font);white-space:normal}
+  .results tbody th .u{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--ink-mid)}
+  .results tbody td{font-family:var(--mono)}
+  .results tbody td.me{background:var(--yellow-soft);font-weight:700}
+  .results .bad{color:var(--ink-light);font-family:var(--font);font-size:12px}
+
+
+  .note{background:var(--bg-subtle);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:20px 0;font-size:14px;color:#3c3f41}
+  .note b{color:var(--ink)}
+  .note .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);display:block;margin-bottom:6px}
+
+  .ph{border:2px dashed var(--line-strong);border-radius:8px;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 10px,#f4f4f3 10px,#f4f4f3 20px);color:var(--ink-mid);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px 18px;min-height:120px;font-size:13px;line-height:1.6}
+  .ph .pin{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-light);display:block;margin-bottom:6px}
+
+  .primer-lead{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);margin:26px 0 10px;display:flex;align-items:center;gap:9px}
+  .primer-lead::before{content:"";width:22px;height:3px;background:var(--yellow);display:inline-block}
+  .primer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 6px}
+  .primer .card{border:1px solid var(--line);border-top:3px solid var(--yellow);border-radius:8px;background:var(--bg-subtle);padding:15px 18px}
+  .primer .card h4{font-size:15.5px;font-weight:900;margin:0 0 9px;display:flex;align-items:baseline;gap:9px;line-height:1.3}
+  .primer .card h4 .k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--dark);background:var(--yellow);padding:2px 8px;border-radius:4px;flex:none}
+  .primer .card p{font-size:13px;line-height:1.78;margin:0;color:#3c3f41}
+  .primer .card p+p{margin-top:8px}
+  .primer .card b{color:var(--ink)}
+  .primer .card .tl{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dark);background:var(--bg-soft);border:1px solid var(--line-strong);padding:1px 6px;border-radius:3px;margin-right:7px}
+  @media(max-width:560px){.primer{grid-template-columns:1fr}}
+
+  .lineup{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+  .lu{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.7}
+  .lu b{font-weight:700;color:var(--ink)}
+  .lu .ttl{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .lu span.d{color:#3c3f41}
+  .lu.me{border-left-color:var(--yellow);background:var(--yellow-soft)}
+
+  .cta{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 22px;border-radius:6px;letter-spacing:.02em;border:1px solid #E6BE00}
+  .cta:hover{filter:brightness(.95)}
+  .buyrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:18px 0 4px}
+  .buyrow.center{justify-content:center;text-align:center}
+  .txtlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .txtlink:hover{text-decoration-color:var(--yellow)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  .grid2 figure{margin:0}
+  .grid2 .cell{background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .grid2 .cell.shot{background:#fff;padding:12px;display:flex;align-items:flex-start;justify-content:center}
+  .grid2 .cell.shot img{border:1px solid var(--line);border-radius:3px;width:auto;max-width:100%}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+  details{border:1px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden;background:var(--bg-subtle)}
+  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;position:relative;padding-right:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:13px;font-family:var(--mono);font-size:20px;color:var(--yellow);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:14.5px;color:#3c3f41}
+
+  .verdict{background:var(--dark);color:#ececed;border-radius:8px;padding:28px 26px;margin:18px 0}
+  .verdict h3{color:#fff;margin-top:0}
+  .verdict .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  .verdict h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .verdict .fit h4{color:var(--yellow)}
+  .verdict .unfit h4{color:#c9cacb}
+  .verdict ul{list-style:none;font-size:14px}
+  .verdict li{padding:5px 0 5px 20px;position:relative;color:#d6d7d8}
+  .verdict li::before{content:"›";position:absolute;left:2px;color:var(--yellow);font-weight:700}
+  @media(max-width:560px){.verdict .cols{grid-template-columns:1fr}}
+
+  footer{background:var(--dark);color:#b9babb;font-size:12.5px;padding:34px var(--pad);margin-top:40px}
+  footer .inner{max-width:var(--max);margin:0 auto}
+  footer .meta{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#9a9c9e}
+  footer b{color:#fff}
+  footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid #44484a}
+
+  main img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(22,23,25,.93);padding:28px;cursor:zoom-out;opacity:0;transition:opacity .18s ease}
+  .lightbox.open{display:flex;opacity:1}
+  .lightbox img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#fff;cursor:zoom-out}
+  .lightbox figcaption{max-width:760px;color:#d6d7d8;font-size:13px;line-height:1.6;text-align:center;font-family:var(--font)}
+  .lb-close{position:fixed;top:16px;right:20px;width:42px;height:42px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:24px;line-height:1;border-radius:6px;cursor:pointer}
+  .lb-close:hover{border-color:var(--yellow);color:var(--yellow)}
+</style>
+<style data-chart-css="1">
+
+.chart{margin:20px 0 8px}
+.chart .ttl{font-weight:700;font-size:15px;margin-bottom:3px}
+.chart .unit{font-family:var(--mono);font-size:11.5px;color:var(--ink-mid);margin-bottom:12px}
+.row{display:grid;grid-template-columns:var(--chart-label,176px) 1fr;align-items:center;gap:10px;margin:7px 0}
+.row .lab{font-size:12.5px;text-align:right;color:#3c3f41;line-height:1.25}
+.row .lab small{display:block;color:var(--ink-light);font-size:10px;font-family:var(--mono);margin-top:1px}
+.track{background:var(--bg-soft);border-radius:4px;overflow:hidden;height:32px;position:relative}
+.fill{height:100%;background:linear-gradient(90deg,#3a3e40,#55595b);border-radius:4px;display:flex;align-items:center;justify-content:flex-end;min-width:46px}
+.fill .v{font-family:var(--mono);font-weight:700;font-size:12.5px;color:#fff;padding:0 9px;white-space:nowrap}
+.row.me .fill{background:linear-gradient(90deg,#E6BE00,var(--yellow))}
+.row.me .fill .v{color:var(--dark)}
+.row.me .lab{font-weight:700;color:var(--ink)}
+.fill.fail{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#e3e3e3 6px,#e3e3e3 12px);min-width:0;width:100%!important}
+.fill.fail .v{color:var(--ink-light)}
+
+.row.short .fill{min-width:0;position:relative}
+
+.chart.guide{border:1px solid var(--line);border-radius:8px;padding:30px 34px 26px;background:#fff}
+.chart.guide .ttl{font-size:19px;line-height:1.45;border-left:6px solid var(--yellow);padding-left:12px;margin:0}
+.chart.guide .cond{font-size:13.5px;line-height:1.75;color:#4A4D4F;margin-top:16px}
+.chart.guide .unit{margin:7px 0 26px}
+.chart.guide .row{display:block;margin:0 0 24px}
+.chart.guide .lab{text-align:left;font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.chart.guide .lab small{display:inline;font-size:11.5px;font-weight:400;color:var(--ink-mid);margin:0 0 0 10px}
+.chart.guide .track{height:22px;margin:8px 86px 0 0;overflow:visible}
+.chart.guide .fill{min-width:0;position:relative}
+.chart.guide .fill .v{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);color:var(--ink);font-size:15px;padding:0}
+.chart.guide .src{font-size:12.5px;line-height:1.9;color:var(--ink-mid);margin-top:26px;text-wrap:pretty}
+
+.chart.neutral .fill{background:#2A2D2F}
+
+.chart.guide.compact{padding:24px 28px}
+.chart.guide.compact .ttl{font-size:16px}
+.chart.guide.compact .cond{margin-top:13px}
+.chart.guide.compact .unit{margin-bottom:22px}
+.chart.guide.compact .row{margin-bottom:18px}
+.chart.guide.compact .track{height:18px;margin-top:7px}
+
+@media(max-width:560px){
+  .row{grid-template-columns:var(--chart-label-mobile,126px) 1fr}
+  .row.short .fill .v{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);color:var(--ink);padding:0}
+  .chart.guide{padding:24px 20px}
+  .chart.guide .lab small{display:block;margin:3px 0 0}
+  .chart.guide.compact{padding:22px 20px}
+}
+</style>
+
+</head>
+<body data-inquiry-sku="ZBOX-QU27N5000" data-inquiry-pname="Q QU27N5000" data-inquiry-series="ZBOX Q" data-inquiry-line="zbox">
+<!-- @partial:header START — 編集は _partials/header.html、反映は python _partials/inject.py -->
+<style>
+/* === ZOTAC hub 共通ヘッダー（自己完結・単一ソース）=======================
+   正本はこのファイルだけ。ダーク／幅1100px。ページ側CSS(.wrap/.container)に
+   一切依存しないよう、ヘッダー専用CSSを同梱し色はリテラル固定。
+   反映: 手書きHTML = python _partials/inject.py ／ 生成HTML = build_*.py。
+   is-active は注入側がページ階層に応じて自動付与（ここでは付けない）。 */
+.site-header{position:sticky;top:0;z-index:100;background:#2A2D2F;border-bottom:3px solid #FFD400;padding:16px 0;line-height:1.5;}
+.site-header,.site-header *{box-sizing:border-box;}
+.site-header .site-header-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.site-header .site-logo{display:flex;align-items:center;gap:14px;text-decoration:none;border:none;background:none;}
+.site-header .site-logo img{height:22px;width:auto;}
+.site-header .logo-divider{color:#B1B3B6;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:15px;}
+.site-header .logo-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#B1B3B6;letter-spacing:.05em;white-space:nowrap;}
+.site-header .logo-url .host-hub{color:#FFD400;font-weight:500;}
+.site-header .site-nav{display:flex;gap:20px;align-items:center;}
+.site-header .site-nav a{text-decoration:none;color:#fff;font-size:13px;font-weight:500;position:relative;padding:4px 0;display:inline-flex;align-items:center;gap:6px;border:none;background:none;}
+.site-header .site-nav a.is-active{color:#FFD400;}
+.site-header .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#FFD400;transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.site-header .site-nav a:hover::after,.site-header .site-nav a.is-active::after{transform:scaleX(1);}
+.site-header .site-nav a.nav-cta{background:#FFD400;color:#1A1B1C!important;padding:9px 18px;font-weight:700;}
+.site-header .site-nav a.nav-cta:hover{background:#f2c800;}
+.site-header .site-nav a.nav-cta::after{display:none!important;}
+.site-header .nav-mobile{display:none;align-items:center;gap:12px;}
+.site-header .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+.site-header .nav-toggle:hover{border-color:#FFD400;}
+.site-header .nav-toggle-bar{display:block;width:100%;height:2px;background:#fff;transition:transform .2s,opacity .2s;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media (max-width:1100px){.site-header .site-nav{gap:15px;}}
+@media (max-width:900px){
+  .site-header .nav-mobile{display:flex;}
+  .site-header .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#2A2D2F;border-bottom:3px solid #FFD400;box-shadow:0 14px 28px rgba(0,0,0,.35);padding:6px 0;z-index:200;}
+  .site-header .site-nav.is-open{display:flex;}
+  .site-header .site-nav a{width:100%;padding:14px 24px;font-size:15px;}
+  .site-header .site-nav a+a{border-top:1px solid rgba(255,255,255,.08);}
+  .site-header .site-nav a::after{display:none;}
+}
+@media (max-width:600px){.site-header .logo-divider,.site-header .logo-url{display:none;}}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/ZOTAC_white.svg" alt="ZOTAC NIPPON" />
+      <span class="logo-divider">/</span>
+      <span class="logo-url">https://<span class="host-hub">hub</span>.zotac.co.jp</span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="/trial-program/">評価機貸出</a>
+      <a href="/case-studies/">導入事例</a>
+      <a href="/reviews/" class="is-active">レビュー</a>
+      <a href="/catalogs/">製品カタログ</a>
+      <a href="/press/">メディア掲載</a>
+      <a href="https://zotac.co.jp/product-biz-inquiry/?sku=ZBOX-QU27N5000&pname=Q%20QU27N5000&series=ZBOX%20Q&line=zbox&from=/reviews/qu27n5000-rtx-pro-5000/" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <div class="nav-mobile">
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+/* モバイルナビの開閉。ページ側に同種のスクリプトを置かないこと
+   （同じボタンに2つ登録されると開閉が相殺して「押しても出ない」になる。2026-08-13 の事象）。 */
+(function(){
+  var hdr=document.querySelector('header.site-header'); if(!hdr) return;
+  var btn=hdr.querySelector('.nav-toggle'), nav=hdr.querySelector('#site-nav');
+  if(!btn||!nav||btn.dataset.bound) return; btn.dataset.bound='1';
+  function set(open){
+    nav.classList[open?'add':'remove']('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('is-open')){ set(false); btn.focus(); }
+  });
+  /* ドロワー幅（max-width:900px）を外れたら開いた状態を畳む。
+     開いたまま横向きにするとデスクトップ表示へ戻った際に開きっぱなしになるため。 */
+  var mq=window.matchMedia('(max-width:900px)');
+  function onMq(e){ if(!e.matches) set(false); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq);
+  else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
+<!-- @partial:header END -->
+
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Benchmark Review — ZBOX Q</span>
+    <h1>ZBOX Q <span class="hl">QU27N5000</span><span class="h1-sub">RTX PRO 5000 24GB × 20コア Core Ultra 7、約3L ワークステーションの実力</span></h1>
+    <p class="lead">NVIDIA RTX PRO 5000 Embedded（VRAM 24GB）と Core Ultra 7 255HX（20コア）を、210×203×71mm・約3.02L の筐体に収めたワークステーション向けミニPC「ZBOX Q QU27N5000」。
+      3DMark、GPUレンダリング、AI画像生成、CPU性能までを社内計測で実測し、同じ計測世代（2026年12月・同一バージョン）で測り直した
+      GeForce RTX 5080 搭載の MAGNUS ONE ULTRA EU275080C と、RTX 5060 Ti 搭載の MAGNUS EN275060TC との位置づけを中立に読み解きます。</p>
+
+    <div class="chips">
+      <span class="chip"><b>RTX PRO 5000</b> VRAM 24GB GDDR7</span>
+      <span class="chip"><b>20コア</b> Core Ultra 7 255HX</span>
+      <span class="chip"><b>約3.02L</b> コンパクト筐体</span>
+      <span class="chip">メモリ最大 <b>96GB</b></span>
+      <span class="chip"><b>Thunderbolt 4</b> ×2 / 4画面出力</span>
+      <span class="chip"><b>2.5GbE</b> ×2 / Wi-Fi 7</span>
+    </div>
+
+    <figure class="hero-fig">
+      <img src="images/keyvisual-1920x580.jpg" alt="ZOTAC ZBOX Q QU27N5000 ミニPC キービジュアル — ACCELERATE WITH AI / NVIDIA RTX PRO 5000 Blackwell Generation Embedded GPU を搭載する約3.02L のAIワークステーション">
+    </figure>
+    <figcaption>ZOTAC ZBOX Q QU27N5000 — NVIDIA RTX PRO 5000 Embedded（24GB）と Core Ultra 7 255HX を約3.02L に収めたAIワークステーション。（ZOTAC 公式キービジュアル）</figcaption>
+  </section>
+
+  <section>
+    <div class="tldr">
+      <h2>実測サマリー（3行）</h2>
+      <ul>
+        <li>GPUレンダリングは RTX 5080 機に肉薄します。Cinebench 2026 GPU <span class="num">99,870</span>（EU275080C 比 <b>−2.8%</b>）、Blender GPU <span class="num">7,919.46</span>（同 <b>−10.7%</b>）。RTX 5060 Ti 機に対しては <b>+65.4%／+90.9%</b> です。</li>
+        <li>3DMark は両機の中間（Time Spy Extreme <span class="num">10,719</span>、EU 比 −27.4%・EN 比 +42.3%）。一方 ComfyUI SDXL は <span class="num">6.06</span> 秒/枚で <b>RTX 5080 機と同等</b>（6.05 秒/枚）、5060 Ti 機の半分の時間でした。VRAM 24GB は Cinebench GPU 実行時に <b>22.1GB の使用実測</b>があり、16GB を超える作業領域をそのまま確保できます。</li>
+        <li>GPU は約150W の電力枠で動作し、最大負荷でも <b>GPU温度は最大70&#176;C</b>（約3.02L 筐体）。CPU性能は同じ Core Ultra 7 255HX を積む EN275060TC とほぼ同等でした。テスト構成: メモリ32GB・電源プラン＝高パフォーマンス。</li>
+      </ul>
+    </div>
+    <div class="buyrow">
+      <a class="cta" href="https://zotac.co.jp/product-biz-inquiry/" target="_blank" rel="noopener">法人お問い合わせ →</a>
+      <a class="txtlink" href="https://hub.zotac.co.jp/catalogs/zbox/qu27n5000/">製品カタログで全仕様を見る →</a>
+    </div>
+  </section>
+
+  <section id="s01">
+    <span class="sec-no">01 / 概要</span>
+    <h2 class="sec">新シリーズ「Q」— RTX PRO 5000 と 24GB VRAM を約3L に収めたワークステーション</h2>
+    <p>ZBOX Q QU27N5000 は、ZOTAC のミニPC「ZBOX」に新設された <b>Q シリーズ</b>のワークステーション向けモデルです。
+      ゲーミング系の MAGNUS シリーズが GeForce を積むのに対し、本機は業務用GPU <b>NVIDIA RTX PRO 5000 Embedded</b>（Blackwell 世代、VRAM 24GB GDDR7）を搭載し、
+      プロフェッショナル向けドライバで動作します。CPU はノートPC向けハイエンドの Core Ultra 7 255HX（20コア）で、筐体は 210×203×71mm・約3.02L と、
+      MAGNUS ONE 系（8.48L〜）より明確に小さいクラスです。</p>
+    <p>位置づけの要点は <b>「24GB VRAM」と「約3L」の両立</b>です。GeForce 側で VRAM 24GB を得ようとすると大型のデスクトップ機になりますが、
+      本機はデスクの片隅やモニター裏に置けるサイズで、大きめのAIモデルや高解像度のレンダリングをローカルで扱うための作業領域を確保します。
+      本機はベアボーン構成で、<b>メモリ・ストレージは導入側で選定・増設できます</b>（メモリは最大96GB。テスト構成は次節）。</p>
+
+    <div class="primer-lead">搭載するGPU・CPUの基礎知識</div>
+    <div class="primer">
+      <div class="card">
+        <h4><span class="k">GPU</span>NVIDIA RTX PRO 5000 Embedded とは</h4>
+        <p>NVIDIA の Blackwell 世代のプロフェッショナル向けGPUを、組み込み・小型筐体向けに実装したモデル。VRAM は <b>24GB（GDDR7 / 256-bit）</b>、CUDAコア 10,496 基、AI性能は最大 1824 TOPS（公称）。業務用アプリケーション向けに検証された <b>NVIDIA RTX PRO ドライバ</b>で動作するのが GeForce との大きな違いです。</p>
+        <p><span class="tl">ポイント</span>3D CAD／レンダリング／ローカルAIなど、<b>VRAM容量がそのまま扱えるデータ規模を決める</b>用途で効く構成です。本機の実測でも、Cinebench GPU で 22.1GB、ComfyUI の高解像度生成で 14.0GB の VRAM 使用を確認しています（<a class="xref" href="#s09">§09</a>）。</p>
+      </div>
+      <div class="card">
+        <h4><span class="k">CPU</span>Core Ultra 7 255HX とは</h4>
+        <p>Intel の Core Ultra シリーズ2（Arrow Lake-HX）のノートPC向けハイエンドCPU。高性能Pコア8＋高効率Eコア12 の <b>20コア / 20スレッド</b>、最大5.2GHz、TDP 55W クラス。デスクトップ向けと異なり BGA 実装で、マザーボードに直付けされます。</p>
+        <p><span class="tl">ポイント</span>同じ CPU を積む MAGNUS EN275060TC と本機の CPU スコアはほぼ一致しました（<a class="xref" href="#s07">§07</a>）。CPU性能で選ぶ機種ではなく、<b>GPUとVRAMで選ぶ機種</b>だと言えます。</p>
+      </div>
+    </div>
+
+    <figure style="background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:14px">
+      <img src="images/angle-front.jpg" alt="ZOTAC ZBOX Q QU27N5000 本体（前面・天面のハニカム通気孔と側面スリット）">
+      <figcaption style="padding-top:10px">ZBOX Q QU27N5000 本体 — 天面全面のハニカム通気孔と側面スリットで吸排気する約3.02L 筐体。（ZOTAC 製品写真）</figcaption>
+    </figure>
+
+    <h3>実機のハードウェア確認（GPU-Z / CPU-Z）</h3>
+    <p>テスト機の構成を GPU-Z・CPU-Z のメイン画面で確認します。GPU は NVIDIA RTX PRO 5000 Blackwell Embedded（GB203 / <b>24,576MB GDDR7（Samsung）/ 256-bit</b> / 10,496 シェーダー / Boost 2,370MHz / PCIe 5.0 x16・Resizable BAR 有効 / ドライバ 596.36）、
+      CPU は Core Ultra 7 255HX（Arrow Lake / <b>Pコア8＋Eコア12 の 20スレッド</b> / Max TDP 55W / L3 30MB）。いずれもカタログ仕様どおりの個体です。</p>
+    <figure style="margin:22px 0">
+    <div class="grid2" style="margin:0">
+      <figure class="cell shot"><img src="images/gpuz-rtx-pro-5000.png" alt="GPU-Z メイン画面: NVIDIA RTX PRO 5000 Blackwell Embedded / GB203 / 24576MB GDDR7 Samsung / 256bit / 10496 Unified シェーダー / Boost 2370MHz / PCIe 5.0 x16 / Resizable BAR 有効 / Driver 596.36"></figure>
+      <figure class="cell shot"><img src="images/cpuz-255hx.png" alt="CPU-Z CPUタブ: Intel Core Ultra 7 255HX / Arrow Lake / 8P+12E 20スレッド / L3 30MB / Max TDP 55W"></figure>
+    </div>
+    <figcaption>左: GPU-Z（RTX PRO 5000 Embedded / 24GB GDDR7 / 256-bit / GB203）。右: CPU-Z（Core Ultra 7 255HX / 8P+12E・20スレッド）。詳細は各スクリーンショットを参照。</figcaption>
+    </figure>
+  </section>
+
+  <section id="s02">
+    <span class="sec-no">02 / テスト環境</span>
+    <h2 class="sec">テスト環境・比較機材・計測方法</h2>
+    <p>比較は <b>2026年12月に同じソフトウェアバージョンで計測した3機</b>に限定します。ベンチマークはバージョンによってスコアの傾向が変わるため（例: Blender 5.1→5.2 で同一機でも数%変動）、
+      公開済みの各機レビューに掲載されている旧バージョン計測の値とは混ぜていません。本機と比較機の条件は次のとおりです。</p>
+    <div class="datawrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>ZBOX Q QU27N5000（本機）</th><th>MAGNUS ONE ULTRA EU275080C</th><th>MAGNUS EN275060TC</th></tr></thead>
+      <tbody>
+      <tr><th>GPU</th><td>RTX PRO 5000 Embedded 24GB</td><td>GeForce RTX 5080 16GB</td><td>GeForce RTX 5060 Ti 16GB</td></tr>
+      <tr><th>CPU</th><td>Core Ultra 7 255HX</td><td>Core Ultra 7 265</td><td>Core Ultra 7 255HX</td></tr>
+      <tr><th>メモリ</th><td>32GB DDR5-5600</td><td>32GB DDR5-5600</td><td>32GB DDR5-5600</td></tr>
+      <tr><th>GPUドライバ</th><td>596.36（RTX PRO）</td><td>610.47（GeForce）</td><td>610.47（GeForce）</td></tr>
+      <tr><th>OS</th><td>Windows 11 Pro（26H2）</td><td>Windows 11 Home（26H2）</td><td>Windows 11 Home（26H2）</td></tr>
+      <tr><th>電源プラン</th><td colspan="3">高パフォーマンス（3機共通）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>計測バージョン: 3DMark 2.32.8853 / Cinebench 2026 / Blender 5.2.0 / ComfyUI 0.18.2 / UL Procyon 2.12.3026（Essentials v1.1）/ 7-Zip 26.00。
+      スコアは原則3回計測の<b>中央値</b>を採用しています（ComfyUI の生成時間は1回計測）。本機のドライバは RTX PRO 系の 596.36 で、GeForce 機の 610.47 とは系統が異なります。
+      この差も含めた実測値として読んでください。なお本機の初回セッションでは接続モニターのスリープ切断により 3DMark の一部テストが記録できなかったため、該当テストは再計測セッションの値を採用しています（採用セッションの内訳は編集部で記録）。</p>
+  </section>
+
+  <section id="s03">
+    <span class="sec-no">03 / 外観・設置</span>
+    <h2 class="sec">外観と設置性 — 約3.02L をどこに置くか</h2>
+    <p>筐体は 210×203×71mm、容積は約3.02L です。RTX 5080 を積む MAGNUS ONE ULTRA（11.46L）の約1/4、RTX 5060 Ti の MAGNUS EN（約2.65L）とほぼ同じ設置面積で、
+      デスク上・モニター裏・ラックの一角など、置き場所を選びません。天面は全面ハニカム状の通気孔で、側面に吸気スリットを備えます。同梱のウォールマウントブラケットで壁面やモニター背面への固定も可能です。</p>
+    <figure style="background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:14px">
+      <img src="images/front.jpg" alt="ZBOX Q QU27N5000 前面 — 電源ボタン（イエローリング）、USB 3.2 Type-A、Thunderbolt 4 ×2、オーディオコンボジャック、ステータスLED">
+      <figcaption style="padding-top:10px">前面: 電源ボタン、USB 3.2 Gen2 Type-A ×1、Thunderbolt 4 ×2、オーディオコンボジャック、PWR／Wi-Fi／SSD のステータスLED。（ZOTAC 製品写真）</figcaption>
+    </figure>
+    <figure style="background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:14px">
+      <img src="images/rear.jpg" alt="ZBOX Q QU27N5000 背面 — DisplayPort ×3、HDMI ×1、USB 3.2 Type-A ×4、2.5GbE LAN ×2、Wi-Fiアンテナ端子 ×2、DC-IN">
+      <figcaption style="padding-top:10px">背面: DisplayPort 2.1 ×3、HDMI ×1（合計4画面出力）、USB 3.2 Gen2 Type-A ×4、2.5GbE ×2、Wi-Fi アンテナ端子 ×2、DC-IN。電源は外付けアダプター方式です。（ZOTAC 製品写真）</figcaption>
+    </figure>
+    <figure style="background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:14px">
+      <img src="images/bundle.jpg" alt="ZBOX Q QU27N5000 同梱物 — 本体、電源アダプター、電源ケーブル、Wi-Fiアンテナ ×2、ウォールマウントブラケット、USBフラッシュドライブ、クイックスタートガイド">
+      <figcaption style="padding-top:10px">同梱物: 本体、電源アダプター、電源ケーブル、Wi-Fi アンテナ ×2、ウォールマウントブラケット、USB フラッシュドライブ、クイックスタートガイド。（ZOTAC 製品写真）</figcaption>
+    </figure>
+  </section>
+
+  <section id="s04">
+    <span class="sec-no">04 / 3DMark</span>
+    <h2 class="sec">3DMark（グラフィックス性能）— RTX 5080 機と 5060 Ti 機の中間</h2>
+    <p>3DMark の3テストでは、本機は比較2機の中間に位置しました。RTX 5080 機に対して <strong class="key">Time Spy Extreme −27.4%・Speed Way −33.5%・Steel Nomad −37.5%</strong>、
+      RTX 5060 Ti 機に対しては <strong class="key">+42.3%〜+52.6%</strong> です。純粋な描画性能では GeForce の上位カードが上回りますが、
+      本機の GPU は約150W の電力枠で動作する組み込み向け実装（§09）であり、筐体サイズと消費電力を考えれば順当な位置です。複数回計測での変動は cv 0.19〜0.68% と安定しています。</p>
+
+    <div class="note" style="margin-top:0">
+      <span class="tag">補足</span>
+      3DMarkはDirectX 12 / レイトレーシングを含む標準的なグラフィックス性能テストで、ゲームの描画性能の目安としても広く使われる定番指標です。本レビューでは実際の市販ゲームタイトルでのフレームレート計測は行っていません（クリエイティブ・AI用途中心の検証）。ゲーム用途の性能については別途ゲームタイトルでの確認をおすすめします。
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Time Spy Extreme</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">14,768</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:72.6%"><span class="v">10,719</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:51.0%"><span class="v">7,533</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Speed Way</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">9,007</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:66.5%"><span class="v">5,992</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:45.5%"><span class="v">4,101</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">3DMark Steel Nomad</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">8,639</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:62.5%"><span class="v">5,400</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:41.0%"><span class="v">3,539</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="s05">
+    <span class="sec-no">05 / GPUレンダリング</span>
+    <h2 class="sec">GPUレンダリング — Cinebench は RTX 5080 機に肉薄、Blender も1割差</h2>
+    <p>レンダリング系では 3DMark ほど差が開きません。Cinebench 2026 GPU は <strong class="key">99,870 pts で RTX 5080 機（102,760）の −2.8%</strong>、
+      Blender Benchmark（OptiX）も <strong class="key">7,919.46 で −10.7%</strong> にとどまります。RTX 5060 Ti 機に対しては +65.4%／+90.9% と大きな差です。
+      描画の瞬発力よりも、大きなシーンを VRAM に載せて回し続けるレンダリングでは、本機の 24GB が効いてきます。実際、Cinebench GPU の実行時には VRAM を最大 22.1GB 使用しました（VRAM 16GB の機種では収まらない使用量です）。</p>
+
+    <div class="chart">
+      <div class="ttl">Cinebench 2026（GPU）</div>
+      <div class="unit">pts ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">102,760</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:97.2%"><span class="v">99,870</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:58.8%"><span class="v">60,393</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">Blender Benchmark（GPU / OptiX）</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">8,872.34</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:89.3%"><span class="v">7,919.46</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:46.8%"><span class="v">4,149.16</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="s06">
+    <span class="sec-no">06 / 画像生成AI</span>
+    <h2 class="sec">ローカル画像生成AI（Stable Diffusion）— SDXL は RTX 5080 機と同等</h2>
+    <p>ComfyUI の SDXL 生成では、本機は <strong class="key">6.06 秒/枚と RTX 5080 機（6.05 秒/枚）と実質同等</strong>で、RTX 5060 Ti 機（12.11 秒/枚）のちょうど半分の時間でした。
+      Hires.Fix（1536px へ拡大）では 20.17 秒/枚と 5080 機より 11.1% 長くかかりますが、5060 Ti 機の約半分です。
+      VRAM 使用量のピークは SDXL で 10.5GB、Hires.Fix で 14.0GB。24GB あれば、生成と別作業の並行や、より大きなモデルへの余裕も残ります。
+      なお Procyon の AI Image Generation（スコア型）では生の演算性能差がそのまま出て、5080 機 −34.8%・5060 Ti 機 +58.8% でした。</p>
+
+    <div class="chart">
+      <div class="ttl">ComfyUI SDXL（1024×1024 / 30steps）</div>
+      <div class="unit">秒/枚 ／ 低いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:50.0%"><span class="v">6.05</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:50.0%"><span class="v">6.06</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">12.11</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">ComfyUI SDXL + Hires.Fix（1024→1536）</div>
+      <div class="unit">秒/枚 ／ 低いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:46.1%"><span class="v">18.15</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:51.3%"><span class="v">20.17</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">39.34</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">UL Procyon — AI Image Generation（SDXL FP16）</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">4,448</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:65.2%"><span class="v">2,902</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:41.1%"><span class="v">1,827</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="s07">
+    <span class="sec-no">07 / CPU性能</span>
+    <h2 class="sec">CPU性能 — 同じ 255HX の EN275060TC とほぼ一致</h2>
+    <p>CPU スコアは、同じ Core Ultra 7 255HX を搭載する EN275060TC とほぼ一致しました（Cinebench CPU +0.7%・Blender CPU +0.8%・7-Zip +2.5%）。
+      デスクトップ向け Core Ultra 7 265 の EU275080C に対しては Cinebench CPU −5.4%・7-Zip −14.2% と、CPU のクラス差どおりの結果です。
+      本機の選定理由は CPU ではなく GPU と VRAM にある、という §01 の見立てを裏づける結果でした。</p>
+
+    <div class="chart">
+      <div class="ttl">Cinebench 2026（CPU）</div>
+      <div class="unit">pts ／ 高いほど良い</div>
+      <div class="row"><div class="lab">Core Ultra 7 265<small title="MAGNUS ONE ULTRA EU275080C ／ RTX 5080">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">5,901</span></div></div></div>
+      <div class="row me"><div class="lab">Core Ultra 7 255HX（本機）<small title="Q QU27N5000 ／ RTX PRO 5000（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:94.6%"><span class="v">5,585</span></div></div></div>
+      <div class="row"><div class="lab">Core Ultra 7 255HX<small title="MAGNUS EN EN275060TC ／ RTX 5060 Ti">EN275060TC</small></div><div class="track"><div class="fill" style="width:94.0%"><span class="v">5,548</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">Blender Benchmark（CPU）</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">Core Ultra 7 265<small title="MAGNUS ONE ULTRA EU275080C ／ RTX 5080">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">370.42</span></div></div></div>
+      <div class="row me"><div class="lab">Core Ultra 7 255HX（本機）<small title="Q QU27N5000 ／ RTX PRO 5000（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:94.4%"><span class="v">349.71</span></div></div></div>
+      <div class="row"><div class="lab">Core Ultra 7 255HX<small title="MAGNUS EN EN275060TC ／ RTX 5060 Ti">EN275060TC</small></div><div class="track"><div class="fill" style="width:93.6%"><span class="v">346.83</span></div></div></div>
+    </div>
+
+    <div class="chart">
+      <div class="ttl">7-Zip 26.00（CPU）</div>
+      <div class="unit">MIPS ／ 高いほど良い</div>
+      <div class="row"><div class="lab">Core Ultra 7 265<small title="MAGNUS ONE ULTRA EU275080C ／ RTX 5080">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">146,595</span></div></div></div>
+      <div class="row me"><div class="lab">Core Ultra 7 255HX（本機）<small title="Q QU27N5000 ／ RTX PRO 5000（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:85.8%"><span class="v">125,725</span></div></div></div>
+      <div class="row"><div class="lab">Core Ultra 7 255HX<small title="MAGNUS EN EN275060TC ／ RTX 5060 Ti">EN275060TC</small></div><div class="track"><div class="fill" style="width:83.7%"><span class="v">122,707</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="s08">
+    <span class="sec-no">08 / クリエイティブ</span>
+    <h2 class="sec">オフィス・写真編集（Procyon）</h2>
+    <p>Procyon Office（Essentials）は <strong class="key">4,637</strong> で、EN275060TC（4,724）とほぼ同等（−1.8%）、EU275080C（5,261）には −11.9% でした。
+      オフィス系の処理は CPU とストレージが中心で、GPU の差は出にくい項目です。なお今回の計測プランでは Photo Editing は3機とも対象外のため、写真編集のスコア比較は行っていません。</p>
+
+    <div class="chart">
+      <div class="ttl">UL Procyon — Office (Essentials)</div>
+      <div class="unit">score ／ 高いほど良い</div>
+      <div class="row"><div class="lab">RTX 5080<small title="MAGNUS ONE ULTRA EU275080C ／ Core Ultra 7 265">EU275080C</small></div><div class="track"><div class="fill" style="width:100.0%"><span class="v">5,261</span></div></div></div>
+      <div class="row"><div class="lab">RTX 5060 Ti<small title="MAGNUS EN EN275060TC ／ Core Ultra 7 255HX">EN275060TC</small></div><div class="track"><div class="fill" style="width:89.8%"><span class="v">4,724</span></div></div></div>
+      <div class="row me"><div class="lab">RTX PRO 5000（本機）<small title="Q QU27N5000 ／ Core Ultra 7 255HX（本機）">QU27N5000</small></div><div class="track"><div class="fill" style="width:88.1%"><span class="v">4,637</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="s09">
+    <span class="sec-no">09 / 安定性・温度</span>
+    <h2 class="sec">複数回計測でのばらつきと、実測した温度・電力</h2>
+    <p>本機セッションのセンサーログ（nvidia-smi および LibreHardwareMonitor の毎秒記録）から、温度・電力・クロックの実測を読みます。
+      GPU は全テストを通じて <b>約150W の電力枠</b>で動作し（ピーク約150W）、温度は最大負荷の ComfyUI 連続生成でも <b>最高70&#176;C</b> にとどまりました。
+      約3.02L の筐体で RTX PRO 5000 を回す設計として、電力枠を絞って温度を抑える方向のチューニングです。複数回計測のばらつきも全テストで cv 0.8% 以下と小さく、計測の再現性は良好でした。</p>
+
+    <h3>複数回計測のばらつき（本機・3回計測）</h3>
+    <div class="datawrap">
+    <table class="data">
+      <thead><tr><th>テスト</th><th>中央値</th><th>最小 – 最大</th><th>変動係数 cv</th></tr></thead>
+      <tbody>
+      <tr><td>3DMark Time Spy Extreme</td><td>10,719</td><td>10,681 – 10,766</td><td>0.40%</td></tr>
+      <tr><td>3DMark Speed Way</td><td>5,992</td><td>5,974 – 5,995</td><td>0.19%</td></tr>
+      <tr><td>3DMark Steel Nomad</td><td>5,400</td><td>5,367 – 5,440</td><td>0.68%</td></tr>
+      <tr><td>Cinebench 2026 GPU（pts）</td><td>99,870</td><td>99,493 – 99,936</td><td>0.24%</td></tr>
+      <tr><td>Blender GPU（score）</td><td>7,919.46</td><td>7,915.00 – 8,021.49</td><td>0.76%</td></tr>
+      <tr><td>Cinebench 2026 CPU（pts）</td><td>5,585</td><td>5,558 – 5,587</td><td>0.29%</td></tr>
+      <tr><td>Blender CPU（score）</td><td>349.71</td><td>349.21 – 349.98</td><td>0.11%</td></tr>
+      <tr><td>Procyon Essentials（score）</td><td>4,637</td><td>4,624 – 4,640</td><td>0.18%</td></tr>
+      <tr><td>Procyon AI Image Generation（score）</td><td>2,902</td><td>2,899 – 2,910</td><td>0.20%</td></tr>
+      <tr><td>7-Zip（MIPS）</td><td>125,725</td><td>125,583 – 125,991</td><td>0.16%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src-note">ComfyUI の生成時間は1回計測のため cv の算出対象外です。cv が小さいほど、同じ条件で繰り返し測ったときのスコアのばらつきが小さいことを示します。</p>
+
+    <h3>GPU の温度・消費電力（実測）</h3>
+    <div class="datawrap">
+    <table class="data wide">
+      <thead><tr><th>状態</th><th>GPU温度（中央値／最高）</th><th>GPU消費電力（中央値／ピーク）</th><th>コアクロック</th><th>VRAM使用（ピーク）</th><th>ファン</th></tr></thead>
+      <tbody>
+      <tr><td>アイドル</td><td>35 / 35&#176;C</td><td>8.6 / 8.7 W</td><td>180 MHz</td><td>0.8 GB</td><td>—</td></tr>
+      <tr><td>3DMark 負荷時</td><td>65 / 69&#176;C</td><td>147.3 / 149.4 W</td><td>ピーク 2,400 MHz（Steel Nomad）</td><td>6.5 GB</td><td>—</td></tr>
+      <tr><td>ComfyUI 連続生成（最大負荷）</td><td>67 / 70&#176;C</td><td>143.9 / 148.9 W</td><td>ピーク 2,437 MHz</td><td>14.0 GB</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src-note">nvidia-smi の毎秒ログから集計（アイドルは計測開始前、3DMark は GPU使用率50%以上の行、ComfyUI は SDXL＋Hires.Fix の連続生成区間）。コアクロックのピークはテスト別集計（nvidia-smi_by-test）の値です。消費電力は GPU カード単体の値です。ファン速度は本機では取得できないため「—」としています（取得可否は機種により異なります）。</p>
+
+    <figure>
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'Noto Sans JP',sans-serif" role="img" aria-label="ComfyUI連続生成中の GPU温度・コアクロック・消費電力の時系列">
+<text x="62" y="52" font-size="13" font-weight="700" fill="#2A2D2F">GPU温度 <tspan font-size="11" fill="#6D6E71">(°C)</tspan></text>
+<line x1="62" y1="66" x2="738" y2="66" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="70" font-size="10" fill="#6D6E71" text-anchor="end">80</text>
+<line x1="62" y1="131" x2="738" y2="131" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="135" font-size="10" fill="#6D6E71" text-anchor="end">55</text>
+<line x1="62" y1="196" x2="738" y2="196" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="200" font-size="10" fill="#6D6E71" text-anchor="end">30</text>
+<polyline points="62.0,172.6 65.1,172.6 68.3,172.6 71.4,172.6 74.5,172.6 77.6,172.6 80.8,172.6 83.9,172.6 87.0,172.6 90.2,172.6 93.3,172.6 96.4,170.0 99.6,170.0 102.7,172.6 105.8,172.6 108.9,172.6 112.1,170.0 115.2,144.0 118.3,136.2 121.5,133.6 124.6,131.0 127.7,128.4 130.9,123.2 134.0,123.2 137.1,125.8 140.2,120.6 143.4,115.4 146.5,118.0 149.6,112.8 152.8,112.8 155.9,112.8 159.0,112.8 162.1,107.6 165.3,107.6 168.4,110.2 171.5,105.0 174.7,105.0 177.8,105.0 180.9,102.4 184.1,102.4 187.2,102.4 190.3,125.8 193.4,102.4 196.6,102.4 199.7,102.4 202.8,102.4 206.0,99.8 209.1,102.4 212.2,120.6 215.4,99.8 218.5,99.8 221.6,105.0 224.7,99.8 227.9,99.8 231.0,99.8 234.1,102.4 237.3,99.8 240.4,97.2 243.5,120.6 246.6,97.2 249.8,97.2 252.9,99.8 256.0,97.2 259.2,97.2 262.3,97.2 265.4,110.2 268.6,97.2 271.7,97.2 274.8,99.8 277.9,97.2 281.1,97.2 284.2,97.2 287.3,99.8 290.5,97.2 293.6,97.2 296.7,105.0 299.9,97.2 303.0,97.2 306.1,99.8 309.2,97.2 312.4,97.2 315.5,97.2 318.6,97.2 321.8,97.2 324.9,97.2 328.0,102.4 331.1,97.2 334.3,125.8 337.4,128.4 340.5,131.0 343.7,133.6 346.8,136.2 349.9,136.2 353.1,138.8 356.2,138.8 359.3,138.8 362.4,136.2 365.6,112.8 368.7,118.0 371.8,133.6 375.0,107.6 378.1,105.0 381.2,107.6 384.4,110.2 387.5,120.6 390.6,102.4 393.7,102.4 396.9,102.4 400.0,110.2 403.1,99.8 406.3,99.8 409.4,99.8 412.5,99.8 415.6,107.6 418.8,99.8 421.9,99.8 425.0,123.2 428.2,97.2 431.3,107.6 434.4,97.2 437.6,97.2 440.7,99.8 443.8,97.2 446.9,120.6 450.1,97.2 453.2,94.6 456.3,97.2 459.5,105.0 462.6,97.2 465.7,97.2 468.9,102.4 472.0,97.2 475.1,105.0 478.2,97.2 481.4,94.6 484.5,120.6 487.6,94.6 490.8,105.0 493.9,94.6 497.0,94.6 500.1,97.2 503.3,94.6 506.4,118.0 509.5,94.6 512.7,94.6 515.8,94.6 518.9,102.4 522.1,99.8 525.2,94.6 528.3,94.6 531.4,94.6 534.6,105.0 537.7,94.6 540.8,94.6 544.0,102.4 547.1,94.6 550.2,105.0 553.4,99.8 556.5,94.6 559.6,99.8 562.7,94.6 565.9,110.2 569.0,94.6 572.1,94.6 575.3,97.2 578.4,107.6 581.5,102.4 584.6,94.6 587.8,92.0 590.9,94.6 594.0,105.0 597.2,97.2 600.3,94.6 603.4,102.4 606.6,99.8 609.7,105.0 612.8,94.6 615.9,94.6 619.1,120.6 622.2,94.6 625.3,105.0 628.5,94.6 631.6,94.6 634.7,97.2 637.9,97.2 641.0,107.6 644.1,94.6 647.2,94.6 650.4,94.6 653.5,102.4 656.6,97.2 659.8,94.6 662.9,92.0 666.0,94.6 669.1,105.0 672.3,94.6 675.4,94.6 678.5,120.6 681.7,94.6 684.8,105.0 687.9,92.0 691.1,94.6 694.2,94.6 697.3,94.6 700.4,115.4 703.6,97.2 706.7,94.6 709.8,97.2 713.0,102.4 716.1,97.2 719.2,94.6 722.4,97.2 725.5,94.6 728.6,105.0 731.7,94.6 734.9,92.0 738.0,118.0" fill="none" stroke="#DC4B33" stroke-width="1.6"/>
+<text x="62" y="238" font-size="13" font-weight="700" fill="#2A2D2F"><tspan fill="#2E6DB4">コアクロック (MHz)</tspan> <tspan fill="#6D6E71">/</tspan> <tspan fill="#C99A00">GPU消費電力 (W・カード単体)</tspan></text>
+<line x1="62" y1="252" x2="738" y2="252" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="256" font-size="10" fill="#6D6E71" text-anchor="end">2600</text>
+<line x1="62" y1="317" x2="738" y2="317" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="321" font-size="10" fill="#6D6E71" text-anchor="end">1300</text>
+<line x1="62" y1="382" x2="738" y2="382" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="386" font-size="10" fill="#6D6E71" text-anchor="end">0</text>
+<polyline points="62.0,372.6 65.1,373.0 68.3,373.0 71.4,373.0 74.5,373.0 77.6,373.0 80.8,373.0 83.9,373.0 87.0,373.0 90.2,373.0 93.3,373.0 96.4,263.9 99.6,263.9 102.7,373.0 105.8,373.0 108.9,373.0 112.1,354.6 115.2,298.4 118.3,298.4 121.5,298.4 124.6,298.8 127.7,300.2 130.9,298.8 134.0,298.8 137.1,331.0 140.2,299.1 143.4,299.5 146.5,298.8 149.6,299.5 152.8,299.5 155.9,299.9 159.0,300.2 162.1,299.9 165.3,299.9 168.4,305.9 171.5,299.9 174.7,299.9 177.8,299.9 180.9,299.1 184.1,299.1 187.2,299.1 190.3,370.8 193.4,299.5 196.6,299.5 199.7,299.5 202.8,299.5 206.0,299.5 209.1,299.9 212.2,367.8 215.4,299.9 218.5,299.9 221.6,299.5 224.7,299.9 227.9,299.9 231.0,299.5 234.1,301.0 237.3,299.9 240.4,299.5 243.5,373.0 246.6,299.5 249.8,299.1 252.9,299.5 256.0,299.5 259.2,299.5 262.3,299.9 265.4,308.9 268.6,299.9 271.7,300.2 274.8,297.6 277.9,300.2 281.1,300.2 284.2,300.2 287.3,300.2 290.5,299.9 293.6,299.5 296.7,359.1 299.9,299.5 303.0,299.5 306.1,298.8 309.2,299.5 312.4,299.1 315.5,299.5 318.6,302.9 321.8,299.9 324.9,299.9 328.0,332.9 331.1,299.5 334.3,373.0 337.4,372.6 340.5,373.0 343.7,372.6 346.8,373.0 349.9,372.6 353.1,373.0 356.2,372.6 359.3,263.9 362.4,260.9 365.6,299.5 368.7,299.5 371.8,370.8 375.0,301.8 378.1,301.4 381.2,299.5 384.4,301.8 387.5,362.1 390.6,301.0 393.7,301.4 396.9,299.9 400.0,309.6 403.1,301.8 406.3,301.8 409.4,303.2 412.5,299.5 415.6,302.1 418.8,302.5 421.9,301.8 425.0,373.0 428.2,299.9 431.3,302.1 434.4,302.1 437.6,302.1 440.7,299.5 443.8,299.9 446.9,292.8 450.1,302.5 453.2,302.5 456.3,299.5 459.5,301.8 462.6,302.5 465.7,302.5 468.9,295.4 472.0,299.5 475.1,306.2 478.2,301.8 481.4,301.8 484.5,373.0 487.6,300.2 490.8,302.5 493.9,301.8 497.0,302.1 500.1,298.0 503.3,300.2 506.4,340.8 509.5,302.1 512.7,301.4 515.8,299.9 518.9,323.1 522.1,328.4 525.2,301.8 528.3,301.8 531.4,300.2 534.6,310.0 537.7,302.5 540.8,302.9 544.0,295.4 547.1,299.9 550.2,301.8 553.4,302.5 556.5,302.9 559.6,359.1 562.7,299.9 565.9,311.1 569.0,302.1 572.1,302.9 575.3,299.9 578.4,304.0 581.5,322.4 584.6,302.5 587.8,302.1 590.9,300.2 594.0,311.5 597.2,301.4 600.3,301.8 603.4,296.5 606.6,299.5 609.7,311.9 612.8,301.4 615.9,301.4 619.1,373.0 622.2,300.2 625.3,303.6 628.5,301.8 631.6,301.8 634.7,299.9 637.9,300.2 641.0,373.0 644.1,301.4 647.2,301.8 650.4,299.5 653.5,308.9 656.6,302.1 659.8,301.8 662.9,305.1 666.0,299.9 669.1,301.0 672.3,302.5 675.4,302.9 678.5,372.6 681.7,300.2 684.8,301.8 687.9,302.5 691.1,302.9 694.2,299.9 697.3,299.9 700.4,289.8 703.6,302.5 706.7,302.5 709.8,299.5 713.0,296.5 716.1,302.1 719.2,302.1 722.4,293.5 725.5,299.9 728.6,311.1 731.7,301.8 734.9,302.5 738.0,373.0" fill="none" stroke="#2E6DB4" stroke-width="1.6"/>
+<polyline points="62.0,381.6 65.1,381.7 68.3,381.7 71.4,381.7 74.5,381.7 77.6,381.7 80.8,381.7 83.9,381.7 87.0,381.7 90.2,381.7 93.3,381.7 96.4,380.3 99.6,380.3 102.7,381.7 105.8,381.7 108.9,381.7 112.1,380.9 115.2,378.2 118.3,374.8 121.5,374.8 124.6,374.8 127.7,374.9 130.9,374.8 134.0,374.8 137.1,378.6 140.2,374.8 143.4,374.8 146.5,377.9 149.6,374.8 152.8,374.8 155.9,374.9 159.0,374.9 162.1,374.8 165.3,374.8 168.4,378.4 171.5,374.9 174.7,374.9 177.8,374.8 180.9,374.8 184.1,374.8 187.2,374.8 190.3,378.5 193.4,374.8 196.6,374.8 199.7,376.3 202.8,374.8 206.0,374.8 209.1,374.8 212.2,376.4 215.4,374.8 218.5,374.8 221.6,377.9 224.7,374.8 227.9,374.8 231.0,375.7 234.1,374.9 237.3,374.8 240.4,374.8 243.5,377.1 246.6,374.8 249.8,374.8 252.9,377.3 256.0,374.8 259.2,374.8 262.3,374.8 265.4,375.4 268.6,374.8 271.7,374.8 274.8,378.5 277.9,374.8 281.1,374.8 284.2,374.8 287.3,374.9 290.5,374.8 293.6,374.8 296.7,378.6 299.9,374.8 303.0,374.8 306.1,378.1 309.2,374.8 312.4,374.8 315.5,374.8 318.6,374.9 321.8,374.8 324.9,374.8 328.0,378.6 331.1,374.8 334.3,381.2 337.4,381.2 340.5,381.5 343.7,381.5 346.8,381.5 349.9,381.5 353.1,381.5 356.2,381.5 359.3,380.1 362.4,379.4 365.6,375.0 368.7,375.0 371.8,378.6 375.0,374.6 378.1,374.6 381.2,376.7 384.4,374.9 387.5,378.6 390.6,374.6 393.7,374.6 396.9,374.8 400.0,376.0 403.1,375.3 406.3,374.6 409.4,374.7 412.5,374.8 415.6,375.3 418.8,374.6 421.9,374.6 425.0,380.4 428.2,374.8 431.3,375.2 434.4,374.6 437.6,374.6 440.7,377.7 443.8,374.7 446.9,378.6 450.1,374.6 453.2,374.6 456.3,374.7 459.5,375.5 462.6,375.3 465.7,374.6 468.9,374.7 472.0,374.7 475.1,375.5 478.2,374.6 481.4,374.6 484.5,378.8 487.6,374.7 490.8,375.3 493.9,374.6 497.0,374.6 500.1,378.3 503.3,374.7 506.4,377.2 509.5,374.6 512.7,374.6 515.8,374.7 518.9,375.6 522.1,378.1 525.2,374.6 528.3,374.6 531.4,374.7 534.6,375.9 537.7,374.6 540.8,374.6 544.0,374.8 547.1,374.8 550.2,375.5 553.4,374.6 556.5,374.6 559.6,379.9 562.7,374.8 565.9,375.9 569.0,374.6 572.1,374.6 575.3,374.7 578.4,375.3 581.5,378.4 584.6,374.6 587.8,374.6 590.9,374.7 594.0,376.1 597.2,375.3 600.3,374.6 603.4,374.7 606.6,374.8 609.7,375.5 612.8,374.6 615.9,374.6 619.1,380.9 622.2,374.7 625.3,375.5 628.5,374.6 631.6,374.6 634.7,376.0 637.9,374.9 641.0,378.6 644.1,374.6 647.2,374.6 650.4,374.7 653.5,375.9 656.6,374.9 659.8,374.6 662.9,374.7 666.0,374.7 669.1,375.4 672.3,374.6 675.4,374.6 678.5,380.1 681.7,374.8 684.8,375.2 687.9,374.6 691.1,374.6 694.2,374.7 697.3,374.7 700.4,378.9 703.6,374.6 706.7,374.6 709.8,374.8 713.0,375.7 716.1,375.3 719.2,374.6 722.4,374.8 725.5,374.7 728.6,375.5 731.7,374.6 734.9,374.6 738.0,379.3" fill="none" stroke="#C99A00" stroke-width="1.6"/>
+</svg>
+      <figcaption>ComfyUI で SDXL（1024×1024）→ Hires.Fix（1536px）を連続生成した約15分間の GPU 温度・コアクロック・消費電力。温度は 65&#176;C 前後から 70&#176;C までで頭打ちになり、電力は約150W の枠に張り付きます。</figcaption>
+    </figure>
+
+    <h3>CPU の温度・消費電力（Blender CPU 実行時）</h3>
+    <table class="data">
+      <thead><tr><th>項目</th><th>中央値</th><th>ピーク</th></tr></thead>
+      <tbody>
+      <tr><td>CPUパッケージ温度</td><td>72&#176;C</td><td>84&#176;C</td></tr>
+      <tr><td>CPU消費電力</td><td>62.8 W</td><td>69.0 W</td></tr>
+      <tr><td>最大コアクロック（全コア負荷時）</td><td>約3,575 MHz</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="src-note">Blender Benchmark の CPU テスト（5.2.0）実行区間のうち、コア負荷90%以上の行を LibreHardwareMonitor の毎秒ログから集計。温度・電力は本個体の生センサー値で、室温・設置条件・個体差により変動します。本レビューでは機種間の温度比較は行っていません。</p>
+
+    <figure>
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'Noto Sans JP',sans-serif" role="img" aria-label="Blender CPU 全コア連続実行中の CPUパッケージ温度・消費電力・コア負荷の時系列">
+<text x="62" y="52" font-size="13" font-weight="700" fill="#2A2D2F">CPUパッケージ温度 <tspan font-size="11" fill="#6D6E71">(°C)</tspan></text>
+<line x1="62" y1="66" x2="738" y2="66" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="70" font-size="10" fill="#6D6E71" text-anchor="end">100</text>
+<line x1="62" y1="131" x2="738" y2="131" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="135" font-size="10" fill="#6D6E71" text-anchor="end">65</text>
+<line x1="62" y1="196" x2="738" y2="196" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="200" font-size="10" fill="#6D6E71" text-anchor="end">30</text>
+<polyline points="62.0,166.3 64.8,105.0 67.6,125.4 70.4,160.7 73.2,110.6 76.0,138.4 78.8,132.9 81.6,129.1 84.3,129.1 87.1,127.3 89.9,127.3 92.7,125.4 95.5,125.4 98.3,123.6 101.1,121.7 103.9,106.9 106.7,121.7 109.5,118.0 112.3,93.9 115.1,145.9 117.9,149.6 120.7,151.4 123.5,114.3 126.2,132.9 129.0,129.1 131.8,95.7 134.6,121.7 137.4,119.9 140.2,132.9 143.0,123.6 145.8,123.6 148.6,123.6 151.4,121.7 154.2,119.9 157.0,119.9 159.8,118.0 162.6,119.9 165.4,119.9 168.1,118.0 170.9,118.0 173.7,116.1 176.5,119.9 179.3,106.9 182.1,144.0 184.9,145.9 187.7,129.1 190.5,112.4 193.3,145.9 196.1,129.1 198.9,118.0 201.7,116.1 204.5,116.1 207.3,114.3 210.0,116.1 212.8,114.3 215.6,116.1 218.4,118.0 221.2,118.0 224.0,118.0 226.8,119.9 229.6,119.9 232.4,118.0 235.2,95.7 238.0,144.0 240.8,144.0 243.6,145.9 246.4,147.7 249.2,149.6 252.0,149.6 254.7,145.9 257.5,151.4 260.3,151.4 263.1,153.3 265.9,151.4 268.7,153.3 271.5,153.3 274.3,149.6 277.1,155.1 279.9,157.0 282.7,157.0 285.5,155.1 288.3,157.0 291.1,157.0 293.9,157.0 296.6,157.0 299.4,158.9 302.2,158.9 305.0,145.9 307.8,158.9 310.6,157.0 313.4,131.0 316.2,134.7 319.0,157.0 321.8,145.9 324.6,132.9 327.4,127.3 330.2,125.4 333.0,123.6 335.8,123.6 338.5,119.9 341.3,118.0 344.1,118.0 346.9,116.1 349.7,118.0 352.5,118.0 355.3,116.1 358.1,116.1 360.9,95.7 363.7,118.0 366.5,145.9 369.3,147.7 372.1,121.7 374.9,132.9 377.7,112.4 380.4,88.3 383.2,116.1 386.0,101.3 388.8,114.3 391.6,123.6 394.4,119.9 397.2,119.9 400.0,118.0 402.8,118.0 405.6,118.0 408.4,116.1 411.2,121.7 414.0,114.3 416.8,116.1 419.6,114.3 422.3,118.0 425.1,118.0 427.9,112.4 430.7,144.0 433.5,142.1 436.3,147.7 439.1,119.9 441.9,105.0 444.7,110.6 447.5,119.9 450.3,116.1 453.1,116.1 455.9,116.1 458.7,116.1 461.5,116.1 464.2,114.3 467.0,116.1 469.8,118.0 472.6,119.9 475.4,119.9 478.2,119.9 481.0,118.0 483.8,114.3 486.6,92.0 489.4,125.4 492.2,145.9 495.0,145.9 497.8,147.7 500.6,145.9 503.4,149.6 506.1,151.4 508.9,140.3 511.7,151.4 514.5,153.3 517.3,151.4 520.1,131.0 522.9,153.3 525.7,153.3 528.5,153.3 531.3,155.1 534.1,157.0 536.9,157.0 539.7,157.0 542.5,157.0 545.3,158.9 548.0,157.0 550.8,157.0 553.6,158.9 556.4,158.9 559.2,158.9 562.0,153.3 564.8,114.3 567.6,123.6 570.4,157.0 573.2,97.6 576.0,127.3 578.8,127.3 581.6,125.4 584.4,123.6 587.2,123.6 590.0,119.9 592.7,118.0 595.5,119.9 598.3,119.9 601.1,119.9 603.9,118.0 606.7,118.0 609.5,116.1 612.3,101.3 615.1,103.1 617.9,144.0 620.7,110.6 623.5,125.4 626.3,116.1 629.1,88.3 631.9,140.3 634.6,119.9 637.4,129.1 640.2,125.4 643.0,119.9 645.8,118.0 648.6,119.9 651.4,119.9 654.2,118.0 657.0,118.0 659.8,118.0 662.6,118.0 665.4,118.0 668.2,118.0 671.0,119.9 673.8,121.7 676.5,97.6 679.3,144.0 682.1,144.0 684.9,147.7 687.7,119.9 690.5,121.7 693.3,110.6 696.1,123.6 698.9,118.0 701.7,118.0 704.5,116.1 707.3,114.3 710.1,116.1 712.9,114.3 715.7,114.3 718.4,119.9 721.2,119.9 724.0,119.9 726.8,119.9 729.6,119.9 732.4,119.9 735.2,106.9 738.0,144.0" fill="none" stroke="#DC4B33" stroke-width="1.6"/>
+<text x="62" y="238" font-size="13" font-weight="700" fill="#2A2D2F"><tspan fill="#C99A00">CPU消費電力 (W)</tspan> <tspan fill="#6D6E71">/</tspan> <tspan fill="#2E6DB4">CPUコア負荷 (%)</tspan></text>
+<line x1="62" y1="252" x2="738" y2="252" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="256" font-size="10" fill="#6D6E71" text-anchor="end">120</text>
+<line x1="62" y1="317" x2="738" y2="317" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="321" font-size="10" fill="#6D6E71" text-anchor="end">60</text>
+<line x1="62" y1="382" x2="738" y2="382" stroke="#E4E4E4" stroke-width="1"/>
+<text x="56" y="386" font-size="10" fill="#6D6E71" text-anchor="end">0</text>
+<polyline points="62.0,366.9 64.8,348.4 67.6,335.2 70.4,354.3 73.2,355.4 76.0,322.9 78.8,312.4 81.6,311.8 84.3,307.8 87.1,312.7 89.9,313.3 92.7,312.3 95.5,312.0 98.3,310.1 101.1,310.5 103.9,313.8 106.7,313.6 109.5,313.2 112.3,326.4 115.1,355.6 117.9,364.4 120.7,367.6 123.5,344.7 126.2,328.2 129.0,329.5 131.8,340.6 134.6,362.5 137.4,343.1 140.2,328.1 143.0,318.9 145.8,317.1 148.6,316.5 151.4,313.1 154.2,313.9 157.0,315.4 159.8,314.8 162.6,312.9 165.4,314.1 168.1,318.2 170.9,314.7 173.7,314.9 176.5,318.4 179.3,341.3 182.1,360.7 184.9,365.1 187.7,348.9 190.5,333.1 193.3,357.5 196.1,344.5 198.9,312.3 201.7,314.0 204.5,312.9 207.3,313.2 210.0,312.9 212.8,314.9 215.6,313.0 218.4,318.3 221.2,323.2 224.0,323.2 226.8,321.4 229.6,319.3 232.4,323.9 235.2,340.3 238.0,364.6 240.8,367.7 243.6,369.2 246.4,369.8 249.2,370.1 252.0,369.4 254.7,370.0 257.5,370.2 260.3,370.2 263.1,369.6 265.9,370.1 268.7,370.3 271.5,368.8 274.3,370.1 277.1,370.5 279.9,370.0 282.7,369.6 285.5,370.1 288.3,370.3 291.1,370.1 293.9,369.4 296.6,370.4 299.4,370.2 302.2,369.1 305.0,370.0 307.8,367.3 310.6,367.7 313.4,344.0 316.2,334.2 319.0,357.2 321.8,353.0 324.6,321.8 327.4,312.3 330.2,310.4 333.0,308.9 335.8,311.5 338.5,310.7 341.3,310.2 344.1,309.5 346.9,314.5 349.7,312.7 352.5,314.4 355.3,310.8 358.1,313.8 360.9,316.2 363.7,348.3 366.5,366.6 369.3,367.7 372.1,343.1 374.9,331.5 377.7,325.4 380.4,343.9 383.2,362.0 386.0,342.8 388.8,322.4 391.6,318.4 394.4,317.4 397.2,315.8 400.0,316.4 402.8,310.5 405.6,313.9 408.4,315.6 411.2,315.9 414.0,313.0 416.8,316.6 419.6,313.6 422.3,318.0 425.1,320.8 427.9,339.5 430.7,362.5 433.5,366.2 436.3,367.2 439.1,333.1 441.9,340.6 444.7,363.5 447.5,325.4 450.3,314.0 453.1,309.6 455.9,312.3 458.7,309.2 461.5,313.2 464.2,317.3 467.0,317.4 469.8,318.7 472.6,322.6 475.4,320.9 478.2,322.5 481.0,322.1 483.8,328.8 486.6,346.1 489.4,364.2 492.2,369.4 495.0,369.5 497.8,369.5 500.6,370.7 503.4,370.7 506.1,369.5 508.9,369.5 511.7,369.5 514.5,369.4 517.3,369.4 520.1,369.9 522.9,369.8 525.7,370.0 528.5,369.2 531.3,370.4 534.1,370.5 536.9,370.1 539.7,369.8 542.5,370.3 545.3,370.5 548.0,369.9 550.8,370.4 553.6,370.3 556.4,370.2 559.2,366.0 562.0,367.6 564.8,344.9 567.6,336.0 570.4,365.4 573.2,343.8 576.0,315.7 578.8,309.7 581.6,311.7 584.4,312.0 587.2,312.8 590.0,307.8 592.7,313.1 595.5,312.9 598.3,312.7 601.1,317.0 603.9,311.8 606.7,309.4 609.5,314.8 612.3,341.3 615.1,366.3 617.9,368.0 620.7,356.4 623.5,333.7 626.3,332.9 629.1,342.4 631.9,362.7 634.6,340.8 637.4,322.4 640.2,320.8 643.0,315.7 645.8,317.1 648.6,313.8 651.4,314.0 654.2,316.0 657.0,315.5 659.8,311.6 662.6,313.3 665.4,316.5 668.2,316.5 671.0,319.5 673.8,323.7 676.5,339.3 679.3,362.4 682.1,364.8 684.9,366.2 687.7,334.3 690.5,341.8 693.3,364.3 696.1,323.6 698.9,309.6 701.7,312.1 704.5,314.6 707.3,314.3 710.1,312.9 712.9,310.4 715.7,307.2 718.4,316.5 721.2,322.5 724.0,319.9 726.8,324.6 729.6,323.1 732.4,325.2 735.2,341.5 738.0,364.3" fill="none" stroke="#C99A00" stroke-width="1.6"/>
+<polyline points="62.0,380.5 64.8,373.4 67.6,336.2 70.4,372.5 73.2,378.6 76.0,341.7 78.8,273.7 81.6,273.7 84.3,273.7 87.1,273.7 89.9,273.7 92.7,273.7 95.5,273.7 98.3,273.7 101.1,273.7 103.9,273.7 106.7,276.6 109.5,273.7 112.3,291.5 115.1,372.2 117.9,380.4 120.7,380.5 123.5,363.6 126.2,312.6 129.0,305.3 131.8,369.8 134.6,378.8 137.4,360.1 140.2,310.1 143.0,297.7 145.8,273.7 148.6,273.7 151.4,273.7 154.2,273.7 157.0,273.7 159.8,273.7 162.6,273.7 165.4,273.7 168.1,273.7 170.9,273.7 173.7,273.7 176.5,273.7 179.3,318.1 182.1,376.3 184.9,379.1 187.7,376.5 190.5,322.4 193.3,374.2 196.1,376.1 198.9,283.4 201.7,273.7 204.5,273.7 207.3,273.7 210.0,273.7 212.8,273.7 215.6,273.7 218.4,273.7 221.2,273.7 224.0,273.7 226.8,273.7 229.6,273.7 232.4,273.7 235.2,338.1 238.0,377.9 240.8,380.5 243.6,381.0 246.4,381.1 249.2,381.4 252.0,381.5 254.7,381.0 257.5,381.5 260.3,381.5 263.1,381.4 265.9,381.1 268.7,381.7 271.5,381.6 274.3,381.6 277.1,381.2 279.9,381.6 282.7,381.7 285.5,381.0 288.3,381.6 291.1,381.6 293.9,381.4 296.6,381.4 299.4,381.4 302.2,381.7 305.0,381.0 307.8,381.5 310.6,380.4 313.4,370.8 316.2,332.8 319.0,373.6 321.8,378.4 324.6,326.1 327.4,273.7 330.2,273.7 333.0,273.7 335.8,273.7 338.5,273.7 341.3,273.7 344.1,273.7 346.9,273.7 349.7,273.7 352.5,273.7 355.3,273.7 358.1,273.7 360.9,281.1 363.7,370.1 366.5,380.3 369.3,381.0 372.1,365.5 374.9,317.0 377.7,305.2 380.4,368.5 383.2,378.9 386.0,360.4 388.8,310.3 391.6,297.8 394.4,273.7 397.2,273.7 400.0,273.7 402.8,273.7 405.6,273.7 408.4,273.7 411.2,273.7 414.0,274.2 416.8,273.7 419.6,273.7 422.3,273.8 425.1,273.7 427.9,316.8 430.7,376.8 433.5,379.3 436.3,381.0 439.1,350.1 441.9,341.5 444.7,378.2 447.5,347.4 450.3,274.3 453.1,273.7 455.9,273.7 458.7,273.7 461.5,273.7 464.2,273.7 467.0,273.7 469.8,273.7 472.6,273.7 475.4,273.7 478.2,274.3 481.0,273.7 483.8,282.1 486.6,369.8 489.4,379.1 492.2,380.9 495.0,381.5 497.8,381.5 500.6,381.4 503.4,381.2 506.1,381.6 508.9,381.6 511.7,381.4 514.5,381.5 517.3,381.7 520.1,381.1 522.9,381.6 525.7,381.5 528.5,381.7 531.3,381.4 534.1,381.5 536.9,381.2 539.7,381.4 542.5,381.4 545.3,381.6 548.0,381.7 550.8,381.1 553.6,381.6 556.4,381.5 559.2,381.5 562.0,380.2 564.8,369.6 567.6,341.2 570.4,377.6 573.2,370.2 576.0,296.4 578.8,273.7 581.6,273.7 584.4,273.7 587.2,273.7 590.0,273.7 592.7,273.7 595.5,273.7 598.3,273.7 601.1,273.7 603.9,275.5 606.7,273.7 609.5,273.7 612.3,328.2 615.1,378.8 617.9,380.3 620.7,379.3 623.5,344.7 626.3,299.0 629.1,357.3 631.9,378.9 634.6,360.7 637.4,307.1 640.2,298.0 643.0,273.7 645.8,273.7 648.6,273.7 651.4,273.7 654.2,273.7 657.0,273.7 659.8,273.7 662.6,273.7 665.4,273.7 668.2,273.7 671.0,273.7 673.8,273.7 676.5,318.4 679.3,376.4 682.1,379.0 684.9,380.9 687.7,349.8 690.5,342.7 693.3,377.9 696.1,350.1 698.9,273.7 701.7,273.7 704.5,273.7 707.3,273.7 710.1,273.7 712.9,273.7 715.7,273.7 718.4,273.7 721.2,273.7 724.0,273.7 726.8,273.7 729.6,273.7 732.4,273.7 735.2,344.3 738.0,377.8" fill="none" stroke="#2E6DB4" stroke-width="1.6"/>
+</svg>
+      <figcaption>Blender CPU テスト実行中の CPU パッケージ温度・消費電力・コア負荷。負荷が立ち上がると温度は 70&#176;C 台、電力は 60W 台で推移します。</figcaption>
+    </figure>
+  </section>
+
+  <section id="s10">
+    <span class="sec-no">10 / プラットフォーム</span>
+    <h2 class="sec">プラットフォームと拡張性 — 最大96GBメモリ、M.2 ×2、4画面出力</h2>
+    <table class="spec">
+      <tbody>
+      <tr><th>メモリ</th><td>DDR5-6400 CSODIMM / DDR5-5600 SODIMM ×2、最大 96GB</td></tr>
+      <tr><th>ストレージ</th><td>M.2 スロット ×2（PCIe 5.0 x4 ×1、PCIe 4.0 x4 / SATA ×1）</td></tr>
+      <tr><th>映像出力</th><td>DisplayPort 2.1 ×3、HDMI ×1（最大4画面、4K・8K HDR 対応）</td></tr>
+      <tr><th>ネットワーク</th><td>2.5GbE ×2、Wi-Fi 7、Bluetooth 5.4</td></tr>
+      <tr><th>USB</th><td>前面: Thunderbolt 4 ×2、USB 3.2 Gen2 Type-A ×1／背面: USB 3.2 Gen2 Type-A ×4</td></tr>
+      <tr><th>電源</th><td>外付け AC アダプター</td></tr>
+      <tr><th>筐体</th><td>210×203×71mm（約3.02L）、ウォールマウントブラケット同梱</td></tr>
+      </tbody>
+    </table>
+    <p>ベアボーンのため、メモリ・SSD・OS は導入側で選定します。今回の計測は 32GB 構成で行いましたが、メモリを 96GB まで増設できる点は、
+      VRAM 24GB と組み合わせて「GPU に載せきれない分をシステムメモリで受ける」ような AI ワークロードの設計余地になります（本レビューでは 32GB 構成のみ計測）。
+      Thunderbolt 4 が前面に2基あるため、高速ストレージやドックの接続も想定できます。</p>
+  </section>
+
+  <section id="s11">
+    <span class="sec-no">11 / 用途</span>
+    <h2 class="sec">想定される用途</h2>
+    <ul>
+      <li><b>ローカルAIの開発・検証</b>: VRAM 24GB と最大96GB のメモリで、画像生成や中規模モデルの推論検証をデスクサイドで回す用途。ComfyUI の実測は §06 のとおりです（LLM の推論実測は本レビューの計測範囲に含めていません）。</li>
+      <li><b>3Dレンダリング・CAD</b>: Cinebench／Blender の実測が示すとおり、RTX 5080 機に近いレンダリング性能を約3L で得たい現場。プロフェッショナルドライバ前提の業務アプリとも相性が良いクラスです。</li>
+      <li><b>マルチモニタ業務・サイネージ</b>: 4画面出力と 2.5GbE ×2、ウォールマウント対応で、監視・表示系の端末としても組みやすい構成です。</li>
+      <li><b>向いていない用途</b>: 純粋な描画性能の最大化（3DMark では RTX 5080 機が明確に上）、実ゲームタイトルでの検証が必要な用途（本レビューでは未計測）。</li>
+    </ul>
+  </section>
+
+  <section id="s12">
+    <span class="sec-no">12 / まとめ</span>
+    <h2 class="sec">まとめ — 「24GB VRAM × 約3L」が要る現場のための一台</h2>
+    <p>ZBOX Q QU27N5000 の実測は、描画性能の絶対値では GeForce の上位機に譲りながら、レンダリングと画像生成ではその差が大きく縮まる、という結果でした。
+      Cinebench GPU は RTX 5080 機の −2.8%、ComfyUI SDXL は同等。約150W の電力枠と最高70&#176;C の温度は、約3.02L の筐体で 24GB VRAM を常時回すための現実的な設計です。</p>
+    <p>選定の軸はシンプルで、<b>「VRAM 24GB が必要か」「約3L の設置性が必要か」</b>の2点です。どちらも要らないなら本機である理由は薄くなります（描画性能の最大値は RTX 5080 機にあります）し、
+      どちらも要るなら、本機はデスクトップ型ワークステーションを持ち込まずに済む選択肢になります。CPU は EN275060TC と同一で、メモリは最大96GB まで増やせるため、
+      導入時は GPU と VRAM を軸に、メモリ・ストレージの構成で調整するのが実務的な進め方です。</p>
+  </section>
+
+  <section id="s13">
+    <span class="sec-no">13 / データ</span>
+    <h2 class="sec">付録: 全ベンチマーク結果（中央値）</h2>
+    <p>2026年12月に同一バージョンで計測した3機の中央値です。公開済みの各機レビューに掲載されている値（旧バージョン計測）とは直接比較できません。</p>
+    <div class="datawrap">
+    <table class="data">
+      <thead><tr><th>テスト</th><th>QU27N5000（本機）</th><th>EU275080C（RTX 5080）</th><th>EN275060TC（RTX 5060 Ti）</th></tr></thead>
+      <tbody>
+      <tr><td>3DMark Time Spy Extreme</td><td class="me">10,719</td><td>14,768</td><td>7,533</td></tr>
+      <tr><td>3DMark Speed Way</td><td class="me">5,992</td><td>9,007</td><td>4,101</td></tr>
+      <tr><td>3DMark Steel Nomad</td><td class="me">5,400</td><td>8,639</td><td>3,539</td></tr>
+      <tr><td>Cinebench 2026 GPU（pts）</td><td class="me">99,870</td><td>102,760</td><td>60,393</td></tr>
+      <tr><td>Blender GPU（score）</td><td class="me">7,919.46</td><td>8,872.34</td><td>4,149.16</td></tr>
+      <tr><td>ComfyUI SDXL（秒/枚）</td><td class="me">6.06</td><td>6.05</td><td>12.11</td></tr>
+      <tr><td>ComfyUI SDXL + Hires.Fix（秒/枚）</td><td class="me">20.17</td><td>18.15</td><td>39.34</td></tr>
+      <tr><td>Cinebench 2026 CPU（pts）</td><td class="me">5,585</td><td>5,901</td><td>5,548</td></tr>
+      <tr><td>Blender CPU（score）</td><td class="me">349.71</td><td>370.42</td><td>346.83</td></tr>
+      <tr><td>Procyon Essentials（score）</td><td class="me">4,637</td><td>5,261</td><td>4,724</td></tr>
+      <tr><td>Procyon AI Image Generation（score）</td><td class="me">2,902</td><td>4,448</td><td>1,827</td></tr>
+      <tr><td>7-Zip（MIPS）</td><td class="me">125,725</td><td>146,595</td><td>122,707</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="s14">
+    <span class="sec-no">14 / FAQ</span>
+    <h2 class="sec">よくある質問</h2>
+    <details open>
+      <summary>QU27N5000 の 3DMark 性能はどのくらい？</summary>
+      <div class="a">3DMark Time Spy Extreme 10,719 / Speed Way 5,992 / Steel Nomad 5,400（3回計測の中央値）。RTX 5080 搭載の EU275080C と RTX 5060 Ti 搭載の EN275060TC の中間に位置します。<b>なお本レビューでは市販ゲームタイトルのフレームレートは計測していないため、これらはゲーム内の実効フレームレートを示す数値ではありません。</b></div>
+    </details>
+    <details>
+      <summary>RTX 5080 機（EU275080C）・RTX 5060 Ti 機（EN275060TC）とどのくらい差がある？</summary>
+      <div class="a">項目によって差の出方が異なります。3DMark は RTX 5080 機比で −27.4〜−37.5%、レンダリング系は Cinebench GPU −2.8%・Blender GPU −10.7% と差が縮まり、ComfyUI SDXL の生成時間は同等でした。RTX 5060 Ti 機に対しては 3DMark で +42.3〜+52.6%、Blender GPU で +90.9% です。比較はすべて2026年12月に同一バージョンで計測した値どうしです。</div>
+    </details>
+    <details>
+      <summary>ローカルの画像生成AI（Stable Diffusion）に使える？</summary>
+      <div class="a">ComfyUI で実測すると、SDXL（1024×1024 / 30ステップ）で 6.06 秒/枚、Hires.Fix（1024→1536）で 20.17 秒/枚でした。VRAM は 24GB で、使用量のピークは SDXL 10.5GB・Hires.Fix 14.0GB。16GB の機種では収まりにくい大きな処理でも余裕があります。</div>
+    </details>
+    <details>
+      <summary>ローカルLLM（大規模言語モデル）の推論に使える？</summary>
+      <div class="a">VRAM 24GB と最大96GB のシステムメモリは、モデルを載せる容量の目安にはなります。ただし<b>LLM の推論速度は本レビューでは計測していません</b>。LLM 用途が主目的の場合は、実測値がない点を前提に選定してください。</div>
+    </details>
+    <details>
+      <summary>小型筐体で発熱や消費電力は大丈夫？</summary>
+      <div class="a">最大負荷（ComfyUI 連続生成）でも GPU 温度は最高70&#176;C、GPU 消費電力は約150W の枠内（ピーク 148.9W）で安定しました。アイドル時は 35&#176;C・8.6W です。なお<b>ファン速度は本機では取得できず、騒音（dB）は計測していません</b>。温度は本個体のセンサー値で、室温・設置条件により変動します。</div>
+    </details>
+    <details>
+      <summary>メモリは 96GB まで増やせる？</summary>
+      <div class="a">メモリスロットは2基で、DDR5-6400 CSODIMM / DDR5-5600 SODIMM に対応し、最大96GB まで搭載できます。本レビューの計測は 32GB 構成で行っており、96GB 構成でのベンチマーク値は計測していません。</div>
+    </details>
+    <details>
+      <summary>OS やメモリ、SSD は付属する？価格は？</summary>
+      <div class="a">本機はベアボーン構成で、メモリ・ストレージ・OS は導入側で選定します（構成済みの販売形態がある場合は販売店・窓口でご確認ください）。価格は構成や時期によって変わるため本レビューには記載していません。法人向けの見積りは国内窓口で承ります。</div>
+    </details>
+    <details>
+      <summary>4画面出力はできる？</summary>
+      <div class="a">DisplayPort 2.1 ×3 と HDMI ×1 を備え、最大4画面の同時出力に対応します。前面には Thunderbolt 4 が2基あり、ドックや高速ストレージの接続にも使えます。</div>
+    </details>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="inner">
+    <p><b>ZOTAC ZBOX Q QU27N5000 ベンチマークレビュー</b></p>
+    <div class="meta">
+      計測方法: 社内のベンチマーク自動化環境による実測の中央値（原則複数回・一部1回）／ 電源プラン＝高パフォーマンス ／ 計測 2026-12-08（比較機は2026-12-09・12-11に同一バージョンで計測）
+    </div>
+    <div class="disc">
+      ※ 掲載のベンチマーク値は本レビューのテスト構成・ドライバ・計測環境での実測値であり、構成や条件により変動します。
+      温度・消費電力は本個体の生センサー値で、室温・機体差により変動します。
+      比較は本レビューに記載した比較機材（2026年12月の同一バージョン計測）に限定しています。製品仕様・付属品は地域／ロットにより異なる場合があります。
+      &copy; ZOTAC NIPPON / 株式会社ゾタック日本
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var imgs = document.querySelectorAll('main img');
+  if(!imgs.length) return;
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role','dialog');
+  lb.setAttribute('aria-modal','true');
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">&times;</button><figure style="display:contents"><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('figcaption');
+  function open(src, alt){
+    lbImg.src = src; lbImg.alt = alt || '';
+    if(alt){ lbCap.textContent = alt; lbCap.style.display = ''; } else { lbCap.style.display = 'none'; }
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+  for(var i=0;i<imgs.length;i++){
+    (function(im){ im.addEventListener('click', function(){ open(im.currentSrc || im.src, im.getAttribute('alt')); }); })(imgs[i]);
+  }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
